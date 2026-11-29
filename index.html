@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sentinel Script</title>
-  <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/x4tmqq/Sentinel-Script/refs/heads/main/SS_icon.ico">
+  <link rel="icon" type="image/x-icon" href="https://github.com/x4tmqq/Sentinel-Website/raw/refs/heads/main/Icons/Sentinel_Icon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
@@ -1395,7 +1395,7 @@
     body::before {
       background:
         linear-gradient(rgba(3,3,4,.80), rgba(3,3,4,.80)),
-        url("https://raw.githubusercontent.com/x4tmqq/Sentinel-Website/refs/heads/main/fabric-ribbon-3840x2160-25866.png") center / cover no-repeat,
+        url("https://raw.githubusercontent.com/x4tmqq/Sentinel-Website/refs/heads/main/Wallpapers/WhiteRibbon.png") center / cover no-repeat,
         radial-gradient(circle at 50% -10%, rgba(255,255,255,.10), transparent 34%),
         radial-gradient(circle at 8% 60%, rgba(255,255,255,.035), transparent 30%),
         radial-gradient(circle at 92% 75%, rgba(255,255,255,.04), transparent 28%);
@@ -2631,8 +2631,15 @@ body.username-confirm-open { overflow:hidden; }
 .crop-sheet-header h3 { margin:6px 0 4px !important;font-size:21px !important;font-weight:700;letter-spacing:-.045em; }
 .crop-sheet-header p { margin:0;color:rgba(255,255,255,.46);font-size:10px; }
 .crop-live-dot { width:8px;height:8px;margin:9px 2px 0 12px;border-radius:50%;background:#e8e8ed;box-shadow:0 0 13px rgba(255,255,255,.45); }
-.profile-crop-preview { position:relative !important;z-index:1;width:100%;aspect-ratio:16/5 !important;border:1px solid rgba(255,255,255,.15);border-radius:18px !important;background:#050507 !important;box-shadow:0 14px 35px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06); }
+.profile-crop-preview { position:relative !important;z-index:1;width:100%;aspect-ratio:16/5;border:1px solid rgba(255,255,255,.15);border-radius:18px !important;background:#050507 !important;box-shadow:0 14px 35px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06); }
+.profile-crop-preview.crop-preview--avatar { aspect-ratio:1/1;width:min(300px,100%);margin-inline:auto; }
+.profile-crop-preview.crop-preview--avatar::after { border-radius:50%; }
+.profile-crop-preview.crop-preview--banner { aspect-ratio:16/5;width:100%; }
 .profile-crop-preview::after { content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.15);border-radius:11px;pointer-events:none; }
+/* Circle mask overlay — shows the exact avatar circle on top of the image */
+.crop-circle-mask { display:none;position:absolute;inset:0;pointer-events:none;z-index:5;
+  box-shadow:0 0 0 999px rgba(0,0,0,.52);border-radius:50%; }
+.profile-crop-preview.crop-preview--avatar .crop-circle-mask { display:block; }
 .crop-preview-vignette { position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 30%,transparent 70%,rgba(0,0,0,.12)); }
 .crop-control-row { position:relative;z-index:1;display:flex;justify-content:space-between;margin:19px 2px 8px;color:rgba(255,255,255,.53);font-size:9px;font-weight:750;letter-spacing:.12em; }
 .crop-control-row span { color:rgba(255,255,255,.34);font-weight:500;letter-spacing:0; }
@@ -2643,7 +2650,7 @@ body.username-confirm-open { overflow:hidden; }
 .profile-crop-actions button:first-child { color:rgba(255,255,255,.75);background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09); }
 .profile-crop-actions button:last-child { color:#111;background:linear-gradient(180deg,#fff,#dedee3);border-color:rgba(255,255,255,.8);box-shadow:0 5px 18px rgba(255,255,255,.12); }
 .crop-check-icon { display:inline-grid;place-items:center;width:16px;height:16px;margin-right:5px;border-radius:50%;background:rgba(0,0,0,.1);font-size:10px; }
-@media(max-width:600px) { .profile-crop-overlay { align-items:end !important;padding:10px !important; }.profile-crop-card { width:100% !important;padding:22px 18px max(22px,env(safe-area-inset-bottom)) !important;border-radius:29px 29px 20px 20px !important; }.crop-sheet-grabber { display:block;width:38px;height:4px;margin:-10px auto 19px;border-radius:4px;background:rgba(255,255,255,.24); }.profile-crop-preview { aspect-ratio:16/6 !important; } }
+@media(max-width:600px) { .profile-crop-overlay { align-items:end !important;padding:10px !important; }.profile-crop-card { width:100% !important;padding:22px 18px max(22px,env(safe-area-inset-bottom)) !important;border-radius:29px 29px 20px 20px !important; }.crop-sheet-grabber { display:block;width:38px;height:4px;margin:-10px auto 19px;border-radius:4px;background:rgba(255,255,255,.24); }.profile-crop-preview.crop-preview--banner { aspect-ratio:16/6; }.profile-crop-preview.crop-preview--avatar { aspect-ratio:1/1;width:min(240px,100%); } }
 
 
 /* ===== EXECUTORS DIRECTORY — live WEAO data ===== */
@@ -2848,6 +2855,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .profile-modal__content,.executor-detail-card{scrollbar-width:none!important;-ms-overflow-style:none!important}
 .profile-modal__content::-webkit-scrollbar,.executor-detail-card::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 
+
+.social-profile-view{padding:0!important;overflow:hidden}.social-profile-banner{height:132px;background:linear-gradient(130deg,#35363a,#151517 70%);background-size:cover;background-position:center}.social-profile-view>.social-profile-top{padding:0 20px;margin-top:-30px;position:relative}.social-profile-avatar-large{width:64px!important;height:64px!important;flex-basis:64px!important;border:4px solid #161618!important}.social-profile-bio,.social-profile-links{margin:12px 20px;padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.025)}.social-profile-bio>span,.social-profile-links>span{font-size:9px;letter-spacing:.13em;color:rgba(255,255,255,.42);font-weight:700}.social-profile-bio p{margin:8px 0 0;color:rgba(255,255,255,.8);font-size:12px;line-height:1.55;white-space:pre-wrap}.social-profile-links{display:flex;flex-direction:column;gap:8px}.social-profile-links a{color:#e6e6e6;text-decoration:none;font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}.social-profile-links a:hover{background:rgba(255,255,255,.1)}.social-profile-details{padding:0 20px}
+
 </style>
 
 <style id="sentinel-final-polish-v7">
@@ -2932,6 +2942,231 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 .crop-zoom-slider:focus-visible,.lua-obf-range:focus-visible,.creator-controls input[type="range"]:focus-visible{outline:2px solid rgba(255,255,255,.72)!important;outline-offset:5px!important;border-radius:999px;}
 </style>
 
+
+  <style id="sentinel-notification-center-styles">
+    .account-widget{gap:10px!important}
+    .notification-center-wrap{position:relative;display:flex;align-items:center;z-index:3300}
+    .notification-center-button{position:relative;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 22px rgba(0,0,0,.3);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .notification-center-button:hover,.notification-center-button[aria-expanded="true"]{background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.075));border-color:rgba(255,255,255,.38);transform:translateY(-1px)}
+    .notification-center-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .notification-center-badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid #09090b;border-radius:999px;background:#f4f4f4;color:#09090b;font-size:9px;font-weight:800;line-height:1}
+    .notification-center-badge[hidden]{display:none}
+    .account-widget-divider{width:1px;height:27px;margin:0 2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.36) 18%,rgba(255,255,255,.2) 82%,transparent);flex:0 0 1px}
+    .notification-center-menu{position:absolute;top:calc(100% + 13px);left:auto;right:0;width:min(360px,calc(100vw - 24px));max-height:min(480px,calc(100vh - 100px));padding:0;border-radius:21px;border-color:rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(35,35,38,.97),rgba(8,8,10,.975) 65%,rgba(21,21,23,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 70px rgba(0,0,0,.62);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.975);transform-origin:top right;transition:opacity .2s,transform .25s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s;overflow:hidden}
+    .notification-center-menu.visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition-delay:0s}
+    .notification-center-menu .glass-content{position:relative;z-index:10}
+    .notification-center-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 17px 14px;border-bottom:1px solid rgba(255,255,255,.09)}
+    .notification-center-title{font-size:14px;font-weight:750;color:#fff;letter-spacing:-.02em}
+    .notification-center-subtitle{margin-top:4px;font-size:10px;color:rgba(255,255,255,.42)}
+    .notification-mark-all{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.72);font:600 10px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+    .notification-mark-all:hover{background:rgba(255,255,255,.11);color:#fff}
+    .notification-center-list{max-height:390px;overflow:auto;padding:7px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+    .notification-center-empty{padding:34px 16px;text-align:center;color:rgba(255,255,255,.38);font-size:11px}
+    .notification-entry{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 10px;border-radius:14px;border:1px solid transparent;transition:background .18s,border-color .18s}
+    .notification-entry+.notification-entry{margin-top:3px}
+    .notification-entry{max-height:220px;opacity:1;transform:translateX(0) scale(1);overflow:hidden;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1),max-height .28s ease,margin .28s ease,padding .28s ease,border-width .28s ease}
+    .notification-entry.is-removing{opacity:0;transform:translateX(24px) scale(.97);max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
+    .notification-entry:hover{background:rgba(255,255,255,.045)}
+    .notification-entry.unread{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.075)}
+    .notification-entry.unread:before{content:"";position:absolute;left:3px;top:19px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.35)}
+    .notification-entry-icon{width:29px;height:29px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+    .notification-entry-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .notification-entry-main{min-width:0}
+    .notification-entry-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.35;overflow-wrap:anywhere}
+    .notification-entry-message{margin-top:3px;font-size:10px;line-height:1.45;color:rgba(255,255,255,.53);overflow-wrap:anywhere;white-space:pre-wrap}
+    .notification-entry-time{margin-top:6px;font-size:9px;color:rgba(255,255,255,.3)}
+    .notification-entry-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
+    .notification-entry-action{border:0;background:transparent;padding:3px 0;color:rgba(255,255,255,.48);font:600 9px Inter,sans-serif;cursor:pointer}
+    .notification-entry-action:hover{color:#fff}
+    .notification-entry-action.delete:hover{color:#ff9292}
+    @media(max-width:600px){.account-widget{right:8px!important;top:8px!important;gap:6px!important}.notification-center-button{width:39px;height:39px}.account-widget-divider{height:23px;margin:0}.notification-center-menu{left:auto;right:0;width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 76px)}}
+  </style>
+
+
+  <style id="sentinel-social-styles">
+/* ===== SENTINEL SOCIAL / FRIENDS & MESSAGES ===== */
+.social-launch-button{position:relative;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:50%;color:rgba(255,255,255,.82);background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 5px 15px rgba(0,0,0,.2);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.social-launch-button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.12)}
+.social-launch-button>svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.social-launch-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border:2px solid #101012;border-radius:20px;color:#09090a;background:#fff;font:800 8px Inter,sans-serif}
+.social-launch-badge[hidden]{display:none}
+.social-overlay{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.68);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s,visibility 0s linear .24s}
+.social-overlay.visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s,visibility 0s}
+.social-shell{position:relative;width:min(1120px,calc(100vw - 36px));height:min(780px,calc(100dvh - 36px));min-height:420px;overflow:hidden;display:grid;grid-template-rows:76px minmax(0,1fr);border:1px solid rgba(255,255,255,.2);border-radius:25px;background:linear-gradient(145deg,rgba(28,28,30,.985),rgba(9,9,10,.99) 58%,rgba(17,17,19,.985));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 35px 120px rgba(0,0,0,.65);transform:translateY(12px) scale(.985);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.social-overlay.visible .social-shell{transform:translateY(0) scale(1)}
+.social-app-header{min-width:0;display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.018)}
+.social-app-brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.social-app-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.19);border-radius:12px;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.social-app-mark svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.social-app-kicker{display:block;color:rgba(255,255,255,.35);font-size:8px;font-weight:800;letter-spacing:.16em}
+.social-app-brand h2{margin-top:4px;color:#fff;font-size:16px;font-weight:750;letter-spacing:-.03em}
+.social-app-tabs{height:100%;display:flex;align-items:center;gap:5px;margin-left:auto}
+.social-app-tab{position:relative;height:38px;padding:0 16px;border:1px solid transparent;border-radius:11px;color:rgba(255,255,255,.47);background:transparent;font:650 11px Inter,sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.social-app-tab:hover{color:#fff;background:rgba(255,255,255,.055)}
+.social-app-tab.active{color:#fff;border-color:rgba(255,255,255,.11);background:rgba(255,255,255,.085);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.social-close-button{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:11px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.045);cursor:pointer;transition:background .18s,color .18s}
+.social-close-button:hover{color:#fff;background:rgba(255,255,255,.11)}
+.social-close-button svg,.social-back-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-workspace{min-height:0;display:grid;grid-template-columns:310px minmax(0,1fr)}
+.social-sidebar{min-height:0;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.11)}
+.social-search-wrap{height:40px;flex:0 0 40px;display:flex;align-items:center;gap:9px;margin:17px 15px 12px;padding:0 11px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045);transition:border-color .18s,background .18s}
+.social-search-wrap:focus-within{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+.social-search-wrap svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:rgba(255,255,255,.43);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-search-wrap input{width:100%;min-width:0;border:0;outline:0;color:#fff;background:transparent;font:10px Inter,sans-serif}
+.social-search-wrap input::placeholder{color:rgba(255,255,255,.31)}
+.social-search-wrap kbd{padding:3px 5px;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:rgba(255,255,255,.28);font:8px Inter,sans-serif;white-space:nowrap}
+.social-search-results{max-height:225px;overflow:auto;margin:0 10px 10px;padding:5px;border:1px solid rgba(255,255,255,.11);border-radius:13px;background:rgba(255,255,255,.035)}
+.social-search-results[hidden]{display:none}
+.social-search-empty,.social-inline-empty{padding:17px 11px;color:rgba(255,255,255,.34);font-size:10px;line-height:1.55;text-align:center}
+.social-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 17px 9px}
+.social-sidebar-heading strong{display:block;color:rgba(255,255,255,.85);font-size:11px;font-weight:750}
+.social-sidebar-heading span{display:block;margin-top:4px;color:rgba(255,255,255,.29);font-size:8.5px}
+.social-add-button{width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:rgba(255,255,255,.72);background:rgba(255,255,255,.05);cursor:pointer}
+.social-add-button:hover{color:#fff;background:rgba(255,255,255,.11)}
+.social-add-button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-sidebar-list{min-height:0;flex:1;overflow:auto;padding:0 9px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+.social-contact-row{width:100%;min-height:62px;display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;border-radius:13px;color:#fff;background:transparent;text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
+.social-contact-row:hover{background:rgba(255,255,255,.055)}
+.social-contact-row.active{border-color:rgba(255,255,255,.13);background:linear-gradient(100deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+.social-avatar{position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:visible;border:1px solid rgba(255,255,255,.16);border-radius:50%;color:#fff;background:linear-gradient(145deg,#45464b,#171719);background-position:center;background-size:cover;font-size:10px;font-weight:750}
+.social-avatar.has-image{background-color:#161618}
+.social-avatar.large{width:40px;height:40px;flex-basis:40px;font-size:12px}
+.social-online-indicator{position:absolute;right:-1px;bottom:0;width:10px;height:10px;border:2px solid #171719;border-radius:50%;background:#c9f5d6}
+.social-contact-copy,.social-user-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.social-contact-copy strong,.social-user-copy strong{overflow:hidden;color:rgba(255,255,255,.9);font-size:10px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.social-contact-copy span,.social-user-copy span{overflow:hidden;color:rgba(255,255,255,.34);font-size:8.5px;text-overflow:ellipsis;white-space:nowrap}
+.social-contact-trailing{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:rgba(255,255,255,.28)}
+.social-contact-trailing small{font-size:8px}
+.social-unread-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.42)}
+.social-sidebar-foot{height:38px;flex:0 0 38px;display:flex;align-items:center;gap:7px;padding:0 17px;border-top:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.26);font-size:8px}
+.social-live-indicator{width:6px;height:6px;border-radius:50%;background:#d9f4e3;box-shadow:0 0 8px rgba(217,244,227,.4)}
+.social-main{position:relative;min-width:0;min-height:0;display:grid;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.025),transparent 55%)}
+.social-empty-state{align-self:center;justify-self:center;max-width:380px;padding:28px;text-align:center}
+.social-empty-state[hidden],.social-chat-pane[hidden]{display:none}
+.social-empty-icon{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid rgba(255,255,255,.14);border-radius:19px;color:rgba(255,255,255,.85);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 15px 35px rgba(0,0,0,.25)}
+.social-empty-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.social-empty-state h3{color:#fff;font-size:16px;font-weight:750;letter-spacing:-.025em}
+.social-empty-state p{margin:9px auto 17px;color:rgba(255,255,255,.37);font-size:10px;line-height:1.65}
+.social-empty-cta{padding:10px 15px;border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#111;background:#f1f1f1;font:700 9px Inter,sans-serif;cursor:pointer}
+.social-chat-pane{min-width:0;min-height:0;display:grid;grid-template-rows:67px minmax(0,1fr) auto auto}
+.social-chat-header{min-width:0;display:flex;align-items:center;gap:11px;padding:0 21px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.014)}
+.social-chat-avatar-wrap{position:relative;flex:0 0 auto;display:flex}
+.social-chat-heading{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.social-chat-heading strong{overflow:hidden;color:#fff;font-size:11px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.social-chat-heading span{overflow:hidden;color:rgba(255,255,255,.34);font-size:8.5px;text-overflow:ellipsis;white-space:nowrap}
+.social-chat-lock{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.3);font-size:8px;white-space:nowrap}
+.social-chat-lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-back-button{display:none;width:30px;height:30px;flex:0 0 30px;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.social-messages-list{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:22px 24px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent;overscroll-behavior:contain}
+.social-chat-empty{margin:auto;display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.35);text-align:center}
+.social-chat-empty .social-empty-icon{width:47px;height:47px;margin:0 0 6px;border-radius:15px}
+.social-chat-empty .social-empty-icon svg{width:21px;height:21px}
+.social-chat-empty strong{color:rgba(255,255,255,.75);font-size:11px}
+.social-chat-empty>span{font-size:9px}
+.social-date-divider{align-self:center;margin:8px 0 5px;padding:5px 9px;border:1px solid rgba(255,255,255,.07);border-radius:20px;color:rgba(255,255,255,.31);background:rgba(255,255,255,.025);font-size:8px}
+.social-message{position:relative;max-width:min(76%,540px);display:flex;align-items:flex-end;gap:7px}
+.social-message.mine{align-self:flex-end}
+.social-message.theirs{align-self:flex-start}
+.social-message-bubble{min-width:62px;padding:10px 12px 7px;border:1px solid rgba(255,255,255,.1);border-radius:15px 15px 15px 5px;color:rgba(255,255,255,.88);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.social-message.mine .social-message-bubble{border-color:rgba(255,255,255,.17);border-radius:15px 15px 5px 15px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.075))}
+.social-message-text,.social-message-bubble p{margin:0;color:rgba(255,255,255,.9);font-size:10px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.social-message-meta{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:4px;color:rgba(255,255,255,.3);font-size:7px}
+.social-read-receipt{color:rgba(255,255,255,.55)}
+.social-message-actions{display:flex;gap:3px;opacity:0;transition:opacity .16s}
+.social-message:hover .social-message-actions{opacity:1}
+.social-message-actions button{width:23px;height:23px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:rgba(255,255,255,.5);background:rgba(0,0,0,.28);cursor:pointer}
+.social-message-actions button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.social-message-actions svg,.social-download-button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-message-image{display:block;max-width:min(360px,100%);max-height:260px;object-fit:contain;border-radius:9px;cursor:zoom-in}
+.social-audio-player{display:block;width:min(280px,100%);height:34px;filter:invert(.88) grayscale(1);opacity:.9}
+.social-attachment-meta{margin-top:5px;color:rgba(255,255,255,.5);font-size:8px}
+.social-file-card{min-width:210px;max-width:300px;display:flex;align-items:center;gap:9px}
+.social-file-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:9px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.055)}
+.social-file-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.social-file-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.social-file-copy strong{max-width:205px;overflow:hidden;color:#fff;font-size:9px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.social-file-copy small{color:rgba(255,255,255,.35);font-size:8px}
+.social-download-button{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:8px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.06);cursor:pointer}
+.social-download-button:hover{background:rgba(255,255,255,.14)}
+.social-typing-indicator{display:flex;align-items:center;gap:4px;padding:0 26px 8px;color:rgba(255,255,255,.38)}
+.social-typing-indicator[hidden]{display:none}
+.social-typing-indicator span{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55);animation:socialTypingPulse .9s infinite ease-in-out alternate}
+.social-typing-indicator span:nth-child(2){animation-delay:.15s}.social-typing-indicator span:nth-child(3){animation-delay:.3s}
+.social-typing-indicator em{margin-left:4px;font-size:8px;font-style:normal}
+@keyframes socialTypingPulse{to{opacity:.25;transform:translateY(-3px)}}
+.social-composer-area{padding:10px 18px 13px;border-top:1px solid rgba(255,255,255,.075);background:rgba(0,0,0,.12)}
+.social-record-status{margin:0 0 8px 6px;color:rgba(255,255,255,.67);font-size:8px}
+.social-record-status[hidden]{display:none}
+.social-composer{position:relative;display:flex;align-items:flex-end;gap:6px;padding:7px;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:border-color .18s,background .18s}
+.social-composer:focus-within{border-color:rgba(255,255,255,.27);background:rgba(255,255,255,.07)}
+.social-composer-tool,.social-send-button{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border:0;border-radius:9px;color:rgba(255,255,255,.58);background:transparent;cursor:pointer;transition:background .16s,color .16s}
+.social-composer-tool:hover{color:#fff;background:rgba(255,255,255,.09)}
+.social-composer-tool svg,.social-send-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-message-input-wrap{min-width:0;flex:1;display:flex;align-items:center;padding:3px 4px}
+.social-message-input-wrap textarea{width:100%;max-height:120px;min-height:22px;resize:none;overflow:auto;border:0;outline:0;color:#fff;background:transparent;font:10px/1.6 Inter,sans-serif;scrollbar-width:thin}
+.social-message-input-wrap textarea::placeholder{color:rgba(255,255,255,.3)}
+.social-send-button{color:#111;background:#f0f0f0}
+.social-send-button:hover{background:#fff}
+.social-send-button:disabled{opacity:.4;cursor:default}
+.social-voice-button.recording,.social-composer-tool.recording{color:#fff;background:rgba(255,255,255,.18);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.social-composer-foot{display:flex;justify-content:space-between;gap:10px;margin:7px 4px 0;color:rgba(255,255,255,.23);font-size:7px}
+.social-emoji-picker{position:absolute;z-index:20;right:43px;bottom:53px;width:232px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:9px;border:1px solid rgba(255,255,255,.17);border-radius:14px;background:rgba(24,24,26,.98);box-shadow:0 16px 45px rgba(0,0,0,.55)}
+.social-emoji-picker[hidden]{display:none}
+.social-emoji-picker button{height:31px;border:0;border-radius:7px;background:transparent;font-size:17px;cursor:pointer}.social-emoji-picker button:hover{background:rgba(255,255,255,.1)}
+.social-user-row,.social-request-row,.social-friend-card{min-height:52px;display:flex;align-items:center;gap:9px;padding:7px;border-bottom:1px solid rgba(255,255,255,.055)}
+.social-mini-action{flex:0 0 auto;padding:7px 9px;border:1px solid rgba(255,255,255,.15);border-radius:8px;color:rgba(255,255,255,.84);background:rgba(255,255,255,.06);font:650 8px Inter,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.social-mini-action:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.27)}
+.social-mini-action:disabled{opacity:.4;cursor:default}
+.social-mini-action.primary{color:#111;background:#eee;border-color:#eee}
+.social-mini-action.primary:hover{background:#fff}
+.social-friend-group{padding-bottom:10px}
+.social-group-heading{padding:12px 8px 7px;color:rgba(255,255,255,.34);font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.social-request-actions,.social-friend-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.social-icon-action{width:26px;height:26px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.04);font:400 17px Inter,sans-serif;cursor:pointer}
+.social-icon-action:hover{color:#fff;background:rgba(255,255,255,.12)}
+.social-friend-card{min-height:57px;border:1px solid rgba(255,255,255,.055);border-radius:12px;margin:4px 0;background:rgba(255,255,255,.018)}
+.social-friend-card .social-user-copy{margin-left:1px}
+.social-friend-card .social-avatar,.social-request-row .social-avatar,.social-user-row .social-avatar{width:32px;height:32px;flex-basis:32px;font-size:9px}
+.social-friend-card .social-mini-action{padding:6px 8px}
+body.social-open{overflow:hidden}
+@media(max-width:780px){
+ .social-overlay{padding:0}.social-shell{width:100%;height:100dvh;min-height:0;border-radius:0;border-left:0;border-right:0}
+ .social-workspace{grid-template-columns:280px minmax(0,1fr)}
+ .social-app-header{gap:10px;padding:0 14px}.social-app-brand{min-width:0}.social-app-kicker{font-size:7px}.social-app-brand h2{font-size:14px}.social-app-tab{padding:0 11px}
+}
+@media(max-width:620px){
+ .social-shell{grid-template-rows:65px minmax(0,1fr)}.social-app-header{gap:8px}.social-app-mark{width:31px;height:31px;border-radius:10px}.social-app-brand{gap:8px}.social-app-brand h2{font-size:13px}.social-app-kicker{font-size:6px}.social-app-tabs{gap:2px}.social-app-tab{height:33px;padding:0 9px;font-size:9px}.social-close-button{width:30px;height:30px;flex-basis:30px}
+ .social-workspace{position:relative;display:block}.social-sidebar{height:100%;border-right:0}.social-main{position:absolute;inset:0;display:none;background:#0d0d0f}.social-shell.chat-open .social-sidebar{display:none}.social-shell.chat-open .social-main{display:grid}.social-back-button{display:grid}.social-chat-header{padding:0 12px;gap:8px}.social-chat-lock{font-size:0}.social-chat-lock svg{width:15px;height:15px}.social-messages-list{padding:16px 12px 10px}.social-message{max-width:87%}.social-composer-area{padding:9px 9px calc(10px + env(safe-area-inset-bottom))}.social-composer-foot{font-size:6.5px}.social-chat-pane{grid-template-rows:61px minmax(0,1fr) auto auto}
+}
+@media(max-width:390px){.social-app-tabs{margin-left:auto}.social-app-tab{padding:0 7px}.social-app-brand{gap:6px}.social-app-mark{width:28px;height:28px}.social-composer{gap:2px;padding:6px}.social-composer-tool,.social-send-button{width:28px;height:28px;flex-basis:28px}.social-composer-foot span:last-child{display:none}}
+
+
+.social-dialog-root{position:absolute;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.62);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.social-dialog-root[hidden]{display:none}
+.social-dialog{width:min(410px,100%);max-height:min(80%,620px);overflow:auto;padding:21px;border:1px solid rgba(255,255,255,.17);border-radius:19px;background:linear-gradient(145deg,rgba(33,33,36,.99),rgba(12,12,14,.99));box-shadow:0 25px 80px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12)}
+.social-dialog h3{margin:0;color:#fff;font-size:14px;font-weight:750}
+.social-dialog p{margin:8px 0 0;color:rgba(255,255,255,.48);font-size:10px;line-height:1.6}
+.social-dialog input{width:100%;height:39px;margin-top:16px;padding:0 11px;border:1px solid rgba(255,255,255,.15);border-radius:10px;outline:0;color:#fff;background:rgba(255,255,255,.055);font:10px Inter,sans-serif}
+.social-dialog input:focus{border-color:rgba(255,255,255,.38)}
+.social-dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:19px}
+.social-dialog-actions button{min-width:76px;padding:9px 12px;border:1px solid rgba(255,255,255,.15);border-radius:9px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);font:650 9px Inter,sans-serif;cursor:pointer}
+.social-dialog-actions button.primary{border-color:#eee;color:#111;background:#eee}
+.social-dialog-actions button.danger{border-color:rgba(255,120,120,.35);color:#ffd0d0;background:rgba(150,35,35,.18)}
+.social-profile-top{display:flex;align-items:center;gap:13px;margin:17px 0}
+.social-profile-top .social-avatar{width:58px;height:58px;flex-basis:58px;font-size:16px}
+.social-profile-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.social-profile-copy strong{color:#fff;font-size:13px}
+.social-profile-copy span{color:rgba(255,255,255,.4);font-size:9px}
+.social-profile-details{display:grid;gap:8px;margin-top:13px;padding-top:13px;border-top:1px solid rgba(255,255,255,.08)}
+.social-profile-detail{display:flex;justify-content:space-between;gap:15px;color:rgba(255,255,255,.38);font-size:9px}
+.social-profile-detail strong{color:rgba(255,255,255,.8);font-weight:600;text-align:right}
+.social-friend-popover button{display:flex;align-items:center;gap:8px}
+.social-friend-popover button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.social-friend-card{position:relative}.social-friend-popover{position:absolute;z-index:30;right:8px;top:48px;width:144px;display:flex;flex-direction:column;gap:3px;padding:5px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(25,25,27,.98);box-shadow:0 12px 32px rgba(0,0,0,.5)}.social-friend-popover button{padding:9px 10px;border:0;border-radius:7px;color:rgba(255,255,255,.8);background:transparent;text-align:left;font:600 9px Inter,sans-serif;cursor:pointer}.social-friend-popover button:hover{background:rgba(255,255,255,.09)}.social-friend-popover button.danger{color:#ff9797}
+
+</style>
+  <meta name="sentinel-build" content="v00.00.21">
 </head>
 
 <body>
@@ -2943,7 +3178,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
       <div class="glass-edge-highlight"></div>
       <div class="glass-content">
         <div class="auth-logo-row">
-          <img src="https://raw.githubusercontent.com/x4tmq/Sentinel-Script/refs/heads/main/favicon.ico" alt="Sentinel Script">
+          <img src="https://github.com/x4tmqq/Sentinel-Website/blob/main/Icons/Sentinel_Icon.png?raw=true" alt="Sentinel Script">
           <span>Sentinel Script</span>
         </div>
         <div class="auth-tabs">
@@ -2994,7 +3229,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
         <div class="profile-banner" id="profileBannerPreview" role="button" tabindex="0" aria-label="Change banner">
           <div class="profile-banner-hint"><span>＋</span> Change banner</div>
         </div>
-        <input type="file" id="bannerFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <input type="file" id="bannerFileInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
         <div class="profile-avatar-row">
           <div class="profile-avatar-wrap" id="profileAvatarWrap" role="button" tabindex="0" aria-label="Change profile picture">
             <div class="account-avatar" id="profileAvatarPreview" style="width:100%;height:100%;font-size:22px"></div>
@@ -3077,7 +3312,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
     </div>
   </div>
 
-  <div class="profile-crop-overlay" id="profileCropOverlay" aria-hidden="true"><div class="profile-crop-card" role="dialog" aria-modal="true" aria-labelledby="profileCropTitle"><div class="crop-sheet-grabber"></div><div class="crop-sheet-header"><div><span class="crop-eyebrow">IMAGE EDITOR</span><h3 id="profileCropTitle">Adjust your image</h3><p>Drag to reposition · Slide to zoom</p></div><span class="crop-live-dot" aria-hidden="true"></span></div><div class="profile-crop-preview" id="profileCropViewport"><img id="profileCropImage" alt="Image crop preview"><div class="crop-preview-vignette" aria-hidden="true"></div></div><div class="crop-control-row"><label for="profileCropZoom">ZOOM</label><span>1× — 3×</span></div><input class="crop-zoom-slider" id="profileCropZoom" type="range" min="1" max="3" step="0.01" value="1"><div class="profile-crop-actions"><button type="button" id="profileCropCancel">Cancel</button><button type="button" id="profileCropApply"><span class="crop-check-icon" aria-hidden="true">✓</span> Use image</button></div></div></div>
+  <div class="profile-crop-overlay" id="profileCropOverlay" aria-hidden="true"><div class="profile-crop-card" role="dialog" aria-modal="true" aria-labelledby="profileCropTitle"><div class="crop-sheet-grabber"></div><div class="crop-sheet-header"><div><span class="crop-eyebrow">IMAGE EDITOR</span><h3 id="profileCropTitle">Adjust your image</h3><p>Drag to reposition · Slide to zoom</p></div><span class="crop-live-dot" aria-hidden="true"></span></div><div class="profile-crop-preview" id="profileCropViewport"><img id="profileCropImage" alt="Image crop preview"><div class="crop-circle-mask" aria-hidden="true"></div><div class="crop-preview-vignette" aria-hidden="true"></div></div><div class="crop-control-row"><label for="profileCropZoom">ZOOM</label><span>1× — 3×</span></div><input class="crop-zoom-slider" id="profileCropZoom" type="range" min="1" max="3" step="0.01" value="1"><div class="profile-crop-actions"><button type="button" id="profileCropCancel">Cancel</button><button type="button" id="profileCropApply"><span class="crop-check-icon" aria-hidden="true">✓</span> Use image</button></div></div></div>
 
   <!-- ===== TOP ISLAND ===== -->
   <div class="top-island glass" id="topIsland">
@@ -3100,6 +3335,25 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 
   <!-- Fixed account control: independent from the centered social island -->
   <div class="account-widget" id="accountWidget">
+    <div class="notification-center-wrap" id="notificationCenterWrap">
+      <button type="button" class="notification-center-button" id="notificationCenterButton" aria-label="Open notifications" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <span class="notification-center-badge" id="notificationCenterBadge" hidden>0</span>
+      </button>
+      <div class="notification-center-menu glass" id="notificationCenterMenu" aria-label="Notifications" aria-hidden="true">
+        <div class="glass-sheen"></div><div class="glass-edge-highlight"></div>
+        <div class="glass-content">
+          <div class="notification-center-header"><div><div class="notification-center-title">Notifications</div><div class="notification-center-subtitle" id="notificationCenterSubtitle">You're all caught up</div></div><button type="button" class="notification-mark-all" id="notificationMarkAll">Mark all read</button></div>
+          <div class="notification-center-list" id="notificationCenterList"><div class="notification-center-empty">No notifications yet.</div></div>
+        </div>
+      </div>
+    </div>
+  <button type="button" class="social-launch-button" id="socialLaunchButton" aria-label="Open friends and chat" aria-haspopup="dialog" aria-expanded="false" title="Friends">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <span class="social-launch-badge" id="socialLaunchBadge" hidden>0</span>
+  </button>
+
+    <span class="account-widget-divider" aria-hidden="true"></span>
     <div class="account-bubble-pair">
       <svg class="account-metaballs" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs><filter id="accountGoo" x="-30%" y="-100%" width="160%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8.5" result="goo"/></filter></defs>
@@ -3206,7 +3460,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
       <div class="script-card-tilt-wrap">
         <article class="script-card" data-delay="0" data-script-id="examination">
           <div class="card-thumb">
-            <img src="https://raw.githubusercontent.com/x4tmqq/Sentinel-Script/refs/heads/main/ExaminationBanner1.webp" alt="Examination" loading="lazy">
+            <img src="https://raw.githubusercontent.com/x4tmqq/Sentinel-Website/e9a6537390e8b13362802067c0a857c24a7144ed/GameBanners/ExaminationBanner1.webp" alt="Examination" loading="lazy">
             <div class="thumb-overlay"></div>
           </div>
           <div class="card-body">
@@ -3572,6 +3826,59 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
     </section>
   </div>
 
+  <div class="social-overlay" id="socialOverlay" aria-hidden="true">
+    <section class="social-shell glass" id="socialShell" role="dialog" aria-modal="true" aria-labelledby="socialAppTitle">
+      <div class="social-app-header">
+        <div class="social-app-brand">
+          <span class="social-app-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <div><span class="social-app-kicker">SENTINEL / SOCIAL</span><h2 id="socialAppTitle">Friends</h2></div>
+        </div>
+        <button type="button" class="social-close-button" id="socialCloseButton" aria-label="Close social panel"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+      <div class="social-workspace">
+        <aside class="social-sidebar">
+          <div class="social-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="socialSearchInput" type="search" autocomplete="off" placeholder="Find people by username..." aria-label="Search users">
+          </div>
+          <div class="social-search-results" id="socialSearchResults" hidden></div>
+          <div class="social-sidebar-list" id="socialSidebarList"></div>
+          <div class="social-sidebar-foot"><span class="social-live-indicator"></span> Secure, private conversations</div>
+        </aside>
+        <main class="social-main">
+          <div class="social-empty-state" id="socialEmptyState">
+            <div class="social-empty-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-4-.9L3 21l1.5-4.1A8.3 8.3 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+            <h3>Your friends, your conversations.</h3><p>Select a friend to open your private conversation, or search for someone new.</p>
+          </div>
+          <section class="social-chat-pane" id="socialChatPane" hidden>
+            <header class="social-chat-header">
+              <button type="button" class="social-back-button" id="socialBackButton" aria-label="Back to list"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="social-chat-avatar-wrap" id="socialChatAvatarWrap"></div>
+              <div class="social-chat-heading"><strong id="socialChatName">Friend</strong><span id="socialChatHandle">@username</span></div>
+              <span class="social-chat-lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Private chat</span>
+            </header>
+            <div class="social-messages-list" id="socialMessagesList" aria-live="polite"></div>
+            <div class="social-typing-indicator" id="socialTypingIndicator" hidden><span></span><span></span><span></span><em></em></div>
+            <div class="social-composer-area">
+              <div class="social-record-status" id="socialRecordStatus" hidden>Recording…</div>
+              <div class="social-composer">
+                <input id="socialFileInput" type="file" multiple hidden>
+                <button type="button" class="social-composer-tool" id="socialAttachButton" title="Attach files"><svg viewBox="0 0 24 24"><path d="m21.4 11.1-8.5 8.5a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+                <div class="social-message-input-wrap"><textarea id="socialMessageInput" rows="1" maxlength="4000" placeholder="Write a message…" aria-label="Write a message"></textarea></div>
+                <button type="button" class="social-composer-tool" id="socialEmojiButton" title="Emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button>
+                <button type="button" class="social-composer-tool" id="socialVoiceButton" title="Record a voice message"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button>
+                <button type="button" class="social-send-button" id="socialSendButton" title="Send message"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+                <div class="social-emoji-picker" id="socialEmojiPicker" hidden></div>
+              </div>
+              <div class="social-composer-foot"><span>Enter to send · Shift + Enter for a new line</span><span>Files up to 20 MB · Voice notes up to 2 min</span></div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="social-dialog-root" id="socialDialogRoot" hidden></div>
+    </section>
+  </div>
+
   <div class="notification-container" id="notificationContainer"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3589,29 +3896,138 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
     /* ============================================================
        UTILITIES
     ============================================================ */
+    const _notifAudio = new Audio("https://github.com/x4tmqq/Sentinel-Website/raw/refs/heads/main/Sounds/Notification.mp3");
+    _notifAudio.volume = 0.45;
+    const SENTINEL_NOTIFICATION_STORAGE = "sentinel-notification-inbox-v1";
+    let sentinelInbox = [];
+    try {
+      const storedInbox = JSON.parse(localStorage.getItem(SENTINEL_NOTIFICATION_STORAGE) || "[]");
+      sentinelInbox = Array.isArray(storedInbox) ? storedInbox.filter(item => item && typeof item.id === "string") : [];
+    } catch (_) { sentinelInbox = []; }
+
+    function persistNotificationInbox() {
+      try { localStorage.setItem(SENTINEL_NOTIFICATION_STORAGE, JSON.stringify(sentinelInbox.slice(0,100))); } catch (_) {}
+    }
+    function formatNotificationTime(timestamp) {
+      const date = new Date(timestamp);
+      if (Number.isNaN(date.getTime())) return "";
+      return new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(date);
+    }
+    function renderNotificationInbox() {
+      const list = document.getElementById("notificationCenterList");
+      const badge = document.getElementById("notificationCenterBadge");
+      const subtitle = document.getElementById("notificationCenterSubtitle");
+      if (!list) return;
+      const unread = sentinelInbox.filter(item => !item.read).length;
+      if (badge) { badge.textContent = unread > 99 ? "99+" : String(unread); badge.hidden = unread === 0; }
+      if (subtitle) subtitle.textContent = unread ? `${unread} unread notification${unread === 1 ? "" : "s"}` : `${sentinelInbox.length} notification${sentinelInbox.length === 1 ? "" : "s"}`;
+      list.replaceChildren();
+      if (!sentinelInbox.length) {
+        const empty = document.createElement("div"); empty.className = "notification-center-empty"; empty.textContent = "No notifications yet."; list.appendChild(empty); return;
+      }
+      sentinelInbox.forEach(item => {
+        const entry = document.createElement("article"); entry.className = "notification-entry" + (item.read ? "" : " unread");
+        const icon = document.createElement("div"); icon.className = "notification-entry-icon";
+        icon.innerHTML = item.type === "success" ? '<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+        const main = document.createElement("div"); main.className = "notification-entry-main";
+        const title = document.createElement("div"); title.className = "notification-entry-title"; title.textContent = item.title || "Notification";
+        const message = document.createElement("div"); message.className = "notification-entry-message"; message.textContent = item.message || "";
+        const time = document.createElement("div"); time.className = "notification-entry-time"; time.textContent = formatNotificationTime(item.createdAt);
+        const actions = document.createElement("div"); actions.className = "notification-entry-actions";
+        const toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "notification-entry-action"; toggle.textContent = item.read ? "Mark unread" : "Mark read";
+        toggle.addEventListener("click",() => { item.read = !item.read; persistNotificationInbox(); renderNotificationInbox(); });
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "notification-entry-action delete"; remove.textContent = "Delete";
+        remove.addEventListener("click",() => {
+          if (entry.classList.contains("is-removing")) return;
+          entry.classList.add("is-removing");
+          remove.disabled = true;
+          const menu = document.getElementById("notificationCenterMenu");
+          const lockedHeight = menu ? menu.getBoundingClientRect().height : 0;
+          window.setTimeout(() => {
+            if (menu && lockedHeight) menu.style.height = `${lockedHeight}px`;
+            sentinelInbox = sentinelInbox.filter(entryItem => entryItem.id !== item.id);
+            persistNotificationInbox();
+            renderNotificationInbox();
+            if (menu && lockedHeight) {
+              // Measure the new natural height without letting the panel jump.
+              menu.style.height = "auto";
+              const targetHeight = menu.getBoundingClientRect().height;
+              menu.style.height = `${lockedHeight}px`;
+              menu.offsetHeight;
+              requestAnimationFrame(() => {
+                menu.style.height = `${targetHeight}px`;
+                const finishResize = event => {
+                  if (event.propertyName !== "height") return;
+                  menu.removeEventListener("transitionend", finishResize);
+                  menu.style.height = "";
+                };
+                menu.addEventListener("transitionend", finishResize);
+                // Fallback in case the browser does not fire transitionend.
+                window.setTimeout(() => {
+                  if (menu.style.height) menu.style.height = "";
+                  menu.removeEventListener("transitionend", finishResize);
+                }, 360);
+              });
+            }
+          }, 290);
+        });
+        actions.append(toggle,remove); main.append(title,message,time,actions); entry.append(icon,main); list.appendChild(entry);
+      });
+    }
+    function addInboxNotification(title,message,type) {
+      sentinelInbox.unshift({id:(globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`),title:String(title || "Notification"),message:String(message || ""),type:type === "success" ? "success" : "error",createdAt:new Date().toISOString(),read:false});
+      sentinelInbox = sentinelInbox.slice(0,100); persistNotificationInbox(); renderNotificationInbox();
+    }
     function showNotification(title, message, type) {
+      const preferences = window.__sentinelSettings || {};
+      if (preferences.enableNotifications === false) return;
+      addInboxNotification(title,message,type);
       const c = document.getElementById("notificationContainer");
       if (!c) return;
+      if (preferences.playNotificationSounds !== false) {
+        try {
+          const s = _notifAudio.cloneNode();
+          const volume = Number(preferences.notificationVolume);
+          s.volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0.45;
+          s.play().catch(() => {});
+        } catch (_) {}
+      }
       const n = document.createElement("div");
       n.className = "notification";
       const icon = document.createElement("div");
       icon.className = "notification-icon " + (type === "success" ? "success" : "error");
       icon.innerHTML = type === "success"
         ? '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-        : '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        : '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' ;
       const content = document.createElement("div");
       content.className = "notification-content";
       content.innerHTML = '<div class="notification-title"></div><div class="notification-message"></div>';
       content.querySelector(".notification-title").textContent = title;
       content.querySelector(".notification-message").textContent = message;
-      n.append(icon, content);
-      c.appendChild(n);
+      n.append(icon, content); c.appendChild(n);
       requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add("show")));
-      setTimeout(() => {
-        n.classList.remove("show"); n.classList.add("hide");
-        setTimeout(() => n.remove(), 350);
-      }, 3000);
+      setTimeout(() => { n.classList.remove("show"); n.classList.add("hide"); setTimeout(() => n.remove(), 350); }, 3000);
     }
+
+    (function initNotificationCenter() {
+      const button = document.getElementById("notificationCenterButton");
+      const menu = document.getElementById("notificationCenterMenu");
+      const markAll = document.getElementById("notificationMarkAll");
+      function close() { menu?.classList.remove("visible"); menu?.setAttribute("aria-hidden","true"); button?.setAttribute("aria-expanded","false"); }
+      button?.addEventListener("click",event => {
+        event.stopPropagation();
+        const open = !menu?.classList.contains("visible");
+        document.getElementById("accountMenu")?.classList.remove("visible");
+        document.getElementById("accountBtn")?.setAttribute("aria-expanded","false");
+        menu?.classList.toggle("visible",open); menu?.setAttribute("aria-hidden",String(!open)); button.setAttribute("aria-expanded",String(open));
+        renderNotificationInbox();
+      });
+      menu?.addEventListener("click",event => event.stopPropagation());
+      markAll?.addEventListener("click",() => { sentinelInbox.forEach(item => item.read = true); persistNotificationInbox(); renderNotificationInbox(); });
+      document.addEventListener("click",close);
+      document.addEventListener("keydown",event => { if (event.key === "Escape") close(); });
+      renderNotificationInbox();
+    })();
 
     async function copyToClipboard(value) {
       if (navigator.clipboard?.writeText) {
@@ -4151,7 +4567,14 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
        EXECUTORS — live WEAO API integration (60-second refresh)
     ============================================================ */
     (() => {
-      const API = "https://weao.xyz/api/status/exploits";
+      // WEAO requires the User-Agent "WEAO-3PService" — requests without it are blocked by Cloudflare.
+      // If weao.xyz is unreachable, fall back to their alternative domains.
+      const API_URLS = [
+        "https://weao.xyz/api/status/exploits",
+        "https://whatexpsare.online/api/status/exploits",
+        "https://whatexploitsaretra.sh/api/status/exploits",
+      ];
+      const WEAO_HEADERS = { "Accept": "application/json", "User-Agent": "WEAO-3PService" };
       const grid = document.getElementById("executorGrid");
       const updatedLabel = document.getElementById("executorLastUpdated");
       const refreshButton = document.getElementById("executorRefresh");
@@ -4166,13 +4589,16 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
       const esc = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
       const val = value => value === undefined || value === null || value === "" ? "Not provided" : String(value);
       const validLink = value => { try { const u = new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
-      const platform = item => String(item.platform || item.type || "").toLowerCase();
+      // extype values from WEAO: "wexecutor" (Windows executor), "wexternal" (Windows external/inject),
+      // "mexecutor" (Mac executor), "aexecutor" (Android), "iexecutor" (iOS/Apple)
+      const getExtype = item => String(item.extype || item.type || "").toLowerCase();
+      const getPlatform = item => String(item.platform || "").toLowerCase();
       function belongs(item, filter) {
-        const p = platform(item), ext = String(item.extype || "").toLowerCase();
-        if (filter === "windows") return p.includes("windows") && !ext.includes("external") && !ext.includes("wexternal");
-        if (filter === "external") return p.includes("windows") && (ext.includes("external") || ext.includes("wexternal"));
-        if (filter === "mac") return p.includes("mac");
-        if (filter === "mobile") return /android|ios|iphone|ipad|apple/.test(p);
+        const p = getPlatform(item), ext = getExtype(item);
+        if (filter === "windows") return (p.includes("windows") || ext.startsWith("w")) && ext === "wexecutor";
+        if (filter === "external") return (p.includes("windows") || ext.startsWith("w")) && ext === "wexternal";
+        if (filter === "mac") return p.includes("mac") || ext.startsWith("m");
+        if (filter === "mobile") return /android|ios|iphone|ipad|apple/.test(p) || /^[ai]executor/.test(ext);
         return false;
       }
       function ring(label, raw) {
@@ -4206,7 +4632,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
               <div class="executor-card-identity">
                 <span class="executor-card-eyebrow">EXECUTOR</span>
                 <h3>${esc(item.title || "Unnamed executor")}</h3>
-                <div class="executor-card-platform">${esc(item.platform || item.type || "Platform unknown")}</div>
+                <div class="executor-card-platform">${esc(item.platform || "Platform unknown")}</div>
               </div>
               <span class="executor-status ${item.updateStatus === true ? "is-updated" : item.updateStatus === false ? "is-outdated" : ""}">${status}</span>
             </div>
@@ -4262,7 +4688,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 
         const present = value => value !== undefined && value !== null && value !== "";
         const general = [
-          ["Version", item.version], ["Platform", item.platform], ["Executor type", item.extype || item.type],
+          ["Version", item.version], ["Platform", item.platform], ["Executor type", item.extype],
           ["Update status", status],
           ["Free", item.free === true ? "Yes" : item.free === false ? "No" : null]
         ].filter(([, value]) => present(value));
@@ -4305,17 +4731,41 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
         if (!force && Date.now()-lastFetch < 60000) return;
         grid.innerHTML = `<div class="executor-state">Loading live executor data…</div>`;
         if (updatedLabel) updatedLabel.textContent = "Fetching WEAO data…";
-        try {
-          const response = await fetch(API,{method:"GET",mode:"cors",cache:"no-store",headers:{"Accept":"application/json"}});
-          if (!response.ok) throw new Error(`WEAO returned HTTP ${response.status}`);
-          const payload = await response.json();
-          const records = Array.isArray(payload) ? payload : Array.isArray(payload.data) ? payload.data : Array.isArray(payload.exploits) ? payload.exploits : null;
-          if (!records) throw new Error("Unexpected API response format");
-          allExecutors = records.filter(item => item && typeof item === "object");
-          lastFetch = Date.now(); render();
-          if (updatedLabel) updatedLabel.textContent = `Live data · refreshed ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`;
-        } catch (error) {
-          grid.innerHTML = `<div class="executor-state">Live data could not be loaded.<br><span style="display:block;margin-top:8px;font-size:10px;opacity:.7">${esc(error.message || "Network error")}</span><button type="button" class="executor-details-button" id="executorRetry" style="max-width:150px;margin:15px auto 0">Try again</button></div>`;
+        let lastError = null;
+        let succeeded = false;
+        for (const url of API_URLS) {
+          try {
+            const response = await fetch(url, {
+              method: "GET",
+              mode: "cors",
+              cache: "no-store",
+              headers: WEAO_HEADERS,
+            });
+            if (response.status === 429) {
+              const body = await response.json().catch(() => ({}));
+              const wait = body?.rateLimitInfo?.remainingTime;
+              throw new Error(`Rate limited by WEAO${wait ? ` — retry in ${wait}s` : ""}`);
+            }
+            if (!response.ok) throw new Error(`WEAO returned HTTP ${response.status}`);
+            const payload = await response.json();
+            const records = Array.isArray(payload) ? payload
+              : Array.isArray(payload.data) ? payload.data
+              : Array.isArray(payload.exploits) ? payload.exploits
+              : null;
+            if (!records) throw new Error("Unexpected API response format");
+            allExecutors = records.filter(item => item && typeof item === "object");
+            lastFetch = Date.now();
+            render();
+            if (updatedLabel) updatedLabel.textContent = `Live data · refreshed ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`;
+            succeeded = true;
+            break;
+          } catch (err) {
+            lastError = err;
+            // Try next domain
+          }
+        }
+        if (!succeeded) {
+          grid.innerHTML = `<div class="executor-state">Live data could not be loaded.<br><span style="display:block;margin-top:8px;font-size:10px;opacity:.7">${esc(lastError?.message || "Network error")}</span><button type="button" class="executor-details-button" id="executorRetry" style="max-width:150px;margin:15px auto 0">Try again</button></div>`;
           if (updatedLabel) updatedLabel.textContent = "WEAO API unavailable";
           document.getElementById("executorRetry")?.addEventListener("click",()=>load(true));
         }
@@ -6307,6 +6757,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 
         updateAccountUI(currentUser);
         hideAuthOverlay();
+        window.initSentinelSocial?.();
         return true;
       } catch (error) {
         console.error("Unable to load Sentinel profile:", error);
@@ -6413,6 +6864,9 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
       const menu = document.getElementById("accountMenu");
       btn?.addEventListener("click", (event) => {
         event.stopPropagation();
+        document.getElementById("notificationCenterMenu")?.classList.remove("visible");
+        document.getElementById("notificationCenterMenu")?.setAttribute("aria-hidden","true");
+        document.getElementById("notificationCenterButton")?.setAttribute("aria-expanded","false");
         const open = menu?.classList.toggle("visible");
         btn.setAttribute("aria-expanded", String(Boolean(open)));
       });
@@ -6515,11 +6969,17 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 
     async function uploadProfileImage(kind, file) {
       const status = document.getElementById("profileUploadStatus");
-      const maxBytes = kind === "avatar" ? 5 * 1024 * 1024 : 8 * 1024 * 1024;
+      const isGif = file.type === "image/gif";
+      const maxBytes = isGif
+        ? (kind === "avatar" ? 15 * 1024 * 1024 : 25 * 1024 * 1024)
+        : (kind === "avatar" ? 5 * 1024 * 1024 : 8 * 1024 * 1024);
       if (!currentUser?.id) throw new Error("You must be signed in to edit your profile.");
       if (!file) return;
       if (!ALLOWED_IMAGE_TYPES.has(file.type)) throw new Error("Unsupported format. Use JPG, PNG, WebP, or GIF.");
-      if (file.size > maxBytes) throw new Error(kind === "avatar" ? "The profile picture exceeds the 5 MB limit." : "The banner exceeds the 8 MB limit.");
+      if (file.size > maxBytes) {
+        if (isGif) throw new Error(kind === "avatar" ? "The GIF exceeds the 15 MB limit." : "The GIF exceeds the 25 MB limit.");
+        throw new Error(kind === "avatar" ? "The profile picture exceeds the 5 MB limit." : "The banner exceeds the 8 MB limit.");
+      }
 
       const extension = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" })[file.type];
       const path = `${currentUser.id}/${kind}-${crypto.randomUUID()}.${extension}`;
@@ -6616,10 +7076,10 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
       const image=document.getElementById("profileCropImage"), overlay=document.getElementById("profileCropOverlay"), zoom=document.getElementById("profileCropZoom");
       const url=URL.createObjectURL(file); image.src=url; image.dataset.objectUrl=url;
       const preview=document.getElementById("profileCropViewport");
-      preview.style.aspectRatio=kind==="avatar"?"1 / 1":"16 / 5";
-      preview.style.width=kind==="avatar"?"min(300px, 100%)":"100%";
-      preview.style.height="auto";
-      preview.style.marginInline="auto";
+      preview.classList.toggle("crop-preview--avatar", kind==="avatar");
+      preview.classList.toggle("crop-preview--banner", kind==="banner");
+      // Clear any residual inline styles from previous sessions
+      preview.style.aspectRatio=""; preview.style.width=""; preview.style.height=""; preview.style.marginInline="";
       overlay.classList.add("visible"); overlay.setAttribute("aria-hidden","false");
       await image.decode();
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -6667,13 +7127,23 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
     });
     document.getElementById("avatarFileInput")?.addEventListener("change", async event => {
       const file = event.target.files?.[0];
-      try { if(file) openProfileCrop(file,"avatar"); }
+      try {
+        if (file) {
+          if (file.type === "image/gif") { await uploadProfileImage("avatar", file); }
+          else { openProfileCrop(file, "avatar"); }
+        }
+      }
       catch (error) { setAuthError("profileEditError", error.message || "Picture upload failed."); }
       finally { event.target.value = ""; }
     });
     document.getElementById("bannerFileInput")?.addEventListener("change", async event => {
       const file = event.target.files?.[0];
-      try { if(file) openProfileCrop(file,"banner"); }
+      try {
+        if (file) {
+          if (file.type === "image/gif") { await uploadProfileImage("banner", file); }
+          else { openProfileCrop(file, "banner"); }
+        }
+      }
       catch (error) { setAuthError("profileEditError", error.message || "Banner upload failed."); }
       finally { event.target.value = ""; }
     });
@@ -6870,6 +7340,7 @@ html,body,*{scrollbar-width:thin;scrollbar-color:rgba(235,238,248,.34) rgba(255,
 
     /* ----- logout ----- */
     document.getElementById("logoutItem")?.addEventListener("click", async () => {
+      window.destroySentinelSocial?.();
       const { error } = await sb.auth.signOut();
       if (error) showNotification("Signed out", error.message, "error");
       currentUser = null;
@@ -7284,8 +7755,95 @@ html, body, body * { cursor: revert !important; }
   }
 </style>
 
-</body>
-</html>
+
+
+  <!-- ===== SENTINEL SETTINGS ===== -->
+  <button class="settings-open-button" id="settingsOpenButton" type="button" aria-label="Open settings" aria-controls="settingsPanel" aria-expanded="false">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.77 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.77a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.23 9c.2.46.65.76 1.15.76H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+  <div class="settings-backdrop" id="settingsBackdrop" aria-hidden="true"></div>
+  <aside class="settings-panel glass" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsPanelTitle" aria-hidden="true" inert>
+    <div class="settings-panel-glass-highlight" aria-hidden="true"></div>
+    <div class="settings-panel-inner">
+      <header class="settings-panel-header">
+        <div class="settings-panel-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.77 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.77a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.23 9c.2.46.65.76 1.15.76H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div class="settings-panel-heading">
+          <span class="settings-eyebrow">SENTINEL · PREFERENCES</span>
+          <h2 id="settingsPanelTitle">Settings</h2>
+          <p>Customize your experience.</p>
+        </div>
+      </header>
+
+      <section class="settings-section" aria-labelledby="settingsNotificationsTitle">
+        <div class="settings-section-heading">
+          <span id="settingsNotificationsTitle">Notifications</span>
+          <span class="settings-section-note">SITE ONLY</span>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-copy"><span>Enable Notifications</span><small>Show notifications inside Sentinel.</small></div>
+          <label class="ios-switch" aria-label="Enable Notifications"><input id="settingNotifications" type="checkbox" checked><span class="ios-switch-track"><span class="ios-switch-thumb"></span></span></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-copy"><span>Play Notification Sounds</span><small>Play a sound with site notifications.</small></div>
+          <label class="ios-switch" aria-label="Play Notification Sounds"><input id="settingNotificationSounds" type="checkbox" checked><span class="ios-switch-track"><span class="ios-switch-thumb"></span></span></label>
+        </div>
+        <div class="settings-range-block" id="notificationVolumeBlock">
+          <div class="settings-range-heading"><label for="settingNotificationVolume">Notifications Volume</label><output id="settingNotificationVolumeValue">45%</output></div>
+          <input class="ios-range" id="settingNotificationVolume" type="range" min="0" max="100" value="45" step="1">
+        </div>
+        <button class="settings-action-button" id="settingsTestNotification" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5V10a2 2 0 0 1 2-2h2.2L14 4v16l-5.8-4H6a2 2 0 0 1-2-2.5Z"/><path d="M18 9a5 5 0 0 1 0 6M20 6a9 9 0 0 1 0 12"/></svg>
+          <span>Send test notification</span>
+        </button>
+        <p class="settings-inline-hint" id="settingsNotificationHint" aria-live="polite"></p>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settingsWallpaperTitle">
+        <div class="settings-section-heading">
+          <span id="settingsWallpaperTitle">Wallpaper</span>
+          <span class="settings-section-note" id="wallpaperCount">LOADING</span>
+        </div>
+        <p class="settings-section-description">Choose a background from the Sentinel collection.</p>
+        <div class="settings-wallpaper-grid" id="settingsWallpaperGrid">
+          <div class="settings-wallpaper-loading"><span class="settings-loading-spinner"></span><span>Loading wallpapers…</span></div>
+        </div>
+        <input id="settingsWallpaperImportInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <button class="settings-action-button settings-import-button" id="settingsImportWallpaper" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          <span>Import Wallpaper</span>
+        </button>
+        <p class="settings-section-footnote">Your imported wallpaper is saved in this browser.</p>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settingsAppearanceTitle">
+        <div class="settings-section-heading"><span id="settingsAppearanceTitle">Appearance</span></div>
+        <div class="settings-range-block">
+          <div class="settings-range-heading"><label for="settingBackgroundStrength">Background Strength</label><output id="settingBackgroundStrengthValue">80%</output></div>
+          <input class="ios-range" id="settingBackgroundStrength" type="range" min="0" max="100" value="25" step="1">
+          <p class="settings-range-description">Higher values make the wallpaper darker.</p>
+        </div>
+        <div class="settings-range-block settings-range-separated">
+          <div class="settings-range-heading"><label for="settingBackgroundBlur">Background Blur</label><output id="settingBackgroundBlurValue">0 px</output></div>
+          <input class="ios-range" id="settingBackgroundBlur" type="range" min="0" max="24" value="0" step="1">
+        </div>
+      </section>
+
+      <section class="settings-section settings-section-last" aria-labelledby="settingsProfileTitle">
+        <div class="settings-section-heading"><span id="settingsProfileTitle">Profile</span></div>
+        <div class="settings-row">
+          <div class="settings-row-copy"><span>Auto Stretch Profile Picture</span><small>Fill the avatar frame edge to edge.</small></div>
+          <label class="ios-switch" aria-label="Auto Stretch Profile Picture"><input id="settingAvatarStretch" type="checkbox"><span class="ios-switch-track"><span class="ios-switch-thumb"></span></span></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-copy"><span>Auto Stretch Wallpaper</span><small>Stretch the wallpaper to fill the screen.</small></div>
+          <label class="ios-switch" aria-label="Auto Stretch Wallpaper"><input id="settingWallpaperStretch" type="checkbox"><span class="ios-switch-track"><span class="ios-switch-thumb"></span></span></label>
+        </div>
+      </section>
+      <div class="settings-panel-footer"><span class="settings-footer-dot"></span> Settings are saved automatically</div>
+    </div>
+  </aside>
 
 <style id="sentinel-v10-transition-polish">
 .auth-form-stage{isolation:isolate;}
@@ -7302,4 +7860,1495 @@ html, body, body * { cursor: revert !important; }
 #executorTabs .executor-switcher-pill{z-index:1!important;pointer-events:none!important}
 #executorTabs.is-pressed{cursor:grabbing}
 #executorTabs .executor-tab.is-drag-target{color:#fff!important}
+</style>
+
+  <style id="sentinel-settings-panel-styles">
+    :root {
+      --settings-glass: rgba(25,25,28,.76);
+      --settings-border: rgba(255,255,255,.17);
+      --site-wallpaper-strength: .80;
+      --site-wallpaper-blur: 0px;
+      --site-wallpaper-image: url("https://raw.githubusercontent.com/x4tmqq/Sentinel-Website/refs/heads/main/Wallpapers/WhiteRibbon.png");
+    }
+    body::before {
+      background:
+        linear-gradient(rgba(3,3,4,var(--site-wallpaper-strength,.80)),rgba(3,3,4,var(--site-wallpaper-strength,.80))),
+        var(--site-wallpaper-image) center / cover no-repeat,
+        radial-gradient(circle at 50% -10%,rgba(255,255,255,.10),transparent 34%),
+        radial-gradient(circle at 8% 60%,rgba(255,255,255,.035),transparent 30%),
+        radial-gradient(circle at 92% 75%,rgba(255,255,255,.04),transparent 28%);
+      background-attachment: fixed;
+      filter: blur(var(--site-wallpaper-blur,0px));
+      transform: scale(1.025);
+      opacity: 1;
+    }
+
+    .settings-open-button {
+      position: fixed !important; top: 19px !important; left: 20px !important; z-index: 21010 !important;
+      width: 46px !important; height: 46px !important; padding: 0 !important;
+      display: grid !important; place-items: center !important;
+      border: 1px solid rgba(255,255,255,.19) !important; border-radius: 50% !important;
+      color: rgba(255,255,255,.9) !important;
+      background: linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.045)) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(185%) !important; backdrop-filter: blur(26px) saturate(185%) !important;
+      box-shadow: inset 0 1.2px 0 rgba(255,255,255,.28),0 8px 26px rgba(0,0,0,.25) !important;
+      cursor: pointer !important; transition: none !important;
+      opacity: 1; visibility: visible; transform: none !important;
+    }
+    .settings-open-button:hover,.settings-open-button:active {
+      border-color: rgba(255,255,255,.19) !important; background: linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.045)) !important;
+      box-shadow: inset 0 1.2px 0 rgba(255,255,255,.28),0 8px 26px rgba(0,0,0,.25) !important;
+      transform: none !important;
+    }
+    .settings-open-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .settings-open-button.is-hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+    .settings-backdrop {
+      position: fixed; inset: 0; z-index: 21020; background: rgba(0,0,0,.22);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .32s ease,visibility 0s linear .32s;
+    }
+    .settings-backdrop.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .32s ease,visibility 0s; }
+    .settings-panel {
+      position: fixed !important; z-index: 21030 !important; top: 14px !important; bottom: 14px !important; left: 14px !important;
+      width: 358px !important; max-width: calc(100vw - 28px) !important; max-height: none !important;
+      padding: 0 !important; border-radius: 27px !important; overflow: hidden !important;
+      border: 1px solid rgba(255,255,255,.19) !important;
+      background: linear-gradient(145deg,rgba(35,35,39,.84),rgba(15,15,17,.75) 58%,rgba(27,27,30,.82)) !important;
+      -webkit-backdrop-filter: blur(38px) saturate(185%) contrast(108%) !important;
+      backdrop-filter: blur(38px) saturate(185%) contrast(108%) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.22),0 28px 90px rgba(0,0,0,.52),0 8px 28px rgba(0,0,0,.25) !important;
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translate3d(calc(-100% - 28px),0,0) scale(.985) !important;
+      transition: transform .48s cubic-bezier(.22,1,.36,1),opacity .32s ease,visibility 0s linear .48s !important;
+    }
+    .settings-panel.is-open {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0,0,0) scale(1) !important;
+      transition: transform .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s !important;
+    }
+    .settings-panel-glass-highlight { position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:inherit; background:radial-gradient(ellipse 75% 38% at 0% 0%,rgba(255,255,255,.11),transparent 70%),linear-gradient(115deg,rgba(255,255,255,.045),transparent 35%,transparent 75%,rgba(255,255,255,.035)); }
+    .settings-panel-inner { position:relative; z-index:1; height:100%; overflow-y:auto; overscroll-behavior:contain; padding:25px 22px 18px; scrollbar-width:none; }
+    .settings-panel-inner::-webkit-scrollbar { display:none; }
+    .settings-panel-header { display:flex; align-items:center; gap:13px; padding:2px 0 21px; border-bottom:1px solid rgba(255,255,255,.105); }
+    .settings-panel-mark { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.18); border-radius:14px; color:#fff; background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.045)); box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 16px rgba(0,0,0,.15); }
+    .settings-panel-mark svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+    .settings-panel-heading { min-width:0; }
+    .settings-eyebrow { display:block; margin-bottom:5px; color:rgba(255,255,255,.38); font-size:8px; line-height:1; font-weight:800; letter-spacing:.16em; }
+    .settings-panel-heading h2 { color:#fff; font-size:21px; font-weight:720; letter-spacing:-.045em; line-height:1.2; }
+    .settings-panel-heading p { margin-top:4px; color:rgba(235,237,245,.47); font-size:10px; }
+    .settings-section { padding:19px 0 18px; border-bottom:1px solid rgba(255,255,255,.095); }
+    .settings-section-last { border-bottom:0; padding-bottom:12px; }
+    .settings-section-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; color:rgba(255,255,255,.91); font-size:11px; font-weight:720; letter-spacing:.005em; }
+    .settings-section-note { color:rgba(255,255,255,.34); font-size:7px; font-weight:800; letter-spacing:.13em; }
+    .settings-section-description { margin:-5px 0 12px; color:rgba(235,237,245,.43); font-size:9px; line-height:1.6; }
+    .settings-row { min-height:49px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .settings-row-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .settings-row-copy > span { color:rgba(255,255,255,.88); font-size:10px; font-weight:590; }
+    .settings-row-copy small { color:rgba(235,237,245,.38); font-size:8px; line-height:1.45; }
+
+    /* iOS-style switches, based on the provided reference. */
+    .ios-switch { position:relative; display:inline-flex; align-items:center; flex:0 0 auto; width:43px; height:25px; cursor:pointer; }
+    .ios-switch input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; z-index:2; }
+    .ios-switch-track { position:absolute; inset:0; display:block; border:1px solid rgba(255,255,255,.14); border-radius:999px; background:rgba(155,158,165,.36); box-shadow:inset 0 1px 2px rgba(0,0,0,.12); transition:background .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .ios-switch-thumb { position:absolute; top:2px; left:2px; width:19px; height:19px; border-radius:50%; background:linear-gradient(180deg,#fff,#e9e9eb); box-shadow:0 1px 3px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06); transition:transform .24s cubic-bezier(.22,1,.36,1); }
+    .ios-switch input:checked + .ios-switch-track { border-color:rgba(126,232,164,.48); background:rgba(76,190,119,.78); box-shadow:inset 0 1px 2px rgba(0,0,0,.08),0 0 13px rgba(93,220,145,.08); }
+    .ios-switch input:checked + .ios-switch-track .ios-switch-thumb { transform:translateX(18px); }
+    .ios-switch input:focus-visible + .ios-switch-track { outline:2px solid rgba(255,255,255,.8); outline-offset:3px; }
+    .settings-range-block { margin-top:13px; }
+    .settings-range-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:11px; }
+    .settings-range-heading label { color:rgba(255,255,255,.75); font-size:9px; font-weight:580; }
+    .settings-range-heading output { color:rgba(255,255,255,.56); font-size:9px; font-weight:650; font-variant-numeric:tabular-nums; }
+    .ios-range { appearance:none !important; -webkit-appearance:none !important; display:block; width:100%; height:18px; margin:0; padding:0; border:0; outline:0; background:transparent; cursor:pointer; --range-progress:45%; }
+    .ios-range::-webkit-slider-runnable-track { height:4px; border-radius:999px; background:linear-gradient(to right,rgba(255,255,255,.92) 0%,rgba(255,255,255,.92) var(--range-progress),rgba(255,255,255,.18) var(--range-progress),rgba(255,255,255,.18) 100%); }
+    .ios-range::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:14px; height:14px; margin-top:-5px; border:1px solid rgba(255,255,255,.9); border-radius:50%; background:linear-gradient(180deg,#fff,#e7e7e9); box-shadow:0 1px 4px rgba(0,0,0,.36),0 0 0 2px rgba(255,255,255,.08); }
+    .ios-range::-moz-range-track { height:4px; border-radius:999px; background:rgba(255,255,255,.18); }
+    .ios-range::-moz-range-progress { height:4px; border-radius:999px; background:rgba(255,255,255,.92); }
+    .ios-range::-moz-range-thumb { width:12px; height:12px; border:1px solid rgba(255,255,255,.9); border-radius:50%; background:#f4f4f5; box-shadow:0 1px 4px rgba(0,0,0,.36); }
+    .ios-range:focus-visible { outline:1px solid rgba(255,255,255,.65); outline-offset:4px; border-radius:999px; }
+    .settings-range-description { margin-top:5px; color:rgba(235,237,245,.35); font-size:8px; }
+    .settings-range-separated { margin-top:16px; }
+    .settings-action-button { width:100%; min-height:37px; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; padding:8px 12px; border:1px solid rgba(255,255,255,.17); border-radius:12px; color:rgba(255,255,255,.86); background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.035)); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); font:600 9px "Inter",sans-serif; cursor:pointer; transition:background .18s,border-color .18s,transform .18s; }
+    .settings-action-button:hover { background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.055)); border-color:rgba(255,255,255,.25); transform:translateY(-1px); }
+    .settings-action-button:active { transform:translateY(0) scale(.99); }
+    .settings-action-button svg { width:14px; height:14px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .settings-inline-hint { min-height:12px; margin-top:7px; color:rgba(255,255,255,.4); font-size:8px; line-height:1.5; }
+    .settings-wallpaper-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .settings-wallpaper-card { position:relative; min-width:0; aspect-ratio:16/9; overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.13); border-radius:12px; background:rgba(255,255,255,.04); cursor:pointer; isolation:isolate; transition:border-color .2s,transform .2s,box-shadow .2s; }
+    .settings-wallpaper-card:hover { transform:translateY(-2px); border-color:rgba(255,255,255,.36); }
+    .settings-wallpaper-card.is-selected { border-color:rgba(255,255,255,.85); box-shadow:0 0 0 2px rgba(255,255,255,.11),0 5px 16px rgba(0,0,0,.2); }
+    .settings-wallpaper-card img { display:block; width:100%; height:100%; object-fit:cover; opacity:.87; transition:transform .35s ease,opacity .2s; }
+    .settings-wallpaper-card:hover img { transform:scale(1.055); opacity:1; }
+    .settings-wallpaper-card-name { position:absolute; inset:auto 0 0; z-index:1; padding:15px 7px 6px; overflow:hidden; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.78)); font-size:8px; font-weight:620; text-align:left; text-overflow:ellipsis; white-space:nowrap; }
+    .settings-wallpaper-card-check { position:absolute; top:7px; right:7px; z-index:2; width:18px; height:18px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; color:#080809; background:#fff; opacity:0; transform:scale(.7); transition:opacity .18s,transform .18s; }
+    .settings-wallpaper-card-check svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+    .settings-wallpaper-card.is-selected .settings-wallpaper-card-check { opacity:1; transform:scale(1); }
+    .settings-wallpaper-loading { grid-column:1/-1; min-height:72px; display:flex; align-items:center; justify-content:center; gap:9px; color:rgba(255,255,255,.4); font-size:9px; }
+    .settings-loading-spinner { width:14px; height:14px; border:1.5px solid rgba(255,255,255,.16); border-top-color:rgba(255,255,255,.8); border-radius:50%; animation:settingsSpin .8s linear infinite; }
+    @keyframes settingsSpin { to { transform:rotate(360deg); } }
+    .settings-import-button { margin-top:11px; }
+    .settings-section-footnote { margin-top:8px; color:rgba(255,255,255,.3); font-size:7.5px; line-height:1.5; }
+    .settings-panel-footer { display:flex; align-items:center; gap:7px; padding:7px 0 2px; color:rgba(255,255,255,.31); font-size:8px; }
+    .settings-footer-dot { width:5px; height:5px; border-radius:50%; background:#8be5ae; box-shadow:0 0 8px rgba(139,229,174,.48); }
+    .settings-panel[aria-hidden="true"] { pointer-events:none; }
+    body.settings-panel-open { overflow:hidden; }
+    body.auto-stretch-avatars .account-avatar.has-image,
+    body.auto-stretch-avatars .account-menu-avatar.has-image { background-size:100% 100% !important; }
+    body.auto-stretch-wallpaper::before { background-size:auto,100% 100%,auto,auto,auto !important; }
+    .settings-wallpaper-item{position:relative;min-width:0}
+    .settings-wallpaper-delete{position:absolute;z-index:4;top:6px;left:6px;width:23px;height:23px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;background:rgba(10,10,12,.72);backdrop-filter:blur(12px);cursor:pointer}
+    .settings-wallpaper-delete:hover{background:rgba(110,35,35,.9);border-color:rgba(255,140,140,.55)}
+    .settings-wallpaper-delete svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:600px) {
+      .settings-open-button { top:12px !important; left:12px !important; width:42px !important; height:42px !important; }
+      .settings-panel { top:8px !important; bottom:8px !important; left:8px !important; width:min(358px,calc(100vw - 16px)) !important; max-width:calc(100vw - 16px) !important; border-radius:24px !important; }
+      .settings-panel-inner { padding:22px 18px 16px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .settings-panel,.settings-backdrop,.settings-open-button,.ios-switch-track,.ios-switch-thumb,.settings-wallpaper-card,.settings-wallpaper-card img { transition:none !important; }
+      .settings-loading-spinner { animation:none !important; }
+    }
+  </style>
+
+  <script id="sentinel-settings-panel-script">
+    (() => {
+      const STORAGE_KEY = "sentinel-site-settings-v1";
+      const DEFAULT_WALLPAPER = "https://raw.githubusercontent.com/x4tmqq/Sentinel-Website/refs/heads/main/Wallpapers/WhiteRibbon.png";
+      const defaults = {
+        enableNotifications: true,
+        playNotificationSounds: true,
+        notificationVolume: 0.45,
+        backgroundStrength: 25,
+        backgroundBlur: 0,
+        autoStretchProfilePicture: false,
+        autoStretchWallpaper: false,
+        customWallpapers: [],
+        wallpaper: { type: "remote", name: "WhiteRibbon.png", url: DEFAULT_WALLPAPER }
+      };
+      const clamp = (value,min,max) => Math.min(max,Math.max(min,Number(value)||0));
+      let settings = { ...defaults };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          settings = {
+            ...defaults, ...saved,
+            customWallpapers: Array.isArray(saved.customWallpapers) ? saved.customWallpapers : [],
+            wallpaper: saved.wallpaper && typeof saved.wallpaper === "object" ? saved.wallpaper : defaults.wallpaper
+          };
+          if (settings.wallpaper?.type === "custom" && !settings.wallpaper.id && !settings.customWallpapers.length) {
+            settings.customWallpapers.push({ id:"legacy", name:settings.wallpaper.name || "Imported wallpaper" });
+            settings.wallpaper.id = "legacy";
+          }
+          // Migrate the previous built-in default (80%) to the new default (25%).
+          if (saved.backgroundStrength === 80) settings.backgroundStrength = 25;
+        }
+      } catch (_) {}
+      settings.notificationVolume = clamp(settings.notificationVolume,0,1);
+      settings.backgroundStrength = clamp(settings.backgroundStrength,0,100);
+      settings.backgroundBlur = clamp(settings.backgroundBlur,0,24);
+      window.__sentinelSettings = settings;
+
+      const openButton = document.getElementById("settingsOpenButton");
+      const panel = document.getElementById("settingsPanel");
+      const backdrop = document.getElementById("settingsBackdrop");
+      const panelInner = panel?.querySelector(".settings-panel-inner");
+      if (!openButton || !panel || !backdrop) return;
+
+      const persist = () => {
+        window.__sentinelSettings = settings;
+        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(settings)); } catch (_) {}
+      };
+      const setRangeProgress = input => {
+        if (!input) return;
+        const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value || 0);
+        const percent = max === min ? 0 : (value-min)/(max-min)*100;
+        input.style.setProperty("--range-progress",`${percent}%`);
+      };
+      const setOpen = open => {
+        panel.classList.toggle("is-open",open);
+        backdrop.classList.toggle("is-visible",open);
+        openButton.classList.toggle("is-hidden",open);
+        openButton.setAttribute("aria-expanded",String(open));
+        panel.setAttribute("aria-hidden",String(!open));
+        backdrop.setAttribute("aria-hidden",String(!open));
+        if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert","");
+        document.body.classList.toggle("settings-panel-open",open);
+        if (open) {
+          window.setTimeout(() => panelInner?.querySelector("button, input")?.focus({preventScroll:true}),180);
+        } else openButton.focus({preventScroll:true});
+      };
+      openButton.addEventListener("click",() => setOpen(true));
+      backdrop.addEventListener("click",() => setOpen(false));
+      panel.addEventListener("click",event => event.stopPropagation());
+      document.addEventListener("keydown",event => { if (event.key === "Escape" && panel.classList.contains("is-open")) setOpen(false); });
+
+      const notificationsToggle = document.getElementById("settingNotifications");
+      const soundsToggle = document.getElementById("settingNotificationSounds");
+      const volumeRange = document.getElementById("settingNotificationVolume");
+      const volumeValue = document.getElementById("settingNotificationVolumeValue");
+      const volumeBlock = document.getElementById("notificationVolumeBlock");
+      const testButton = document.getElementById("settingsTestNotification");
+      const notificationHint = document.getElementById("settingsNotificationHint");
+      const strengthRange = document.getElementById("settingBackgroundStrength");
+      const strengthValue = document.getElementById("settingBackgroundStrengthValue");
+      const blurRange = document.getElementById("settingBackgroundBlur");
+      const blurValue = document.getElementById("settingBackgroundBlurValue");
+      const avatarToggle = document.getElementById("settingAvatarStretch");
+      const wallpaperStretchToggle = document.getElementById("settingWallpaperStretch");
+      const wallpaperGrid = document.getElementById("settingsWallpaperGrid");
+      const wallpaperCount = document.getElementById("wallpaperCount");
+      const importButton = document.getElementById("settingsImportWallpaper");
+      const importInput = document.getElementById("settingsWallpaperImportInput");
+
+      function applyAppearance() {
+        document.documentElement.style.setProperty("--site-wallpaper-strength",String(settings.backgroundStrength/100));
+        document.documentElement.style.setProperty("--site-wallpaper-blur",`${settings.backgroundBlur}px`);
+        document.body.classList.toggle("auto-stretch-avatars",Boolean(settings.autoStretchProfilePicture));
+        document.body.classList.toggle("auto-stretch-wallpaper",Boolean(settings.autoStretchWallpaper));
+      }
+      function updateVolumeEnabled() {
+        const disabled = !settings.playNotificationSounds || !settings.enableNotifications;
+        volumeBlock.style.opacity = disabled ? ".42" : "1";
+        volumeRange.disabled = disabled;
+      }
+      function updateRangeLabels() {
+        volumeValue.textContent = `${Math.round(settings.notificationVolume*100)}%`;
+        strengthValue.textContent = `${settings.backgroundStrength}%`;
+        blurValue.textContent = `${settings.backgroundBlur} px`;
+        [volumeRange,strengthRange,blurRange].forEach(setRangeProgress);
+      }
+
+      notificationsToggle.checked = Boolean(settings.enableNotifications);
+      soundsToggle.checked = Boolean(settings.playNotificationSounds);
+      volumeRange.value = Math.round(settings.notificationVolume*100);
+      strengthRange.value = settings.backgroundStrength;
+      blurRange.value = settings.backgroundBlur;
+      avatarToggle.checked = Boolean(settings.autoStretchProfilePicture);
+      wallpaperStretchToggle.checked = Boolean(settings.autoStretchWallpaper);
+      updateRangeLabels(); updateVolumeEnabled(); applyAppearance();
+
+      notificationsToggle.addEventListener("change",() => {
+        settings.enableNotifications = notificationsToggle.checked; persist(); updateVolumeEnabled();
+        notificationHint.textContent = settings.enableNotifications ? "Site notifications are enabled." : "Site notifications are hidden until you enable them again.";
+      });
+      soundsToggle.addEventListener("change",() => {
+        settings.playNotificationSounds = soundsToggle.checked; persist(); updateVolumeEnabled();
+      });
+      volumeRange.addEventListener("input",() => {
+        settings.notificationVolume = clamp(volumeRange.value,0,100)/100; updateRangeLabels(); persist();
+      });
+      strengthRange.addEventListener("input",() => {
+        settings.backgroundStrength = clamp(strengthRange.value,0,100); updateRangeLabels(); applyAppearance(); persist();
+      });
+      blurRange.addEventListener("input",() => {
+        settings.backgroundBlur = clamp(blurRange.value,0,24); updateRangeLabels(); applyAppearance(); persist();
+      });
+      avatarToggle.addEventListener("change",() => {
+        settings.autoStretchProfilePicture = avatarToggle.checked; applyAppearance(); persist();
+      });
+      wallpaperStretchToggle.addEventListener("change",() => {
+        settings.autoStretchWallpaper = wallpaperStretchToggle.checked; applyAppearance(); persist();
+      });
+      testButton.addEventListener("click",() => {
+        if (!settings.enableNotifications) {
+          notificationHint.textContent = "Enable Notifications to preview a test notification.";
+          return;
+        }
+        notificationHint.textContent = "A test notification was sent.";
+        if (typeof window.showNotification === "function") window.showNotification("Test notification","Your Sentinel notifications are working.","success");
+      });
+
+      // IndexedDB keeps imported wallpapers persistent without filling localStorage.
+      let dbPromise;
+      function openMediaDb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve,reject) => {
+          if (!("indexedDB" in window)) { reject(new Error("Browser storage is unavailable.")); return; }
+          const request = indexedDB.open("sentinel-settings-media",1);
+          request.onupgradeneeded = () => { const db = request.result; if (!db.objectStoreNames.contains("media")) db.createObjectStore("media"); };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error("Could not open browser storage."));
+        });
+        return dbPromise;
+      }
+      async function storeImportedWallpaper(file,id) {
+        const db = await openMediaDb();
+        await new Promise((resolve,reject) => {
+          const tx = db.transaction("media","readwrite");
+          tx.objectStore("media").put(file,`custom-wallpaper:${id}`);
+          tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Could not save this wallpaper."));
+        });
+      }
+      async function readImportedWallpaper(id="legacy") {
+        const db = await openMediaDb();
+        return new Promise((resolve,reject) => {
+          const key = id === "legacy" ? "current-wallpaper" : `custom-wallpaper:${id}`;
+          const request = db.transaction("media","readonly").objectStore("media").get(key);
+          request.onsuccess = () => resolve(request.result || null);
+          request.onerror = () => reject(request.error || new Error("Could not read the saved wallpaper."));
+        });
+      }
+      async function deleteImportedWallpaper(id) {
+        const db = await openMediaDb();
+        await new Promise((resolve,reject) => {
+          const tx = db.transaction("media","readwrite");
+          tx.objectStore("media").delete(id === "legacy" ? "current-wallpaper" : `custom-wallpaper:${id}`);
+          tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Could not delete this wallpaper."));
+        });
+      }
+
+      let activeWallpaperObjectUrl = null;
+      function wallpaperCssValue(url) {
+        const safe = String(url).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/[\r\n]/g,"");
+        return `url("${safe}")`;
+      }
+      function applyWallpaper(url,name,persistChoice=true) {
+        if (!url) return;
+        if (activeWallpaperObjectUrl && activeWallpaperObjectUrl !== url) {
+          URL.revokeObjectURL(activeWallpaperObjectUrl); activeWallpaperObjectUrl = null;
+        }
+        if (String(url).startsWith("blob:")) activeWallpaperObjectUrl = url;
+        document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+        if (persistChoice) {
+          settings.wallpaper = { type:"remote", name:name || "Wallpaper", url };
+          persist();
+        }
+        updateSelectedWallpaper();
+      }
+      function updateSelectedWallpaper() {
+        const selected = settings.wallpaper;
+        wallpaperGrid?.querySelectorAll(".settings-wallpaper-card").forEach(card => {
+          const isSelected = selected?.type === "remote"
+            ? (card.dataset.wallpaperUrl === selected.url || card.dataset.wallpaperName === selected.name)
+            : selected?.type === "custom" && card.dataset.customWallpaperId === selected.id;
+          card.classList.toggle("is-selected",isSelected);
+          card.setAttribute("aria-pressed",String(isSelected));
+        });
+      }
+      function makeWallpaperCard(name,url) {
+        const card = document.createElement("button");
+        card.type = "button"; card.className = "settings-wallpaper-card"; card.dataset.wallpaperUrl = url; card.dataset.wallpaperName = name;
+        card.setAttribute("aria-label",`Set wallpaper ${name}`); card.setAttribute("aria-pressed","false");
+        const image = document.createElement("img"); image.src = url; image.alt = ""; image.loading = "lazy";
+        image.addEventListener("error",() => { card.remove(); const remaining = wallpaperGrid.querySelectorAll(".settings-wallpaper-card").length; wallpaperCount.textContent = `${remaining} WALLPAPERS`; });
+        const label = document.createElement("span"); label.className = "settings-wallpaper-card-name"; label.textContent = name.replace(/\.png$/i,"");
+        const check = document.createElement("span"); check.className = "settings-wallpaper-card-check"; check.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
+        card.append(image,label,check);
+        card.addEventListener("click",() => {
+          settings.wallpaper = {type:"remote",name,url}; persist(); applyWallpaper(url,name,false);
+        });
+        return card;
+      }
+      async function loadWallpaperCatalog() {
+        const apiUrl = "https://api.github.com/repos/x4tmqq/Sentinel-Website/contents/Wallpapers?ref=main";
+        try {
+          const response = await fetch(apiUrl,{headers:{Accept:"application/vnd.github+json"}});
+          if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+          const files = await response.json();
+          const wallpapers = (Array.isArray(files) ? files : []).filter(file => file && file.type === "file" && /\.png$/i.test(file.name) && file.download_url).sort((a,b) => a.name.localeCompare(b.name));
+          wallpaperGrid.innerHTML = "";
+          wallpapers.forEach(file => wallpaperGrid.appendChild(makeWallpaperCard(file.name,file.download_url)));
+          wallpaperCount.textContent = `${wallpapers.length} WALLPAPERS`;
+          if (!wallpapers.length) wallpaperGrid.innerHTML = '<div class="settings-wallpaper-loading">No PNG wallpapers found.</div>';
+          updateSelectedWallpaper();
+        } catch (error) {
+          wallpaperGrid.innerHTML = '<div class="settings-wallpaper-loading">Could not load the GitHub wallpaper list.</div>';
+          wallpaperCount.textContent = "UNAVAILABLE";
+          console.warn("Sentinel wallpaper catalog:",error);
+        }
+      }
+      function updateWallpaperCount() {
+        const total = wallpaperGrid.querySelectorAll(".settings-wallpaper-card").length;
+        wallpaperCount.textContent = `${total} WALLPAPERS`;
+      }
+      async function applyCustomWallpaper(id,name,persistChoice=true) {
+        const blob = await readImportedWallpaper(id);
+        if (!blob) throw new Error("This saved wallpaper could not be found.");
+        const url = URL.createObjectURL(blob);
+        if (activeWallpaperObjectUrl) URL.revokeObjectURL(activeWallpaperObjectUrl);
+        activeWallpaperObjectUrl = url;
+        document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+        if (persistChoice) { settings.wallpaper = { type:"custom", id, name }; persist(); }
+        updateSelectedWallpaper();
+      }
+      function makeCustomWallpaperCard(item) {
+        const wrapper = document.createElement("div"); wrapper.className = "settings-wallpaper-item";
+        const card = document.createElement("button"); card.type = "button"; card.className = "settings-wallpaper-card";
+        card.dataset.customWallpaperId = item.id; card.dataset.wallpaperName = item.name;
+        card.setAttribute("aria-label",`Set wallpaper ${item.name}`); card.setAttribute("aria-pressed","false");
+        const image = document.createElement("img"); image.alt = ""; image.loading = "lazy";
+        readImportedWallpaper(item.id).then(blob => { if (blob) image.src = URL.createObjectURL(blob); else wrapper.remove(); }).catch(() => wrapper.remove());
+        const label = document.createElement("span"); label.className = "settings-wallpaper-card-name"; label.textContent = item.name.replace(/\.(png|jpe?g|webp|gif)$/i,"");
+        const check = document.createElement("span"); check.className = "settings-wallpaper-card-check"; check.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
+        card.append(image,label,check);
+        card.addEventListener("click",() => applyCustomWallpaper(item.id,item.name).catch(error => { notificationHint.textContent = error.message; }));
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "settings-wallpaper-delete"; remove.title = `Delete ${item.name}`; remove.setAttribute("aria-label",`Delete ${item.name}`);
+        remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
+        remove.addEventListener("click",async event => {
+          event.stopPropagation();
+          try {
+            await deleteImportedWallpaper(item.id);
+            settings.customWallpapers = settings.customWallpapers.filter(entry => entry.id !== item.id);
+            if (settings.wallpaper?.type === "custom" && settings.wallpaper.id === item.id) {
+              settings.wallpaper = defaults.wallpaper;
+              if (activeWallpaperObjectUrl) { URL.revokeObjectURL(activeWallpaperObjectUrl); activeWallpaperObjectUrl = null; }
+              document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(DEFAULT_WALLPAPER));
+            }
+            persist(); wrapper.remove(); updateSelectedWallpaper(); updateWallpaperCount();
+          } catch (error) { notificationHint.textContent = error.message || "Could not delete this wallpaper."; }
+        });
+        wrapper.append(card,remove); wallpaperGrid.appendChild(wrapper);
+      }
+      function renderCustomWallpapers() {
+        wallpaperGrid.querySelectorAll(".settings-wallpaper-item").forEach(node => node.remove());
+        (settings.customWallpapers || []).forEach(makeCustomWallpaperCard);
+        updateSelectedWallpaper(); updateWallpaperCount();
+      }
+      importButton.addEventListener("click",() => importInput.click());
+      importInput.addEventListener("change",async event => {
+        const files = Array.from(event.target.files || []);
+        event.target.value = "";
+        for (const file of files) {
+          if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)) { notificationHint.textContent = `“${file.name}” is not a supported image.`; continue; }
+          if (file.size > 15*1024*1024) { notificationHint.textContent = `“${file.name}” exceeds the 15 MB limit.`; continue; }
+          const id = (globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+          try {
+            await storeImportedWallpaper(file,id);
+            settings.customWallpapers = [...(settings.customWallpapers || []),{ id, name:file.name }];
+            await applyCustomWallpaper(id,file.name);
+            persist(); renderCustomWallpapers();
+            notificationHint.textContent = `“${file.name}” was saved in this browser.`;
+          } catch (error) { notificationHint.textContent = error?.message || `Could not import “${file.name}”.`; }
+        }
+      });
+
+      async function restoreWallpaper() {
+        const selected = settings.wallpaper || defaults.wallpaper;
+        if (selected.type === "custom") {
+          try { await applyCustomWallpaper(selected.id || "legacy",selected.name || "Imported wallpaper",false); return; }
+          catch (error) { console.warn("Could not restore imported wallpaper:",error); }
+          settings.wallpaper = defaults.wallpaper; persist();
+        }
+        const remote = settings.wallpaper?.url || DEFAULT_WALLPAPER;
+        document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(remote));
+      }
+
+      restoreWallpaper();
+      loadWallpaperCatalog().then(renderCustomWallpapers);
+      updateSelectedWallpaper();
+    })();
+  </script>
+
+
+<script id="sentinel-social-system">
+(() => {
+  'use strict';
+
+  const MEDIA_BUCKET = 'sentinel-chat-media';
+  const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024;
+  const MAX_VOICE_MS = 120000;
+  const EMOJIS = ['😀','😃','😄','😁','😆','😂','🤣','🥹','😊','😍','🥰','😘','😎','🤔','🙃','😭','😡','👍','👎','❤️','🖤','🔥','✨','🎉','🙏','💯','👀','🤝','💬','✅'];
+  const state = {
+    userId: null,
+    tab: 'friends',
+    friends: [],
+    friendAliases: {},
+    requests: [],
+    blocked: [],
+    conversations: [],
+    unread: {},
+    activeFriend: null,
+    activeConversationId: null,
+    messages: [],
+    dmChannel: null,
+    socialChannel: null,
+    presenceChannel: null,
+    online: new Set(),
+    typingTimer: null,
+    peerTypingTimer: null,
+    recorder: null,
+    recorderStream: null,
+    recorderChunks: [],
+    recordingStartedAt: 0,
+    recordingTimeout: null,
+    searchTimer: null,
+    messageLoadToken: 0,
+    mediaUrlCache: new Map()
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const makeId = () => (globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const formatTime = value => {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(date);
+  };
+  const formatDate = value => {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
+  };
+  const formatSize = value => {
+    const bytes = Number(value || 0);
+    if (!bytes) return '';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  };
+  const profileName = user => (user?.id && state.friendAliases?.[user.id]) || user?.display_name || user?.username || 'Sentinel user';
+  const getFriendId = conversation => conversation.user_a === state.userId ? conversation.user_b : conversation.user_a;
+
+  function toast(title, message, type = 'success') {
+    if (typeof window.showNotification === 'function') window.showNotification(title, message, type);
+    else console.info(`[Sentinel Social] ${title}: ${message}`);
+  }
+
+  function avatarNode(user, extraClass = '') {
+    const node = document.createElement('span');
+    node.className = `social-avatar ${extraClass}`.trim();
+    const name = profileName(user);
+    if (user?.avatar_url) {
+      node.style.backgroundImage = `url("${String(user.avatar_url).replace(/"/g, '%22')}")`;
+      node.classList.add('has-image');
+    } else {
+      node.textContent = name.trim().slice(0, 2).toUpperCase() || 'S';
+    }
+    return node;
+  }
+
+  function getFriend(userId) {
+    return state.friends.find(friend => friend.id === userId)
+      || state.requests.find(request => request.user_id === userId)
+      || state.activeFriend?.id === userId && state.activeFriend
+      || { id: userId, username: 'unknown', display_name: 'Unknown user' };
+  }
+
+  function showSocialError(message) {
+    const empty = $('socialEmptyState');
+    if (!empty) return;
+    empty.innerHTML = `<div class="social-empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></div><h3>Social setup required</h3><p>${esc(message || 'Run the supplied sentinel-social.sql file in your Supabase SQL Editor, then reload this page.')}</p>`;
+    empty.hidden = false;
+    $('socialChatPane').hidden = true;
+  }
+
+  function updateLauncherBadge() {
+    const incoming = state.requests.filter(request => request.direction === 'incoming').length;
+    const unread = Object.values(state.unread).reduce((sum, value) => sum + Number(value || 0), 0);
+    const total = incoming + unread;
+    const badge = $('socialLaunchBadge');
+    if (badge) {
+      badge.textContent = total > 99 ? '99+' : String(total);
+      badge.hidden = total === 0;
+    }
+  }
+
+  function setSocialOpen(open) {
+    const overlay = $('socialOverlay');
+    if (!overlay) return;
+    overlay.classList.toggle('visible', Boolean(open));
+    overlay.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('social-open', Boolean(open));
+    $('socialLaunchButton')?.setAttribute('aria-expanded', String(Boolean(open)));
+    if (open) setSocialTab();
+    if (open) {
+      refreshSocialData().catch(error => showSocialError(error.message));
+      setTimeout(() => $('socialSearchInput')?.focus({ preventScroll: true }), 120);
+    }
+  }
+
+  function setSocialTab() {
+    state.tab = 'friends';
+    renderSocialSidebar();
+  }
+
+  function loadFriendAliases() {
+    try { state.friendAliases = JSON.parse(localStorage.getItem(`sentinel-social-friend-aliases:${state.userId}`) || '{}') || {}; }
+    catch (_) { state.friendAliases = {}; }
+  }
+
+  async function rpc(name, args = {}) {
+    const { data, error } = await sb.rpc(name, args);
+    if (error) throw error;
+    return data;
+  }
+
+  async function refreshSocialData() {
+    if (!state.userId || typeof sb === 'undefined') return;
+    const [friends, requests, blocked] = await Promise.all([
+      rpc('sentinel_social_list_friends'),
+      rpc('sentinel_social_list_requests'),
+      rpc('sentinel_social_list_blocks')
+    ]);
+    state.friends = Array.isArray(friends) ? friends : [];
+    state.requests = Array.isArray(requests) ? requests : [];
+    state.blocked = Array.isArray(blocked) ? blocked : [];
+
+    const { data: conversations, error: conversationError } = await sb
+      .from('sentinel_social_conversations')
+      .select('id,user_a,user_b,updated_at,last_message_at')
+      .or(`user_a.eq.${state.userId},user_b.eq.${state.userId}`)
+      .order('last_message_at', { ascending: false })
+      .limit(80);
+    if (conversationError) throw conversationError;
+    const friendIds = new Set(state.friends.map(friend => friend.id));
+    state.conversations = (conversations || []).filter(conversation => friendIds.has(getFriendId(conversation)));
+
+    state.unread = {};
+    if (state.conversations.length) {
+      const ids = state.conversations.map(item => item.id);
+      const { data: unreadRows, error: unreadError } = await sb.from('sentinel_social_messages')
+        .select('conversation_id')
+        .in('conversation_id', ids)
+        .neq('sender_id', state.userId)
+        .is('read_at', null);
+      if (unreadError) throw unreadError;
+      (unreadRows || []).forEach(row => state.unread[row.conversation_id] = (state.unread[row.conversation_id] || 0) + 1);
+    }
+
+    updateLauncherBadge();
+    renderSocialSidebar();
+    if (state.activeFriend) {
+      const updated = state.friends.find(friend => friend.id === state.activeFriend.id);
+      if (updated) state.activeFriend = updated;
+      else if (!state.friends.some(friend => friend.id === state.activeFriend.id)) {
+        closeActiveConversation();
+      }
+    }
+  }
+
+  function renderSearchResults(users = []) {
+    const box = $('socialSearchResults');
+    box.replaceChildren();
+    if (!users.length) {
+      const empty = document.createElement('div');
+      empty.className = 'social-search-empty';
+      empty.textContent = 'No matching users.';
+      box.appendChild(empty);
+      box.hidden = false;
+      return;
+    }
+    users.forEach(user => {
+      const row = document.createElement('div');
+      row.className = 'social-user-row';
+      row.appendChild(avatarNode(user));
+      const copy = document.createElement('div');
+      copy.className = 'social-user-copy';
+      const name = document.createElement('strong'); name.textContent = profileName(user);
+      const handle = document.createElement('span'); handle.textContent = user.username ? `@${user.username}` : '';
+      copy.append(name, handle);
+      const action = document.createElement('button');
+      action.type = 'button'; action.className = 'social-mini-action';
+      if (user.relation === 'friend') { action.textContent = 'Message'; action.addEventListener('click', () => openConversation(user)); }
+      else if (user.relation === 'incoming') { action.textContent = 'Accept'; action.addEventListener('click', () => respondToRequestByUser(user.id, true)); }
+      else if (user.relation === 'outgoing') { action.textContent = 'Pending'; action.disabled = true; }
+      else { action.textContent = 'Add'; action.addEventListener('click', () => sendFriendRequest(user.id, action)); }
+      row.append(copy, action); box.appendChild(row);
+    });
+    box.hidden = false;
+  }
+
+  async function searchSocialUsers(query) {
+    const box = $('socialSearchResults');
+    const value = query.trim();
+    if (value.length < 2) { box.hidden = true; box.replaceChildren(); return; }
+    try {
+      const users = await rpc('sentinel_social_search', { p_query: value });
+      if ($('socialSearchInput').value.trim() !== value) return;
+      renderSearchResults(users || []);
+    } catch (error) {
+      box.hidden = false;
+      box.textContent = error.message || 'Search is unavailable.';
+    }
+  }
+
+  function createSidebarItem(user, options = {}) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'social-contact-row' + (state.activeFriend?.id === user.id ? ' active' : '');
+    const avatar = avatarNode(user);
+    if (state.online.has(user.id)) {
+      const online = document.createElement('i'); online.className = 'social-online-indicator'; avatar.appendChild(online);
+    }
+    const copy = document.createElement('span'); copy.className = 'social-contact-copy';
+    const title = document.createElement('strong'); title.textContent = profileName(user);
+    const subtitle = document.createElement('span');
+    subtitle.textContent = options.preview || (user.username ? `@${user.username}` : 'Tap to open chat');
+    copy.append(title, subtitle);
+    const trailing = document.createElement('span'); trailing.className = 'social-contact-trailing';
+    if (options.unread) { const unread = document.createElement('i'); unread.className = 'social-unread-dot'; trailing.appendChild(unread); }
+    if (options.time) { const time = document.createElement('small'); time.textContent = options.time; trailing.appendChild(time); }
+    button.append(avatar, copy, trailing);
+    button.addEventListener('click', () => openConversation(user));
+    return button;
+  }
+
+  function renderRequests(list) {
+    const incoming = state.requests.filter(item => item.direction === 'incoming');
+    const outgoing = state.requests.filter(item => item.direction === 'outgoing');
+    const renderGroup = (title, items, emptyText, kind) => {
+      const heading = document.createElement('div'); heading.className = 'social-group-heading'; heading.textContent = `${title} · ${items.length}`; list.appendChild(heading);
+      if (!items.length) { const empty = document.createElement('div'); empty.className = 'social-inline-empty'; empty.textContent = emptyText; list.appendChild(empty); return; }
+      items.forEach(request => {
+        const row = document.createElement('div'); row.className = 'social-request-row';
+        row.appendChild(avatarNode(request));
+        const copy = document.createElement('div'); copy.className = 'social-user-copy';
+        const name = document.createElement('strong'); name.textContent = profileName(request);
+        const handle = document.createElement('span'); handle.textContent = request.username ? `@${request.username}` : (kind === 'incoming' ? 'Wants to connect' : 'Request pending');
+        copy.append(name, handle);
+        const actions = document.createElement('div'); actions.className = 'social-request-actions';
+        if (kind === 'incoming') {
+          const accept = document.createElement('button'); accept.type = 'button'; accept.className = 'social-mini-action primary'; accept.textContent = 'Accept';
+          accept.addEventListener('click', () => respondToRequest(request.request_id, true));
+          const decline = document.createElement('button'); decline.type = 'button'; decline.className = 'social-icon-action'; decline.title = 'Decline request'; decline.setAttribute('aria-label','Decline request'); decline.innerHTML = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          decline.addEventListener('click', () => respondToRequest(request.request_id, false)); actions.append(accept, decline);
+        } else {
+          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'social-icon-action'; cancel.title = 'Cancel request'; cancel.setAttribute('aria-label','Cancel request'); cancel.innerHTML = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          cancel.addEventListener('click', () => cancelFriendRequest(request.request_id)); actions.append(cancel);
+        }
+        row.append(copy, actions); list.appendChild(row);
+      });
+    };
+    renderGroup('Incoming Request', incoming, 'No incoming requests.', 'incoming');
+    renderGroup('Sent', outgoing, 'No sent requests.', 'outgoing');
+  }
+
+  function renderSocialSidebar() {
+    const list = $('socialSidebarList');
+    if (!list) return;
+    list.replaceChildren();
+    renderRequests(list);
+    const heading = document.createElement('div'); heading.className = 'social-group-heading'; heading.textContent = `Friends · ${state.friends.length}`; list.appendChild(heading);
+    if (!state.friends.length) {
+      const empty = document.createElement('div'); empty.className = 'social-inline-empty'; empty.textContent = 'No friends yet. Search for someone above to add your first friend.'; list.appendChild(empty);
+    }
+    const conversationsByFriend = new Map(state.conversations.map(conversation => [getFriendId(conversation), conversation]));
+    const friends = [...state.friends].sort((a,b) => {
+      const ca = conversationsByFriend.get(a.id), cb = conversationsByFriend.get(b.id);
+      return new Date(cb?.last_message_at || 0) - new Date(ca?.last_message_at || 0);
+    });
+    friends.forEach(friend => {
+      const conversation = conversationsByFriend.get(friend.id);
+      const unread = conversation ? state.unread[conversation.id] || 0 : 0;
+      const row = document.createElement('div'); row.className = 'social-friend-card';
+      const avatar = avatarNode(friend);
+      if (state.online.has(friend.id)) { const online = document.createElement('i'); online.className = 'social-online-indicator'; avatar.appendChild(online); }
+      const copy = document.createElement('div'); copy.className = 'social-user-copy';
+      const name = document.createElement('strong'); name.textContent = profileName(friend);
+      const handle = document.createElement('span'); handle.textContent = state.online.has(friend.id) ? 'Online' : (friend.username ? `@${friend.username}` : 'Friend');
+      copy.append(name, handle);
+      copy.style.cursor = 'pointer'; copy.title = 'View profile';
+      copy.addEventListener('click',() => showSocialProfile(friend));
+      avatar.style.cursor = 'pointer'; avatar.title = 'View profile';
+      avatar.addEventListener('click',() => showSocialProfile(friend));
+      const actions = document.createElement('div'); actions.className = 'social-friend-actions';
+      const message = document.createElement('button'); message.type = 'button'; message.className = 'social-mini-action'; message.textContent = 'Message'; message.addEventListener('click', () => openConversation(friend));
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'social-icon-action'; more.title = 'Friend options'; more.setAttribute('aria-label','Friend options'); more.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>';
+      more.addEventListener('click', event => { event.stopPropagation(); showFriendOptions(friend, more); });
+      actions.append(message, more); row.append(avatar, copy, actions);
+      if (unread) row.classList.add('has-unread');
+      list.appendChild(row);
+    });
+    if (state.blocked.length) {
+      const blockedHeading = document.createElement('div'); blockedHeading.className = 'social-group-heading'; blockedHeading.textContent = `Blocked users · ${state.blocked.length}`; list.appendChild(blockedHeading);
+      state.blocked.forEach(user => {
+        const row = document.createElement('div'); row.className = 'social-friend-card social-blocked-card';
+        row.appendChild(avatarNode(user));
+        const copy = document.createElement('div'); copy.className = 'social-user-copy';
+        const name = document.createElement('strong'); name.textContent = profileName(user);
+        const handle = document.createElement('span'); handle.textContent = 'Blocked by you'; copy.append(name, handle);
+        const unblock = document.createElement('button'); unblock.type = 'button'; unblock.className = 'social-mini-action'; unblock.textContent = 'Unblock';
+        unblock.addEventListener('click', () => unblockSocialUser(user));
+        row.append(copy, unblock); list.appendChild(row);
+      });
+    }
+  }
+
+  function setActiveChatHeader(friend) {
+    const header = $('socialChatAvatarWrap');
+    header.replaceChildren(avatarNode(friend, 'large'));
+    if (state.online.has(friend.id)) {
+      const online = document.createElement('i'); online.className = 'social-online-indicator'; header.firstElementChild.appendChild(online);
+    }
+    $('socialChatName').textContent = profileName(friend);
+    $('socialChatHandle').textContent = friend.username ? `@${friend.username}` : (state.online.has(friend.id) ? 'Online now' : 'Sentinel friend');
+  }
+
+  async function openConversation(friend) {
+    if (!friend?.id) return;
+    if (!state.friends.some(item => item.id === friend.id)) { toast('Friends only', 'You can only chat with people on your friends list.', 'error'); return; }
+    try {
+      if (state.dmChannel) { sb.removeChannel(state.dmChannel); state.dmChannel = null; }
+      const conversationId = await rpc('sentinel_social_create_dm', { p_friend_id: friend.id });
+      state.activeFriend = friend;
+      state.activeConversationId = conversationId;
+      $('socialShell').classList.add('chat-open');
+      $('socialEmptyState').hidden = true;
+      $('socialChatPane').hidden = false;
+      setActiveChatHeader(friend);
+      await loadMessages();
+      await rpc('sentinel_social_mark_dm_read', { p_conversation_id: conversationId }).catch(() => {});
+      await refreshUnreadCountForActive();
+      subscribeToConversation();
+      $('socialMessageInput')?.focus({ preventScroll: true });
+    } catch (error) {
+      toast('Unable to open chat', error.message || 'Please try again.', 'error');
+    }
+  }
+
+  function closeActiveConversation() {
+    if (state.dmChannel) { sb.removeChannel(state.dmChannel); state.dmChannel = null; }
+    state.activeFriend = null;
+    state.activeConversationId = null;
+    state.messages = [];
+    $('socialShell')?.classList.remove('chat-open');
+    $('socialChatPane').hidden = true;
+    $('socialEmptyState').hidden = false;
+  }
+
+  async function refreshUnreadCountForActive() {
+    if (!state.activeConversationId) return;
+    state.unread[state.activeConversationId] = 0;
+    updateLauncherBadge();
+    renderSocialSidebar();
+  }
+
+  async function loadMessages() {
+    if (!state.activeConversationId) return;
+    const token = ++state.messageLoadToken;
+    const { data, error } = await sb.from('sentinel_social_messages').select('*')
+      .eq('conversation_id', state.activeConversationId)
+      .order('created_at', { ascending: true }).limit(150);
+    if (error) throw error;
+    if (token !== state.messageLoadToken) return;
+    state.messages = data || [];
+    await renderMessages();
+  }
+
+  async function getSignedMediaUrl(path) {
+    if (state.mediaUrlCache.has(path)) return state.mediaUrlCache.get(path);
+    const { data, error } = await sb.storage.from(MEDIA_BUCKET).createSignedUrl(path, 3600, { download: false });
+    if (error) throw error;
+    state.mediaUrlCache.set(path, data.signedUrl);
+    return data.signedUrl;
+  }
+
+  async function renderMessages() {
+    const list = $('socialMessagesList');
+    if (!list) return;
+    list.replaceChildren();
+    if (!state.messages.length) {
+      const empty = document.createElement('div'); empty.className = 'social-chat-empty';
+      empty.innerHTML = '<div class="social-empty-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-4-.9L3 21l1.5-4.1A8.3 8.3 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div><strong>Start the conversation</strong><span>Say hello, share a file or send a voice note.</span>';
+      list.appendChild(empty);
+      return;
+    }
+    let lastDate = '';
+    for (const message of state.messages) {
+      const dateLabel = formatDate(message.created_at);
+      if (dateLabel !== lastDate) {
+        const divider = document.createElement('div'); divider.className = 'social-date-divider'; divider.textContent = dateLabel; list.appendChild(divider); lastDate = dateLabel;
+      }
+      const mine = message.sender_id === state.userId;
+      const row = document.createElement('article'); row.className = `social-message ${mine ? 'mine' : 'theirs'}`;
+      const bubble = document.createElement('div'); bubble.className = 'social-message-bubble';
+      if (message.message_type === 'image' && message.attachment_path) {
+        try {
+          const url = await getSignedMediaUrl(message.attachment_path);
+          const img = document.createElement('img'); img.className = 'social-message-image'; img.src = url; img.alt = message.attachment_name || 'Shared image';
+          img.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer'));
+          bubble.appendChild(img);
+          if (message.content) { const caption = document.createElement('p'); caption.textContent = message.content; bubble.appendChild(caption); }
+        } catch (_) { const broken = document.createElement('span'); broken.textContent = 'Image unavailable'; bubble.appendChild(broken); }
+      } else if (message.message_type === 'audio' && message.attachment_path) {
+        try {
+          const url = await getSignedMediaUrl(message.attachment_path);
+          const audio = document.createElement('audio'); audio.controls = true; audio.preload = 'metadata'; audio.src = url; audio.className = 'social-audio-player'; bubble.appendChild(audio);
+          const caption = document.createElement('div'); caption.className = 'social-attachment-meta'; caption.textContent = `Voice message${message.duration_ms ? ` · ${Math.round(message.duration_ms / 1000)}s` : ''}`; bubble.appendChild(caption);
+        } catch (_) { bubble.textContent = 'Voice message unavailable'; }
+      } else if (message.message_type === 'file' && message.attachment_path) {
+        const card = document.createElement('div'); card.className = 'social-file-card';
+        const fileIcon = document.createElement('span'); fileIcon.className = 'social-file-icon'; fileIcon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>';
+        const fileCopy = document.createElement('span'); fileCopy.className = 'social-file-copy';
+        const fileName = document.createElement('strong'); fileName.textContent = message.attachment_name || 'Attachment';
+        const fileSize = document.createElement('small'); fileSize.textContent = formatSize(message.attachment_size);
+        fileCopy.append(fileName,fileSize);
+        const download = document.createElement('button'); download.type = 'button'; download.className = 'social-download-button'; download.title = 'Download file'; download.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>';
+        download.addEventListener('click', () => downloadAttachment(message));
+        card.append(fileIcon,fileCopy,download); bubble.appendChild(card);
+        if (message.content && message.content !== message.attachment_name) { const caption = document.createElement('p'); caption.textContent = message.content; bubble.appendChild(caption); }
+      } else {
+        const text = document.createElement('p'); text.className = 'social-message-text'; text.textContent = message.content; bubble.appendChild(text);
+      }
+      const meta = document.createElement('div'); meta.className = 'social-message-meta';
+      const time = document.createElement('time'); time.textContent = formatTime(message.created_at); meta.appendChild(time);
+      if (mine && message.read_at) { const seen = document.createElement('span'); seen.className = 'social-read-receipt'; seen.textContent = 'Seen'; meta.appendChild(seen); }
+      bubble.appendChild(meta);
+      if (mine) {
+        const actions = document.createElement('div'); actions.className = 'social-message-actions';
+        if (message.message_type === 'text') {
+          const edit = document.createElement('button'); edit.type='button'; edit.title='Edit message'; edit.innerHTML='<svg viewBox="0 0 24 24"><path d="m16 4 4 4L8 20H4v-4Z"/><path d="m14 6 4 4"/></svg>';
+          edit.addEventListener('click', () => editMessage(message)); actions.appendChild(edit);
+        }
+        const remove = document.createElement('button'); remove.type='button'; remove.title='Delete message'; remove.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
+        remove.addEventListener('click', () => deleteMessage(message)); actions.appendChild(remove);
+        row.appendChild(actions);
+      }
+      row.appendChild(bubble); list.appendChild(row);
+    }
+    list.scrollTop = list.scrollHeight;
+  }
+
+  async function downloadAttachment(message) {
+    try {
+      const { data, error } = await sb.storage.from(MEDIA_BUCKET).createSignedUrl(message.attachment_path, 3600, { download: message.attachment_name || 'download' });
+      if (error) throw error;
+      const anchor = document.createElement('a'); anchor.href = data.signedUrl; anchor.download = message.attachment_name || 'download'; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+      document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    } catch (error) { toast('Download failed', error.message || 'Could not download this file.', 'error'); }
+  }
+
+  function showSocialDialog({ title, message = '', input = false, value = '', placeholder = '', confirmLabel = 'Continue', danger = false } = {}) {
+    const root = $('socialDialogRoot');
+    if (!root) return Promise.resolve({ confirmed:false, value:null });
+    root.replaceChildren(); root.hidden = false;
+    const panel = document.createElement('section'); panel.className = 'social-dialog'; panel.setAttribute('role','alertdialog'); panel.setAttribute('aria-modal','true');
+    const heading = document.createElement('h3'); heading.textContent = title || 'Confirm'; panel.appendChild(heading);
+    if (message) { const copy = document.createElement('p'); copy.textContent = message; panel.appendChild(copy); }
+    let field = null;
+    if (input) { field = document.createElement('input'); field.type = 'text'; field.maxLength = 4000; field.value = value; field.placeholder = placeholder; field.setAttribute('aria-label',placeholder || title || 'Value'); panel.appendChild(field); }
+    const actions = document.createElement('div'); actions.className = 'social-dialog-actions';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel';
+    const confirm = document.createElement('button'); confirm.type = 'button'; confirm.className = danger ? 'danger' : 'primary'; confirm.textContent = confirmLabel;
+    actions.append(cancel,confirm); panel.appendChild(actions); root.appendChild(panel);
+    return new Promise(resolve => {
+      let finished = false;
+      const finish = confirmed => { if (finished) return; finished = true; document.removeEventListener('keydown',onKey,true); root.removeEventListener('click',onBackdrop); root.hidden = true; root.replaceChildren(); resolve({ confirmed, value:field ? field.value : null }); };
+      const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); finish(false); } else if (event.key === 'Enter' && field && document.activeElement === field) { event.preventDefault(); finish(true); } };
+      cancel.addEventListener('click',() => finish(false)); confirm.addEventListener('click',() => finish(true));
+      const onBackdrop = event => { if (event.target === root) finish(false); };
+      root.addEventListener('click',onBackdrop);
+      document.addEventListener('keydown',onKey,true);
+      setTimeout(() => (field || cancel).focus({preventScroll:true}),0);
+    });
+  }
+
+  async function showSocialProfile(user) {
+    const root = $('socialDialogRoot'); if (!root || !user) return;
+    root.replaceChildren(); root.hidden = false; root.classList.remove('closing');
+    const panel = document.createElement('section'); panel.className='social-dialog social-profile-view'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true');
+    root.appendChild(panel);
+    let profile={...user};
+    // Fetch by the actual profile id, then use username as a compatibility fallback.
+    try {
+      let q=sb.from('profiles').select('*');
+      if(user.id) q=q.eq('id',user.id); else if(user.username) q=q.eq('username',user.username);
+      const {data,error}=await q.maybeSingle();
+      if(!error&&data)profile={...profile,...data}; else if(error)console.warn('[Social profile] Profile fetch:',error.message);
+    } catch(e){console.warn('[Social profile] Profile fetch failed:',e);}
+    if(root.hidden||!root.contains(panel))return;
+    panel.replaceChildren();
+    const banner=document.createElement('div');banner.className='social-profile-banner';
+    if(profile.banner_url) banner.style.backgroundImage=`url("${String(profile.banner_url).replace(/["\\]/g,'\\$&')}")`;panel.appendChild(banner);
+    const head=document.createElement('div');head.className='social-profile-top';const avatar=avatarNode(profile);avatar.classList.add('social-profile-avatar-large');head.appendChild(avatar);
+    const copy=document.createElement('div');copy.className='social-profile-copy';const display=document.createElement('strong');display.textContent=profile.display_name||profile.username||'Sentinel user';
+    const handle=document.createElement('span');handle.textContent=profile.username?`@${profile.username}`:'';copy.append(display,handle);head.appendChild(copy);
+    const more=document.createElement('button');more.className='social-profile-more';more.type='button';more.title='User options';more.setAttribute('aria-label','User options');more.innerHTML='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';head.appendChild(more);panel.appendChild(head);
+    const status=document.createElement('div');status.className='social-profile-status';const dot=document.createElement('i');dot.className=state.online.has(profile.id)?'online':'offline';status.append(dot,document.createTextNode(state.online.has(profile.id)?'Online':'Offline'));panel.appendChild(status);
+    if(profile.pronouns){const pron=document.createElement('div');pron.className='social-profile-pronouns';pron.textContent=String(profile.pronouns);panel.appendChild(pron);}
+    if(profile.bio&&String(profile.bio).trim()){const bio=document.createElement('div');bio.className='social-profile-bio';const label=document.createElement('span');label.textContent='ABOUT';const text=document.createElement('p');text.textContent=String(profile.bio).trim();bio.append(label,text);panel.appendChild(bio);}
+    let links=profile.social_links||profile.external_links||profile.links||{}; if(typeof links==='string'){try{links=JSON.parse(links)}catch(_){links={}}}
+    const entries=Array.isArray(links)?links.map(x=>[x.label||x.name||x.platform||'Link',x.url||x.href]).filter(x=>x[1]):Object.entries(links||{}).filter(([k,v])=>typeof v==='string'&&v.trim());
+    if(entries.length){const section=document.createElement('div');section.className='social-profile-links';const label=document.createElement('span');label.textContent='LINKS';section.appendChild(label);entries.forEach(([l,u])=>{let href=String(u).trim();if(!/^https?:\/\//i.test(href))href='https://'+href;try{const parsed=new URL(href);if(!['http:','https:'].includes(parsed.protocol))return;const a=document.createElement('a');a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=String(l||parsed.hostname);section.appendChild(a);}catch(_){}});panel.appendChild(section);}
+    if(!profile.bio&&!profile.pronouns&&!entries.length){const empty=document.createElement('div');empty.className='social-profile-bio';const label=document.createElement('span');label.textContent='ABOUT';const text=document.createElement('p');text.textContent='No bio, pronouns or external links added yet.';empty.append(label,text);panel.appendChild(empty);}
+    const footer=document.createElement('div');footer.className='social-dialog-actions';const close=document.createElement('button');close.type='button';close.className='primary';close.textContent='Close';close.addEventListener('click',closeProfile);footer.appendChild(close);panel.appendChild(footer);
+    function closeProfile(){root.classList.add('closing');setTimeout(()=>{if(root.contains(panel)){root.hidden=true;root.replaceChildren();root.classList.remove('closing')}},220)}
+    more.addEventListener('click',event=>{event.stopPropagation();const existing=panel.querySelector('.social-profile-options');if(existing){existing.classList.add('closing');setTimeout(()=>existing.remove(),160);return;}const menu=document.createElement('div');menu.className='social-profile-options';const option=(label,fn,danger=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(danger)b.classList.add('danger');b.addEventListener('click',()=>{menu.remove();closeProfile();fn();});menu.appendChild(b);};
+      option('Rename friend',()=>renameFriend(user));option('Remove friend',async()=>{const answer=await showSocialDialog({title:'Remove friend?',message:`Remove ${profileName(user)} from your friends?`,confirmLabel:'Remove friend',danger:true});if(answer.confirmed)try{await rpc('sentinel_social_remove_friend',{p_friend_id:user.id});if(state.activeFriend?.id===user.id)closeActiveConversation();await refreshSocialData();toast('Friend removed',`${profileName(user)} was removed.`,'success');}catch(error){toast('Action failed',error.message||'Please try again.','error');}});option('Block user',async()=>{const answer=await showSocialDialog({title:'Block user?',message:`Block ${profileName(user)}? They will no longer be able to message you or send friend requests.`,confirmLabel:'Block user',danger:true});if(answer.confirmed)try{await rpc('sentinel_social_block_user',{p_target_id:user.id});if(state.activeFriend?.id===user.id)closeActiveConversation();await refreshSocialData();toast('User blocked',`${profileName(user)} has been blocked.`,'success');}catch(error){toast('Action failed',error.message||'Please try again.','error');}},true);panel.appendChild(menu);});close.focus({preventScroll:true});
+  }
+
+  async function renameFriend(friend) {
+    const existing = state.friendAliases[friend.id] || '';
+    const result = await showSocialDialog({ title:'Rename friend', message:`Choose a name that only you will see for ${friend.display_name || friend.username || 'this friend'}.`, input:true, value:existing, placeholder:'Custom friend name', confirmLabel:'Save' });
+    if (!result.confirmed) return;
+    const alias = String(result.value || '').trim().slice(0,40);
+    if (alias) state.friendAliases[friend.id] = alias; else delete state.friendAliases[friend.id];
+    try { localStorage.setItem(`sentinel-social-friend-aliases:${state.userId}`,JSON.stringify(state.friendAliases)); } catch (_) {}
+    renderSocialSidebar();
+    if (state.activeFriend?.id === friend.id) setActiveChatHeader(friend);
+    toast('Friend name updated', alias ? `You now see this friend as ${alias}.` : 'The original display name is restored.','success');
+  }
+
+  async function editMessage(message) {
+    const result = await showSocialDialog({ title:'Edit message', message:'Update the text of this message.', input:true, value:message.content || '', placeholder:'Write your message...', confirmLabel:'Save changes' });
+    if (!result.confirmed) return;
+    const content = String(result.value || '').trim();
+    if (!content) { toast('Message unchanged', 'A text message cannot be empty.', 'error'); return; }
+    if (content.length > 4000) { toast('Message too long', 'Keep messages under 4,000 characters.', 'error'); return; }
+    const { error } = await sb.from('sentinel_social_messages').update({ content, edited_at: new Date().toISOString() }).eq('id', message.id).eq('sender_id', state.userId);
+    if (error) toast('Edit failed', error.message, 'error'); else await loadMessages();
+  }
+
+  async function deleteMessage(message) {
+    const result = await showSocialDialog({ title:'Delete message?', message:'This message will be removed for everyone in this conversation. This action cannot be undone.', confirmLabel:'Delete message', danger:true });
+    if (!result.confirmed) return;
+    if (message.attachment_path) {
+      await sb.storage.from(MEDIA_BUCKET).remove([message.attachment_path]).catch(() => {});
+      state.mediaUrlCache.delete(message.attachment_path);
+    }
+    const { error } = await sb.from('sentinel_social_messages').delete().eq('id', message.id).eq('sender_id', state.userId);
+    if (error) toast('Delete failed', error.message, 'error'); else await loadMessages();
+  }
+
+  function subscribeToConversation() {
+    if (state.dmChannel) sb.removeChannel(state.dmChannel);
+    if (!state.activeConversationId) return;
+    const channel = sb.channel(`sentinel-dm-${state.activeConversationId}`);
+    channel.on('postgres_changes', {
+      event: '*', schema: 'public', table: 'sentinel_social_messages', filter: `conversation_id=eq.${state.activeConversationId}`
+    }, async payload => {
+      // Sending from this client already performs one explicit refresh after the insert.
+      // Ignore its realtime echo, otherwise the message list is rebuilt twice in a row.
+      if (payload?.eventType === 'INSERT' && payload?.new?.sender_id === state.userId) return;
+      const chatVisible = $('socialOverlay')?.classList.contains('visible') && $('socialShell')?.classList.contains('chat-open');
+      if (chatVisible) await loadMessages().catch(() => {});
+      await refreshSocialData().catch(() => {});
+    });
+    channel.on('broadcast', { event: 'typing' }, payload => {
+      if (payload.payload?.user_id === state.userId) return;
+      $('socialTypingIndicator').hidden = !payload.payload?.typing;
+      $('socialTypingIndicator').querySelector('em').textContent = payload.payload?.typing ? `${profileName(state.activeFriend)} is typing...` : '';
+      clearTimeout(state.peerTypingTimer);
+      if (payload.payload?.typing) state.peerTypingTimer = setTimeout(() => $('socialTypingIndicator').hidden = true, 1800);
+    });
+    channel.subscribe();
+    state.dmChannel = channel;
+  }
+
+  function announceTyping() {
+    if (!state.dmChannel) return;
+    if (state.typingTimer) clearTimeout(state.typingTimer);
+    state.dmChannel.send({ type: 'broadcast', event: 'typing', payload: { user_id: state.userId, typing: true } }).catch(() => {});
+    state.typingTimer = setTimeout(() => {
+      state.dmChannel?.send({ type: 'broadcast', event: 'typing', payload: { user_id: state.userId, typing: false } }).catch(() => {});
+    }, 900);
+  }
+
+  function friendlySocialSendError(error) {
+    const message = String(error?.message || error || 'Message could not be sent.');
+    if (error?.code === '42501' || /row-level security policy for table ["']?sentinel_social_messages/i.test(message)) {
+      return 'This message could not be sent. One of you may have blocked the other, or this conversation is no longer available.';
+    }
+    return message;
+  }
+
+  async function sendTextMessage() {
+    const input = $('socialMessageInput');
+    const content = input.value.trim();
+    if (!state.activeConversationId || !content) return;
+    if (content.length > 4000) { toast('Message too long', 'Keep messages under 4,000 characters.', 'error'); return; }
+    $('socialSendButton').disabled = true;
+    const { error } = await sb.from('sentinel_social_messages').insert({
+      conversation_id: state.activeConversationId,
+      sender_id: state.userId,
+      content,
+      message_type: 'text'
+    });
+    $('socialSendButton').disabled = false;
+    if (error) { toast('Message not sent', friendlySocialSendError(error), 'error'); return; }
+    input.value = ''; input.style.height = 'auto';
+    await loadMessages();
+    await refreshSocialData().catch(() => {});
+  }
+
+  async function sendAttachment(file, forcedType = null, durationMs = null) {
+    if (!state.activeConversationId) throw new Error('Open a conversation first.');
+    if (!(file instanceof File)) throw new Error('The selected file is invalid.');
+    if (file.size > MAX_ATTACHMENT_BYTES) throw new Error('Files must be 20 MB or smaller.');
+    const mime = file.type || 'application/octet-stream';
+    const kind = forcedType || (mime.startsWith('image/') ? 'image' : 'file');
+    const safeName = String(file.name || (kind === 'audio' ? 'voice-message.webm' : 'attachment')).replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100);
+    const path = `${state.activeConversationId}/${state.userId}/${makeId()}-${safeName}`;
+    const upload = await sb.storage.from(MEDIA_BUCKET).upload(path, file, {
+      cacheControl: '3600', upsert: false, contentType: mime
+    });
+    if (upload.error) throw upload.error;
+    const { error } = await sb.from('sentinel_social_messages').insert({
+      conversation_id: state.activeConversationId,
+      sender_id: state.userId,
+      content: kind === 'file' ? safeName : '',
+      message_type: kind,
+      attachment_path: path,
+      attachment_name: safeName,
+      attachment_type: mime,
+      attachment_size: file.size,
+      duration_ms: durationMs
+    });
+    if (error) {
+      await sb.storage.from(MEDIA_BUCKET).remove([path]).catch(() => {});
+      throw new Error(friendlySocialSendError(error));
+    }
+    await loadMessages();
+    await refreshSocialData().catch(() => {});
+  }
+
+  async function handleFileSelection(event) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    for (const file of files) {
+      try { await sendAttachment(file); }
+      catch (error) { toast('Upload failed', `${file.name}: ${error.message || 'Could not upload this file.'}`, 'error'); }
+    }
+  }
+
+  function toggleEmojiPicker() {
+    const picker = $('socialEmojiPicker');
+    picker.hidden = !picker.hidden;
+    if (!picker.hidden && !picker.childElementCount) {
+      EMOJIS.forEach(emoji => {
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = emoji; button.title = emoji;
+        button.addEventListener('click', () => {
+          const input = $('socialMessageInput');
+          const start = input.selectionStart ?? input.value.length;
+          const end = input.selectionEnd ?? start;
+          input.setRangeText(emoji, start, end, 'end'); input.focus(); picker.hidden = true;
+        });
+        picker.appendChild(button);
+      });
+    }
+  }
+
+  async function toggleVoiceRecording() {
+    if (state.recorder && state.recorder.state === 'recording') {
+      state.recorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      toast('Voice messages unavailable', 'This browser does not support audio recording.', 'error'); return;
+    }
+    if (!state.activeConversationId) { toast('Open a conversation', 'Choose a friend before recording a voice message.', 'error'); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.recorderStream = stream;
+      state.recorderChunks = [];
+      let options = {};
+      if (MediaRecorder.isTypeSupported?.('audio/webm;codecs=opus')) options.mimeType = 'audio/webm;codecs=opus';
+      else if (MediaRecorder.isTypeSupported?.('audio/mp4')) options.mimeType = 'audio/mp4';
+      const recorder = new MediaRecorder(stream, options);
+      state.recorder = recorder;
+      state.recordingStartedAt = Date.now();
+      recorder.addEventListener('dataavailable', event => { if (event.data?.size) state.recorderChunks.push(event.data); });
+      recorder.addEventListener('stop', async () => {
+        clearTimeout(state.recordingTimeout);
+        stream.getTracks().forEach(track => track.stop());
+        state.recorderStream = null; state.recorder = null;
+        $('socialVoiceButton').classList.remove('recording');
+        $('socialRecordStatus').hidden = true;
+        const duration = Math.min(MAX_VOICE_MS, Date.now() - state.recordingStartedAt);
+        const blob = new Blob(state.recorderChunks, { type: recorder.mimeType || 'audio/webm' });
+        state.recorderChunks = [];
+        if (!blob.size) return;
+        const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
+        const file = new File([blob], `voice-message.${ext}`, { type: blob.type });
+        try { await sendAttachment(file, 'audio', duration); }
+        catch (error) { toast('Voice message failed', error.message || 'Could not send this recording.', 'error'); }
+      });
+      recorder.start(250);
+      $('socialVoiceButton').classList.add('recording');
+      $('socialRecordStatus').hidden = false;
+      $('socialRecordStatus').textContent = 'Recording… click the mic again to send';
+      state.recordingTimeout = setTimeout(() => { if (state.recorder?.state === 'recording') state.recorder.stop(); }, MAX_VOICE_MS);
+    } catch (error) {
+      toast('Microphone unavailable', error.message || 'Allow microphone access to record a voice message.', 'error');
+    }
+  }
+
+  async function sendFriendRequest(userId, button) {
+    if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+    try {
+      await rpc('sentinel_social_send_request', { p_target_id: userId });
+      toast('Friend request sent', 'Your request has been sent.', 'success');
+      await refreshSocialData();
+      if ($('socialSearchInput').value.trim().length >= 2) await searchSocialUsers($('socialSearchInput').value);
+    } catch (error) {
+      toast('Could not send request', error.message || 'Please try again.', 'error');
+      if (button) { button.disabled = false; button.textContent = 'Add'; }
+    }
+  }
+
+  async function respondToRequest(requestId, accept) {
+    try {
+      await rpc('sentinel_social_respond_request', { p_request_id: requestId, p_accept: accept });
+      toast(accept ? 'Friend added' : 'Request declined', accept ? 'You are now friends.' : 'The request was declined.', 'success');
+      await refreshSocialData();
+    } catch (error) { toast('Request failed', error.message || 'Please try again.', 'error'); }
+  }
+
+  async function respondToRequestByUser(userId, accept) {
+    const req = state.requests.find(item => item.user_id === userId && item.direction === 'incoming');
+    if (req) await respondToRequest(req.request_id, accept);
+  }
+
+  async function cancelFriendRequest(requestId) {
+    try { await rpc('sentinel_social_cancel_request', { p_request_id: requestId }); await refreshSocialData(); }
+    catch (error) { toast('Could not cancel request', error.message, 'error'); }
+  }
+
+  async function unblockSocialUser(user) {
+    try {
+      await rpc('sentinel_social_unblock_user', { p_target_id: user.id });
+      toast('User unblocked', `${profileName(user)} is no longer blocked.`, 'success');
+      await refreshSocialData();
+    } catch (error) { toast('Could not unblock user', error.message || 'Please try again.', 'error'); }
+  }
+
+  async function showFriendOptions(friend, anchor) {
+    const row = anchor?.closest('.social-friend-card');
+    if (!row) return;
+    const alreadyOpen = row.querySelector('.social-friend-popover');
+    if (alreadyOpen) { alreadyOpen._closePopover?.(); return; }
+    document.querySelectorAll('.social-friend-popover').forEach(menu => menu._closePopover?.());
+
+    const menu = document.createElement('div');
+    menu.className = 'social-friend-popover';
+    menu.setAttribute('role','menu');
+    let closing = false;
+    const closeMenu = after => {
+      if (closing) return;
+      closing = true;
+      document.removeEventListener('pointerdown', onOutside, true);
+      menu.classList.remove('is-open');
+      menu.classList.add('is-closing');
+      window.setTimeout(() => { menu.remove(); if (typeof after === 'function') after(); }, 155);
+    };
+    menu._closePopover = () => closeMenu();
+    const addAction = (label,icon,handler,danger=false) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('role','menuitem');
+      if (danger) button.className = 'danger';
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${esc(label)}</span>`;
+      button.addEventListener('click', event => { event.stopPropagation(); closeMenu(handler); });
+      menu.appendChild(button);
+    };
+    const onOutside = event => {
+      if (!menu.contains(event.target) && !anchor.contains(event.target)) closeMenu();
+    };
+    addAction('View profile','<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',() => showSocialProfile(friend));
+    addAction('Rename friend','<path d="m16 4 4 4L8 20H4v-4Z"/><path d="m14 6 4 4"/>',() => renameFriend(friend));
+    addAction('Remove friend','<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/>',async () => {
+      const answer = await showSocialDialog({ title:'Remove friend?', message:`Remove ${profileName(friend)} from your friends? They will no longer be able to message you unless you add each other again.`, confirmLabel:'Remove friend', danger:true });
+      if (!answer.confirmed) return;
+      try { await rpc('sentinel_social_remove_friend',{ p_friend_id:friend.id }); if (state.activeFriend?.id === friend.id) closeActiveConversation(); toast('Friend removed',`${profileName(friend)} was removed from your friends.`,'success'); await refreshSocialData(); }
+      catch (error) { toast('Action failed',error.message || 'Please try again.','error'); }
+    });
+    addAction('Block user','<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',async () => {
+      const answer = await showSocialDialog({ title:'Block user?', message:`Block ${profileName(friend)}? They will no longer be able to send you messages or friend requests.`, confirmLabel:'Block user', danger:true });
+      if (!answer.confirmed) return;
+      try { await rpc('sentinel_social_block_user',{ p_target_id:friend.id }); if (state.activeFriend?.id === friend.id) closeActiveConversation(); toast('User blocked',`${profileName(friend)} has been blocked.`,'success'); await refreshSocialData(); }
+      catch (error) { toast('Action failed',error.message || 'Please try again.','error'); }
+    },true);
+    row.appendChild(menu);
+    requestAnimationFrame(() => { if (menu.isConnected && !closing) menu.classList.add('is-open'); });
+    window.setTimeout(() => { if (!closing) document.addEventListener('pointerdown', onOutside, true); }, 0);
+  }
+
+  function initPresence() {
+    if (state.presenceChannel) sb.removeChannel(state.presenceChannel);
+    const channel = sb.channel('sentinel-social-presence', { config: { presence: { key: state.userId } } });
+    channel.on('presence', { event: 'sync' }, () => {
+      const presence = channel.presenceState();
+      state.online = new Set(Object.keys(presence));
+      renderSocialSidebar();
+      if (state.activeFriend) setActiveChatHeader(state.activeFriend);
+    });
+    channel.subscribe(async status => {
+      if (status === 'SUBSCRIBED') await channel.track({ user_id: state.userId, online_at: new Date().toISOString() });
+    });
+    state.presenceChannel = channel;
+  }
+
+  function initSocialRealtime() {
+    if (state.socialChannel) sb.removeChannel(state.socialChannel);
+    const channel = sb.channel(`sentinel-social-requests-${state.userId}`);
+    channel.on('postgres_changes', { event: '*', schema: 'public', table: 'friend_requests', filter: `recipient_id=eq.${state.userId}` }, payload => {
+      if (payload.eventType === 'INSERT') toast('New friend request', 'Someone wants to connect with you.', 'success');
+      refreshSocialData().catch(() => {});
+    });
+    channel.on('postgres_changes', { event: '*', schema: 'public', table: 'friend_requests', filter: `sender_id=eq.${state.userId}` }, () => refreshSocialData().catch(() => {}));
+    channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'sentinel_social_messages' }, payload => {
+      const message = payload.new;
+      if (!message || message.sender_id === state.userId) return;
+      const conversation = state.conversations.find(item => item.id === message.conversation_id);
+      if (!conversation || !state.friends.some(friend => friend.id === getFriendId(conversation)) || state.blocked.some(user => user.id === getFriendId(conversation))) return;
+      const chatVisible = state.activeConversationId === message.conversation_id
+        && $('socialOverlay')?.classList.contains('visible')
+        && $('socialShell')?.classList.contains('chat-open');
+      if (chatVisible) {
+        // The active conversation channel refreshes the visible chat and sidebar.
+        // Avoid issuing a second social-data refresh for the same incoming message.
+        rpc('sentinel_social_mark_dm_read', { p_conversation_id: message.conversation_id }).catch(() => {});
+      } else {
+        const friend = getFriend(getFriendId(conversation));
+        toast('New message', `${profileName(friend)} sent you a message.`, 'success');
+        refreshSocialData().catch(() => {});
+      }
+    });
+    channel.subscribe();
+    state.socialChannel = channel;
+  }
+
+  function destroySocial() {
+    if (state.dmChannel) sb.removeChannel(state.dmChannel);
+    if (state.socialChannel) sb.removeChannel(state.socialChannel);
+    if (state.presenceChannel) sb.removeChannel(state.presenceChannel);
+    state.dmChannel = state.socialChannel = state.presenceChannel = null;
+    if (state.recorder?.state === 'recording') state.recorder.stop();
+    state.recorderStream?.getTracks?.().forEach(track => track.stop());
+    clearTimeout(state.recordingTimeout); clearTimeout(state.searchTimer); clearTimeout(state.typingTimer); clearTimeout(state.peerTypingTimer);
+    state.userId = null; state.friendAliases = {}; state.friends = []; state.requests = []; state.blocked = []; state.conversations = []; state.unread = {};
+    state.activeFriend = null; state.activeConversationId = null; state.messages = []; state.online.clear(); state.mediaUrlCache.clear();
+    updateLauncherBadge();
+    setSocialOpen(false);
+  }
+
+  async function initSocial() {
+    if (!currentUser?.id) return;
+    if (state.userId === currentUser.id) { refreshSocialData().catch(error => showSocialError(error.message)); return; }
+    destroySocial();
+    state.userId = currentUser.id;
+    loadFriendAliases();
+    initPresence();
+    initSocialRealtime();
+    try { await refreshSocialData(); }
+    catch (error) { console.error('[Sentinel Social] setup error:', error); showSocialError(error.message || 'Run sentinel-social.sql in your Supabase project first.'); }
+  }
+
+  // Main UI wiring.
+  $('socialLaunchButton')?.addEventListener('click', () => setSocialOpen(!$('socialOverlay').classList.contains('visible')));
+  $('socialCloseButton')?.addEventListener('click', () => setSocialOpen(false));
+  $('socialOverlay')?.addEventListener('click', event => { if (event.target === $('socialOverlay')) setSocialOpen(false); });
+  $('socialShell')?.addEventListener('click', event => event.stopPropagation());
+  $('socialBackButton')?.addEventListener('click', () => $('socialShell').classList.remove('chat-open'));
+  $('socialSearchInput')?.addEventListener('input', event => {
+    clearTimeout(state.searchTimer);
+    state.searchTimer = setTimeout(() => searchSocialUsers(event.target.value), 260);
+  });
+  $('socialMessageInput')?.addEventListener('input', event => {
+    event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 120)}px`;
+    if (event.target.value.trim()) announceTyping();
+  });
+  $('socialMessageInput')?.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); sendTextMessage(); }
+  });
+  $('socialSendButton')?.addEventListener('click', sendTextMessage);
+  $('socialAttachButton')?.addEventListener('click', () => $('socialFileInput')?.click());
+  $('socialFileInput')?.addEventListener('change', handleFileSelection);
+  $('socialEmojiButton')?.addEventListener('click', toggleEmojiPicker);
+  $('socialVoiceButton')?.addEventListener('click', toggleVoiceRecording);
+  $('socialEmojiPicker')?.addEventListener('click', event => event.stopPropagation());
+  document.addEventListener('click', event => {
+    if (!$('socialEmojiPicker')?.hidden && !event.target.closest('#socialEmojiPicker') && !event.target.closest('#socialEmojiButton')) $('socialEmojiPicker').hidden = true;
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('socialOverlay')?.classList.contains('visible')) setSocialOpen(false); });
+
+  window.initSentinelSocial = initSocial;
+  window.destroySentinelSocial = destroySocial;
+  window.openSentinelSocial = () => setSocialOpen(true);
+  setSocialTab('messages');
+  if (typeof currentUser !== 'undefined' && currentUser?.id) initSocial();
+})();
+
+</script>
+</body>
+</html>
+
+<style id="sentinel-v19-ui-rework">
+/* Message bubbles now animate every time a conversation is rendered. */
+.social-message{animation:ssMessageIn .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom;}
+.social-message.mine{animation-name:ssMessageMine}.social-message.theirs{animation-name:ssMessageTheirs}
+.social-message:nth-of-type(2){animation-delay:.025s}.social-message:nth-of-type(3){animation-delay:.045s}.social-message:nth-of-type(4){animation-delay:.065s}.social-message:nth-of-type(5){animation-delay:.085s}
+@keyframes ssMessageMine{0%{opacity:0;transform:translateY(14px) scale(.96);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes ssMessageTheirs{0%{opacity:0;transform:translateY(14px) scale(.96);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.social-profile-view{position:relative;padding:0 20px 20px!important;overflow:visible!important}.social-profile-banner{height:118px;margin:0 -20px 0;border-radius:18px 18px 0 0;background:linear-gradient(130deg,#252529,#111);background-position:center;background-size:cover}.social-profile-top{display:flex;align-items:center;gap:12px;margin-top:-32px;padding:0 2px}.social-profile-avatar-large{width:68px!important;height:68px!important;border:4px solid #141416!important;border-radius:50%!important;flex:0 0 auto}.social-profile-copy{display:flex;min-width:0;flex-direction:column;gap:5px;padding-top:30px}.social-profile-copy strong{font-size:14px!important;overflow-wrap:anywhere}.social-profile-copy span{font-size:10px;color:rgba(255,255,255,.42)}.social-profile-more{margin-left:auto;margin-top:27px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:11px;color:#ddd;background:rgba(255,255,255,.06);cursor:pointer}.social-profile-more svg{width:17px;height:17px;fill:currentColor}.social-profile-status{display:flex;align-items:center;gap:6px;margin:9px 0 13px;color:rgba(255,255,255,.47);font-size:10px}.social-profile-status i{width:7px;height:7px;border-radius:50%;background:#777}.social-profile-status i.online{background:#d7f5df;box-shadow:0 0 8px #d7f5df66}.social-profile-pronouns{font-size:10px;color:rgba(255,255,255,.58);margin:0 0 12px}.social-profile-bio,.social-profile-links{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.035)}.social-profile-bio>span,.social-profile-links>span{display:block;color:rgba(255,255,255,.34);font-size:8px;font-weight:750;letter-spacing:.13em}.social-profile-bio p{margin:8px 0 0!important;color:rgba(255,255,255,.75)!important;font-size:11px!important;line-height:1.6}.social-profile-links{display:flex;flex-wrap:wrap;gap:7px}.social-profile-links>span{width:100%}.social-profile-links a{font-size:10px;padding:7px 10px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.05);text-decoration:none}.social-profile-links a:hover{background:rgba(255,255,255,.11)}.social-profile-options{position:absolute;z-index:10;right:18px;top:170px;width:170px;padding:6px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:#171719;box-shadow:0 15px 40px #0009;display:flex;flex-direction:column;gap:2px}.social-profile-options button{padding:9px 10px;text-align:left;border:0;border-radius:8px;background:transparent;color:#ddd;font:10px Inter,sans-serif;cursor:pointer}.social-profile-options button:hover{background:rgba(255,255,255,.08)}.social-profile-options button.danger{color:#ff9b9b}
+/* Toasts styled as compact OS / social-media floating alerts. */
+#notificationContainer{position:fixed!important;top:auto!important;left:auto!important;right:22px!important;bottom:22px!important;transform:none!important;z-index:12000!important;width:min(430px,calc(100vw - 24px));display:flex!important;flex-direction:column;gap:9px;pointer-events:none}
+#notificationContainer .notification{position:relative!important;width:100%!important;max-width:none!important;min-height:64px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:13px 15px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(36,36,39,.72),rgba(14,14,16,.68))!important;box-shadow:0 14px 45px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.11)!important;backdrop-filter:blur(24px) saturate(140%)!important;-webkit-backdrop-filter:blur(24px) saturate(140%)!important;opacity:0;transform:translateY(18px) scale(.96);pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1)!important}
+#notificationContainer .notification.show{opacity:1!important;transform:translateY(0) scale(1)!important}#notificationContainer .notification.hide{opacity:0!important;transform:translateY(12px) scale(.97)!important}
+#notificationContainer .notification-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;display:grid!important;place-items:center!important;color:#fff!important}#notificationContainer .notification-icon.success{color:#d7f5df!important}#notificationContainer .notification-icon.error{color:#f2d6d6!important}#notificationContainer .notification-icon svg{width:16px!important;height:16px!important}#notificationContainer .notification-content{min-width:0!important;flex:1!important}#notificationContainer .notification-title{color:#f5f5f5!important;font-size:12px!important;font-weight:700!important}#notificationContainer .notification-message{margin-top:3px!important;color:rgba(255,255,255,.58)!important;font-size:10px!important;line-height:1.45!important}
+.notification-center-menu{background:linear-gradient(145deg,rgba(23,23,25,.985),rgba(7,7,9,.985))!important;border-color:rgba(255,255,255,.12)!important}.notification-center-list{padding:10px!important}.notification-entry.unread{background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.09)!important}.notification-entry:hover{background:rgba(255,255,255,.06)!important}.notification-entry-icon{background:rgba(255,255,255,.045)!important}
+@media(prefers-reduced-motion:reduce){.social-message,#notificationContainer .notification{animation:none!important;transition:none!important}}
+</style>
+\n<style id="sentinel-v20-social-motion-polish">
+/* Fluid, interactive controls and popovers */
+.social-overlay{transition:opacity .28s ease,visibility .28s ease!important}
+.social-shell{transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease!important}
+.social-overlay:not(.visible) .social-shell{transform:translateY(20px) scale(.97)!important;opacity:0!important}
+.social-overlay.visible .social-shell{transform:translateY(0) scale(1)!important;opacity:1!important}
+.social-dialog-root{opacity:1;transition:opacity .22s ease!important}
+.social-dialog-root.closing{opacity:0!important;pointer-events:none!important}
+.social-dialog{animation:ssPanelIn .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+.social-dialog-root.closing .social-dialog{animation:ssPanelOut .2s ease both}
+@keyframes ssPanelIn{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ssPanelOut{to{opacity:0;transform:translateY(8px) scale(.97);filter:blur(3px)}}
+.social-profile-options,.social-emoji-picker,.notification-center-menu{animation:ssPopIn .22s cubic-bezier(.2,.8,.2,1) both;transform-origin:top right}
+@keyframes ssPopIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.social-profile-options.closing{animation:ssPopOut .15s ease both}
+@keyframes ssPopOut{to{opacity:0;transform:translateY(4px) scale(.96)}}
+.social-profile-more,.social-emoji-picker button,.social-dialog-actions button,.social-send-button,.social-attach-button,.social-voice-button,.social-emoji-button,.social-tab,.social-friend-item,.social-message-action button{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+.social-profile-more:hover,.social-emoji-picker button:hover,.social-dialog-actions button:hover,.social-send-button:hover,.social-attach-button:hover,.social-voice-button:hover,.social-emoji-button:hover,.social-tab:hover,.social-friend-item:hover{transform:translateY(-1px)}
+.social-profile-more:active,.social-dialog-actions button:active,.social-emoji-picker button:active{transform:scale(.94)!important}
+#notificationContainer{width:min(380px,calc(100vw - 24px))!important;max-height:calc(100vh - 28px);overflow:visible!important;gap:10px!important}
+#notificationContainer .notification{pointer-events:auto!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(38,38,42,.62),rgba(15,15,18,.62))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 20px 55px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.15)!important;backdrop-filter:blur(32px) saturate(170%)!important;-webkit-backdrop-filter:blur(32px) saturate(170%)!important}
+@media(max-width:600px){#notificationContainer{right:12px!important;bottom:12px!important;width:calc(100vw - 24px)!important}}
+@media(prefers-reduced-motion:reduce){.social-shell,.social-dialog,.social-dialog-root,.social-profile-options,.social-emoji-picker,.notification-center-menu,.social-overlay{animation:none!important;transition:none!important}}
+
+
+/* Friend-row ellipsis: keep its circles clearly white, not SVG-default black. */
+.social-friend-actions .social-icon-action[aria-label="Friend options"] {
+  color:#fff !important;
+  border-color:rgba(255,255,255,.18) !important;
+  background:rgba(255,255,255,.065) !important;
+}
+.social-friend-actions .social-icon-action[aria-label="Friend options"] svg {
+  width:15px !important;
+  height:15px !important;
+  fill:#fff !important;
+  stroke:#fff !important;
+  stroke-width:.4px !important;
+}
+.social-friend-actions .social-icon-action[aria-label="Friend options"]:hover {
+  color:#fff !important;
+  background:rgba(255,255,255,.15) !important;
+  border-color:rgba(255,255,255,.3) !important;
+}
+
+/* Glass popover entrance and exit. */
+.social-friend-popover {
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-7px) scale(.965);
+  transform-origin:top right;
+  pointer-events:none;
+  transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1),visibility .16s ease;
+  will-change:opacity,transform;
+  background:rgba(23,23,26,.84) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+  backdrop-filter:blur(20px) saturate(145%);
+}
+.social-friend-popover.is-open {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+.social-friend-popover.is-closing {
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-5px) scale(.97);
+  pointer-events:none;
+}
+.social-friend-popover button { color:rgba(255,255,255,.92) !important; }
+@media (prefers-reduced-motion:reduce) { .social-friend-popover { transition:none !important; } }
 </style>
