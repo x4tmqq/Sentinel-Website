@@ -1857,7 +1857,7 @@
 
     /* ===== CREATOR STUDIO REDESIGN — CUSTOM PLAYER / NO YOUTUBE EMBED ===== */
     #content { background: transparent !important; padding: 0 !important; height: 0 !important; min-height: 0 !important; border: 0 !important; }
-    .hero, .category-nav-wrap, .content-section, #section-scripts, #section-script-helper { border-top: 0 !important; outline: 0 !important; }
+    .hero, .category-nav-wrap, .content-section, #section-scripts { border-top: 0 !important; outline: 0 !important; }
     .hero::after, .hero-fade { display: none !important; }
     .hero { margin-bottom: 0 !important; box-shadow: none !important; }
     .category-nav-notch { border-top-color: rgba(255,255,255,.2); }
@@ -2721,7 +2721,7 @@ body.username-confirm-open { overflow:hidden; }
 }
 .global-cursor-light.is-active { opacity:1; }
 
-/* Executor sub-tabs now share the same liquid-glass pill language as Lua Helper. */
+/* Executor sub-tabs use the same liquid-glass pill language. */
 .executor-tabs {
   position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
   align-items:stretch; gap:0; width:min(940px,calc(100% - 48px)); margin:0 auto;
@@ -2834,9 +2834,7 @@ body.username-confirm-open { overflow:hidden; }
 .obf-progress-steps-v5 span.active{color:#fff}
 .obf-progress-steps-v5 span.done{color:rgba(255,255,255,.62)}
 @media(max-width:620px){.obf-progress-steps-v5{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 6px}.obf-progress-steps-v5 span{font-size:7px}}
-/* Hide scrollbars without disabling scrolling, including nested account panels. */
-html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
-html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* Main document scrollbar uses the browser-native appearance from the theme. */
 /* Remove lateral glow from the Account Safety panel shell. */
 .profile-modal.is-security .profile-main-panel[data-main-panel="security"]::before,.profile-modal.is-security .profile-main-panel[data-main-panel="security"]::after{box-shadow:none!important;filter:none!important;opacity:0!important}
 
@@ -3166,7 +3164,144 @@ body.social-open{overflow:hidden}
 .social-friend-card{position:relative}.social-friend-popover{position:absolute;z-index:30;right:8px;top:48px;width:144px;display:flex;flex-direction:column;gap:3px;padding:5px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(25,25,27,.98);box-shadow:0 12px 32px rgba(0,0,0,.5)}.social-friend-popover button{padding:9px 10px;border:0;border-radius:7px;color:rgba(255,255,255,.8);background:transparent;text-align:left;font:600 9px Inter,sans-serif;cursor:pointer}.social-friend-popover button:hover{background:rgba(255,255,255,.09)}.social-friend-popover button.danger{color:#ff9797}
 
 </style>
-  <meta name="sentinel-build" content="v00.00.21">
+  <meta name="sentinel-build" content="v00.00.22">
+
+<style id="sentinel-applications-v22">
+/* ===== APPLICATIONS / LIQUID GLASS ===== */
+#section-applications .applications-intro{
+  max-width:690px;margin:9px auto 28px;padding:0 22px;text-align:center;
+  color:rgba(255,255,255,.48);font-size:12px;line-height:1.75;
+}
+#section-applications .applications-wrap{position:relative;z-index:3;width:min(980px,calc(100% - 38px));margin:0 auto}
+#section-applications .applications-role-switcher{margin:0 auto 22px}
+/* Same draggable spring-pill switcher used by the Executor sub-categories. */
+#section-applications .application-tabs{
+  position:relative!important;isolation:isolate!important;display:flex!important;flex-wrap:nowrap!important;
+  justify-content:flex-start!important;align-items:stretch!important;gap:0!important;
+  width:min(940px,calc(100% - 48px))!important;max-width:100%!important;min-height:58px;
+  margin:0 auto;padding:5px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:none!important;-ms-overflow-style:none!important;
+  touch-action:pan-y!important;user-select:none!important;-webkit-user-select:none!important;cursor:grab!important;
+}
+#section-applications .application-tabs::-webkit-scrollbar{display:none!important}
+#section-applications .application-tabs.is-dragging,#section-applications .application-tabs.is-pressed{cursor:grabbing!important}
+#section-applications .application-tabs .executor-tab{
+  position:relative!important;z-index:2!important;display:flex!important;flex:1 0 33.333%!important;
+  min-width:0!important;min-height:42px!important;height:auto!important;padding:7px 10px!important;
+  border:0!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;
+  color:rgba(245,247,255,.46)!important;font:650 10.5px/1.22 Inter,sans-serif!important;
+  text-align:center!important;white-space:normal!important;cursor:pointer!important;pointer-events:auto!important;
+  transition:color .22s ease!important;
+}
+#section-applications .application-tabs .executor-tab:hover{color:rgba(245,247,255,.82)!important;background:transparent!important}
+#section-applications .application-tabs .executor-tab.active{color:#fff!important;background:transparent!important;box-shadow:none!important}
+#section-applications .application-tabs .executor-tab.is-drag-target{color:#fff!important}
+#section-applications .application-tabs .executor-switcher-pill{
+  position:absolute!important;z-index:1!important;top:5px!important;left:5px;width:0;height:calc(100% - 10px)!important;
+  pointer-events:none!important;transform:none!important;transition:none!important;will-change:left,width!important;
+}
+#section-applications .application-tabs.is-dragging .executor-switcher-pill{transition:none!important}
+#section-applications .application-card{
+  overflow:hidden;border-radius:26px;border-color:rgba(255,255,255,.16);
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 55%,rgba(255,255,255,.055));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 28px 80px rgba(0,0,0,.4);
+}
+#section-applications .application-card-content{padding:clamp(20px,4vw,36px)}
+#section-applications .application-card-heading{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:0}
+#section-applications .application-card-heading::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.17) 18%,rgba(255,255,255,.08) 82%,transparent);pointer-events:none}
+#section-applications .application-kicker{display:block;color:rgba(255,255,255,.42);font-size:8px;font-weight:850;letter-spacing:.18em}
+#section-applications .application-card-heading h2{margin-top:9px;color:#fff;font-size:clamp(22px,3vw,29px);font-weight:780;letter-spacing:-.04em}
+#section-applications .application-card-heading p{margin-top:7px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.6}
+#section-applications .application-status{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;padding:7px 10px;border:1px solid rgba(255,255,255,.13);border-radius:999px;color:rgba(255,255,255,.65);background:rgba(255,255,255,.045);font-size:8px;font-weight:850;letter-spacing:.12em}
+#section-applications .application-status span{width:6px;height:6px;border-radius:50%;background:#a5e6b7;box-shadow:0 0 10px rgba(165,230,183,.55)}
+#section-applications .application-progress{padding:18px 0 6px}
+#section-applications .application-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:rgba(255,255,255,.38);font-size:8px;font-weight:800;letter-spacing:.13em}
+#section-applications .application-progress-copy strong{color:rgba(255,255,255,.76);font-size:10px;letter-spacing:0}
+#section-applications .application-progress-track{height:4px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.085)}
+#section-applications .application-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.5),#fff);box-shadow:0 0 12px rgba(255,255,255,.3);transition:width .3s ease}
+#section-applications .application-form{display:flex;flex-direction:column;gap:0}
+#section-applications .application-form-section{position:relative;padding:25px 0 27px;border-bottom:0}
+#section-applications .application-form-section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.055) 12%,rgba(255,255,255,.19) 50%,rgba(255,255,255,.055) 88%,transparent 100%);pointer-events:none}
+#section-applications .application-form-section::before{content:"";position:absolute;left:50%;bottom:-2px;width:5px;height:5px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.36);border-radius:50%;background:#aeb0b7;box-shadow:0 0 10px rgba(255,255,255,.2);pointer-events:none;z-index:1}
+#section-applications .application-form-section:last-of-type::after,#section-applications .application-form-section:last-of-type::before{display:none}
+#section-applications .application-field.has-error input,#section-applications .application-field.has-error select,#section-applications .application-field.has-error textarea{border-color:rgba(255,112,112,.58)!important;box-shadow:0 0 0 3px rgba(255,85,85,.07)!important}
+#section-applications .application-field-error{display:flex;align-items:center;gap:7px;margin-top:1px;color:rgba(255,151,151,.94);font-size:9px;line-height:1.45;animation:applicationErrorIn .2s ease both}
+#section-applications .application-field-error::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:#ff8585;box-shadow:0 0 8px rgba(255,110,110,.48)}
+#section-applications .application-consent.has-error .application-checkbox-ui{border-color:rgba(255,112,112,.8);box-shadow:0 0 0 3px rgba(255,85,85,.07)}
+#section-applications .application-consent .application-field-error{margin:10px 0 0 28px}
+#section-applications [aria-invalid="true"]{border-color:rgba(255,112,112,.62)!important}
+@keyframes applicationErrorIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+#section-applications .application-section-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
+#section-applications .application-section-index{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(255,255,255,.14);border-radius:11px;color:rgba(255,255,255,.72);background:rgba(255,255,255,.055);font-size:9px;font-weight:800}
+#section-applications .application-section-heading h3{color:rgba(255,255,255,.94);font-size:13px;font-weight:750}
+#section-applications .application-section-heading p{margin-top:4px;color:rgba(255,255,255,.39);font-size:10px;line-height:1.5}
+#section-applications .application-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px}
+#section-applications .application-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+#section-applications .application-field-full{grid-column:1/-1}
+#section-applications .application-field label{color:rgba(255,255,255,.68);font-size:10px;font-weight:700;line-height:1.5}
+#section-applications .application-field label i,#section-applications .application-checkbox i{color:rgba(255,255,255,.92);font-style:normal}
+#section-applications .application-field input,
+#section-applications .application-field select,
+#section-applications .application-field textarea{
+  width:100%;min-width:0;min-height:43px;padding:11px 13px;
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;outline:none;
+  color:#f5f5f7;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  font:500 11px/1.55 Inter,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+#section-applications .application-field select{color-scheme:dark;cursor:pointer}
+#section-applications .application-field select option{color:#f5f5f7;background:#17171b}
+#section-applications .application-field textarea{min-height:92px;resize:vertical}
+#section-applications .application-field input::placeholder,
+#section-applications .application-field textarea::placeholder{color:rgba(255,255,255,.26)}
+#section-applications .application-field input:focus,
+#section-applications .application-field select:focus,
+#section-applications .application-field textarea:focus{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.07);box-shadow:0 0 0 3px rgba(255,255,255,.045)}
+#section-applications .application-field small{color:rgba(255,255,255,.32);font-size:9px;line-height:1.5}
+#section-applications .application-consent{padding:20px 0 12px}
+#section-applications .application-checkbox{display:flex;align-items:flex-start;gap:11px;color:rgba(255,255,255,.62);font-size:10px;line-height:1.6;cursor:pointer}
+#section-applications .application-checkbox input{position:absolute;width:1px;height:1px;opacity:0}
+#section-applications .application-checkbox-ui{position:relative;flex:0 0 17px;width:17px;height:17px;margin-top:1px;border:1px solid rgba(255,255,255,.25);border-radius:5px;background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
+#section-applications .application-checkbox input:checked+.application-checkbox-ui{border-color:#fff;background:#fff}
+#section-applications .application-checkbox input:checked+.application-checkbox-ui:after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#section-applications .application-checkbox input:focus-visible+.application-checkbox-ui{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
+#section-applications .application-consent>p{margin:9px 0 0 28px;color:rgba(255,255,255,.28);font-size:9px;line-height:1.5}
+#section-applications .application-form-error{display:none;margin:8px 0 4px;padding:11px 13px;border:1px solid rgba(255,105,105,.24);border-radius:12px;color:#ffaaaa;background:rgba(255,70,70,.07);font-size:10px;line-height:1.5}
+#section-applications .application-form-error.visible{display:block}
+#section-applications .application-form-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:15px}
+#section-applications .application-footer-note{display:flex;align-items:flex-start;gap:8px;max-width:440px;color:rgba(255,255,255,.34);font-size:9px;line-height:1.6}
+#section-applications .application-footer-dot{flex:0 0 6px;width:6px;height:6px;margin-top:4px;border-radius:50%;background:rgba(255,255,255,.55)}
+#section-applications .application-submit-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:#111;background:linear-gradient(180deg,#fff,#dcdce1);font:800 10px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 7px 24px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s,opacity .2s}
+#section-applications .application-submit-button:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 11px 30px rgba(0,0,0,.34)}
+#section-applications .application-submit-button:active{transform:scale(.98)}
+#section-applications .application-submit-button:disabled{opacity:.55;cursor:wait;transform:none}
+#section-applications .application-submit-button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#section-applications .application-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#section-applications [hidden]{display:none!important}
+@media(max-width:700px){
+  #section-applications .applications-wrap{width:calc(100% - 22px)}
+  #section-applications .application-tabs{width:calc(100% - 24px)!important}
+  #section-applications .application-tabs .executor-tab{flex:0 0 180px!important;min-height:44px!important;padding:7px 12px!important;font-size:9.5px!important}
+  #section-applications .application-card-content{padding:20px 16px}
+  #section-applications .application-fields-grid{grid-template-columns:1fr}
+  #section-applications .application-field-full{grid-column:auto}
+  #section-applications .application-card-heading{gap:10px}
+  #section-applications .application-status{padding:6px 8px;font-size:7px}
+  #section-applications .application-form-footer{align-items:stretch;flex-direction:column}
+  #section-applications .application-submit-button{width:100%}
+}
+@media(max-width:420px){
+  #section-applications .application-tabs .executor-tab{min-height:42px!important}
+  #section-applications .application-status{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #section-applications .application-tabs .executor-switcher-pill,
+  #section-applications .application-progress-track span,
+  #section-applications .application-field input,
+  #section-applications .application-submit-button{transition:none!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -3445,6 +3580,12 @@ body.social-open{overflow:hidden}
         <span class="cat-tab-label">Lua Helper</span>
         <span class="cat-beta-tag" aria-label="Beta">Beta</span>
       </button>
+      <span class="category-notch-divider" aria-hidden="true"></span>
+
+      <button class="cat-tab" role="tab" data-cat="applications" aria-selected="false" aria-controls="section-applications">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+        <span class="cat-tab-label">Applications</span>
+      </button>
 
     </div>
   </nav>
@@ -3536,16 +3677,6 @@ body.social-open{overflow:hidden}
     <div class="executor-grid" id="executorGrid" aria-live="polite"><div class="executor-state">Loading live executor data…</div></div>
     <div class="executor-attribution">Live data from <a href="https://weao.xyz" target="_blank" rel="noopener noreferrer">WhatExpsAre.Online</a>. Data may change without notice.</div>
   </section>
-
-  <div class="executor-detail-overlay" id="executorDetailOverlay" aria-hidden="true">
-    <article class="executor-detail-card" role="dialog" aria-modal="true" aria-labelledby="executorDetailTitle">
-      <button class="executor-detail-close" id="executorDetailClose" type="button" aria-label="Close details">×</button>
-      <div class="executor-detail-kicker">EXECUTOR DETAILS</div>
-      <h3 id="executorDetailTitle">Executor</h3>
-      <div id="executorDetailContent"></div>
-      <div class="executor-detail-links" id="executorDetailLinks"></div>
-    </article>
-  </div>
 
   <!-- ===== SECTION : SCRIPT HELPER ===== -->
   <section class="content-section" id="section-script-helper" role="tabpanel" aria-labelledby="lua-helper-title">
@@ -3713,7 +3844,7 @@ body.social-open{overflow:hidden}
               <span class="lua-obf-option-copy"><strong>MBA integer mixing</strong><small>Uses bounded, randomized product-and-offset identities for supported integer literals.</small></span>
             </label>
             <label class="lua-obf-option">
-              <input id="luaObfMinify" type="checkbox" checked>
+              <input id="luaObfMinify" type="checkbox">
               <span class="lua-obf-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></span>
               <span class="lua-obf-option-copy"><strong>Single-line output</strong><small>Removes line breaks. Turn off to keep source line breaks.</small></span>
             </label>
@@ -3824,6 +3955,172 @@ body.social-open{overflow:hidden}
         <div class="obf-progress-foot"><span class="obf-progress-pulse"></span>Processed locally in your browser <span class="obf-progress-foot-separator">·</span> no script is executed</div>
       </div>
     </section>
+  </div>
+
+  <div class="notification-container" id="notificationContainer"></div>
+
+
+  <!-- ===== SECTION : APPLICATIONS ===== -->
+  <section class="content-section" id="section-applications" role="tabpanel" aria-labelledby="applications-title">
+    <div class="dark-ambient"><div class="spotlight"></div></div>
+    <div class="section-label">Join the team</div>
+    <div class="section-title" id="applications-title">Applications.</div>
+    <p class="applications-intro">Interested in contributing to Sentinel? Choose the role that fits you and complete the application below. Our team reviews every submission.</p>
+
+    <div class="applications-wrap">
+      <div class="applications-role-switcher">
+        <div class="executor-tabs application-tabs" id="applicationTabs" role="tablist" aria-label="Application types">
+          <div class="executor-switcher-pill" id="applicationSwitcherPill" aria-hidden="true"></div>
+          <button class="executor-tab active" type="button" role="tab" aria-selected="true" aria-controls="applicationRoleQuestions" data-application-role="staff">Staff Application</button>
+          <button class="executor-tab" type="button" role="tab" aria-selected="false" aria-controls="applicationRoleQuestions" data-application-role="developer">Script dev application</button>
+          <button class="executor-tab" type="button" role="tab" aria-selected="false" aria-controls="applicationRoleQuestions" data-application-role="tester">Script Tester</button>
+        </div>
+      </div>
+
+      <article class="application-card glass">
+        <div class="glass-edge-highlight"></div>
+        <div class="glass-sheen"></div>
+        <div class="glass-content application-card-content">
+          <div class="application-card-heading">
+            <div>
+              <span class="application-kicker" id="applicationRoleKicker">ROLE APPLICATION / STAFF</span>
+              <h2 id="applicationRoleTitle">Staff Application</h2>
+              <p id="applicationRoleDescription">Help keep the Sentinel community welcoming, organised and safe.</p>
+            </div>
+            <div class="application-status"><span></span> OPEN</div>
+          </div>
+
+          <div class="application-progress" aria-hidden="true">
+            <div class="application-progress-copy"><span>APPLICATION COMPLETION</span><strong id="applicationProgressText">0%</strong></div>
+            <div class="application-progress-track"><span id="applicationProgressBar"></span></div>
+          </div>
+
+          <form id="sentinelApplicationForm" class="application-form" novalidate>
+            <input type="hidden" name="applicationType" id="applicationType" value="staff">
+            <div class="application-honeypot" aria-hidden="true">
+              <label for="applicationWebsite">Leave this field empty</label>
+              <input id="applicationWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <section class="application-form-section">
+              <div class="application-section-heading">
+                <span class="application-section-index">01</span>
+                <div><h3>Discord information</h3><p>We use these details to identify and contact you.</p></div>
+              </div>
+              <div class="application-fields-grid">
+                <div class="application-field">
+                  <label for="applicationDiscordTag">Discord username <i>*</i></label>
+                  <input id="applicationDiscordTag" name="discordUsername" type="text" placeholder="@username" maxlength="64" autocomplete="off" required>
+                  <small>Your current Discord username, including @ if you use it.</small>
+                </div>
+                <div class="application-field">
+                  <label for="applicationDiscordId">Discord ID <i>*</i></label>
+                  <input id="applicationDiscordId" name="discordId" type="text" inputmode="numeric" placeholder="123456789012345678" minlength="17" maxlength="20" pattern="[0-9]{17,20}" required>
+                  <small>Your numeric Discord user ID, not your username.</small>
+                </div>
+                <div class="application-field application-field-full">
+                  <label for="applicationTimezone">Time zone <i>*</i></label>
+                  <input id="applicationTimezone" name="timeZone" type="text" placeholder="e.g. Europe/Paris (UTC+1)" maxlength="80" required>
+                </div>
+              </div>
+            </section>
+
+            <section class="application-form-section">
+              <div class="application-section-heading">
+                <span class="application-section-index">02</span>
+                <div><h3>Previous experience</h3><p>Tell us about any experience in other communities.</p></div>
+              </div>
+              <div class="application-fields-grid">
+                <div class="application-field application-field-full">
+                  <label for="applicationPreviousExperience">Have you previously been staff, a developer or a tester in another community? <i>*</i></label>
+                  <select id="applicationPreviousExperience" name="previousExperience" required>
+                    <option value="" selected disabled>Select an answer</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="application-field application-field-full" id="applicationPreviousDetailsWrap" hidden>
+                  <label for="applicationPreviousDetails">Which community, what role and for how long? <i>*</i></label>
+                  <textarea id="applicationPreviousDetails" name="previousExperienceDetails" rows="3" maxlength="1200" placeholder="Include the community name, your role and what you were responsible for."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="application-form-section">
+              <div class="application-section-heading">
+                <span class="application-section-index">03</span>
+                <div><h3 id="applicationQuestionsHeading">Staff-specific questions</h3><p id="applicationQuestionsSubheading">A few questions to understand how you would approach the role.</p></div>
+              </div>
+              <div class="application-fields-grid" id="applicationRoleQuestions"></div>
+            </section>
+
+            <section class="application-form-section">
+              <div class="application-section-heading">
+                <span class="application-section-index">04</span>
+                <div><h3>Availability and motivation</h3><p>Help us understand when you can contribute and what you want to bring to Sentinel.</p></div>
+              </div>
+              <div class="application-fields-grid">
+                <div class="application-field">
+                  <label for="applicationAvailability">Time you can usually contribute each week <i>*</i></label>
+                  <select id="applicationAvailability" name="weeklyAvailability" required>
+                    <option value="" selected disabled>Select your availability</option>
+                    <option value="1–3 hours">1–3 hours</option>
+                    <option value="4–7 hours">4–7 hours</option>
+                    <option value="8–14 hours">8–14 hours</option>
+                    <option value="15+ hours">15+ hours</option>
+                    <option value="It varies">It varies from week to week</option>
+                  </select>
+                </div>
+                <div class="application-field">
+                  <label for="applicationSchedule">Usual days and times <i>*</i></label>
+                  <input id="applicationSchedule" name="usualSchedule" type="text" maxlength="180" placeholder="e.g. Weekday evenings and weekends" required>
+                </div>
+                <div class="application-field application-field-full">
+                  <label for="applicationMotivation">Why would you like to join the Sentinel team? <i>*</i></label>
+                  <textarea id="applicationMotivation" name="motivation" rows="4" maxlength="1800" placeholder="Explain what motivates you and why this role interests you." required></textarea>
+                </div>
+                <div class="application-field application-field-full">
+                  <label for="applicationContribution">What would you bring to the team? <i>*</i></label>
+                  <textarea id="applicationContribution" name="contribution" rows="4" maxlength="1800" placeholder="Talk about your strengths, working style and how you could help Sentinel." required></textarea>
+                </div>
+                <div class="application-field application-field-full">
+                  <label for="applicationAdditionalInfo">Anything else you would like us to know?</label>
+                  <textarea id="applicationAdditionalInfo" name="additionalInformation" rows="3" maxlength="1200" placeholder="Optional"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <div class="application-consent">
+              <label class="application-checkbox">
+                <input type="checkbox" id="applicationAccuracy" name="accuracy" required>
+                <span class="application-checkbox-ui" aria-hidden="true"></span>
+                <span>I confirm that the information above is accurate and that the Sentinel team may contact me on Discord about this application. <i>*</i></span>
+              </label>
+              <p>Never include passwords, authentication tokens or other private account credentials in an application.</p>
+            </div>
+
+            <div class="application-form-error" id="applicationFormError" role="alert" aria-live="polite"></div>
+            <div class="application-form-footer">
+              <div class="application-footer-note"><span class="application-footer-dot"></span><span>Applications are reviewed by the Sentinel team. Submission does not guarantee acceptance.</span></div>
+              <button type="submit" class="application-submit-button" id="applicationSubmitButton">
+                <span class="application-submit-label">Submit application</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"></path><path d="m22 2-7 20-4-9-9-4Z"></path></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="executor-detail-overlay" id="executorDetailOverlay" aria-hidden="true">
+    <article class="executor-detail-card" role="dialog" aria-modal="true" aria-labelledby="executorDetailTitle">
+      <button class="executor-detail-close" id="executorDetailClose" type="button" aria-label="Close details">×</button>
+      <div class="executor-detail-kicker">EXECUTOR DETAILS</div>
+      <h3 id="executorDetailTitle">Executor</h3>
+      <div id="executorDetailContent"></div>
+      <div class="executor-detail-links" id="executorDetailLinks"></div>
+    </article>
   </div>
 
   <div class="social-overlay" id="socialOverlay" aria-hidden="true">
@@ -4231,7 +4528,7 @@ body.social-open{overflow:hidden}
           const chosen=nearest(released);
           window._setExecutorFilter?.(chosen.dataset.executorFilter);
         } else if (clicked) {
-          // Match Lua Helper: a simple press/release selects the pressed tab.
+          // A simple press/release selects the pressed tab.
           window._setExecutorFilter?.(clicked.dataset.executorFilter);
         }
       }
@@ -4261,7 +4558,8 @@ body.social-open{overflow:hidden}
     const sections = {
       scripts: document.getElementById("section-scripts"),
       executors: document.getElementById("section-executors"),
-      "script-helper": document.getElementById("section-script-helper")
+      "script-helper": document.getElementById("section-script-helper"),
+      applications: document.getElementById("section-applications"),
     };
 
     const luaSwitcherBtns = Array.from(document.querySelectorAll(".lua-switcher-btn"));
@@ -4533,6 +4831,8 @@ body.social-open{overflow:hidden}
       if (window._switchSubtab) window._switchSubtab(subtab, false);
     }
 
+
+
     function switchCategory(cat) {
       if (!sections[cat]) return;
       const current = Object.values(sections).find(el => el?.classList.contains("active"));
@@ -4552,12 +4852,14 @@ body.social-open{overflow:hidden}
         next.style.animation = "";
       }
       document.getElementById("content").scrollIntoView({ behavior: "smooth", block: "start" });
-      // Re-init pill when Lua Helper becomes visible (layout may have been hidden)
+      if (cat === "executors" && window._syncExecutorPill) {
+        requestAnimationFrame(() => requestAnimationFrame(window._syncExecutorPill));
+      }
       if (cat === "script-helper" && window._reinitPill) {
         requestAnimationFrame(() => requestAnimationFrame(window._reinitPill));
       }
-      if (cat === "executors" && window._syncExecutorPill) {
-        requestAnimationFrame(() => requestAnimationFrame(window._syncExecutorPill));
+      if (cat === "applications" && window._reinitApplicationTabs) {
+        requestAnimationFrame(() => requestAnimationFrame(window._reinitApplicationTabs));
       }
     }
 
@@ -5914,7 +6216,9 @@ body.social-open{overflow:hidden}
         return false;
       }
 
-      function buildSource(tokens, minify = true, source = "") {
+      function buildSource(tokens, minify = false, source = "") {
+        // Keep original line boundaries: without a full Luau parser, removing a
+        // newline can merge two separate statements into invalid syntax.
         const out = [];
         let previous = null;
         for (const token of tokens) {
@@ -5922,7 +6226,7 @@ body.social-open{overflow:hidden}
           if (!raw) continue;
           if (previous) {
             const gap = source ? source.slice(previous.end, token.start) : "";
-            if (!minify && /[\r\n]/.test(gap)) out.push("\n");
+            if (/[\\r\\n]/.test(gap)) out.push("\\n");
             else if (needsSpace(previous, token)) out.push(" ");
           }
           out.push(raw);
@@ -6091,8 +6395,11 @@ body.social-open{overflow:hidden}
                   const stringKey = randomInt(23, 251);
                   const shards = [];
                   const flatShard = [];
-                  for (let offset = 0; offset < bytes.length; offset += vmBlockSize) {
-                    const end = Math.min(bytes.length, offset + vmBlockSize);
+                  // Delta decoding keeps state within one shard. When fragmentation is
+                  // disabled, encode the whole string as one shard so decoder state cannot reset mid-stream.
+                  const effectiveBlockSize = options.vmFragment ? vmBlockSize : Math.max(vmBlockSize, bytes.length);
+                  for (let offset = 0; offset < bytes.length; offset += effectiveBlockSize) {
+                    const end = Math.min(bytes.length, offset + effectiveBlockSize);
                     const key = options.vmKeyRotation ? randomInt(23, 251) : stringKey;
                     const encoded = vmBuilder.encode(bytes.slice(offset, end), key, vmNoiseDensity);
                     if (encoded.bytecode.length) {
@@ -6191,7 +6498,7 @@ body.social-open{overflow:hidden}
         }
         await obfDelay(650);
 
-        report(59, options.minify ? "Compacting source layout" : "Preserving source line breaks", options.minify ? "Removing line breaks for a compact single-line result." : "Rebuilding tokens while keeping the original line-break structure.");
+        report(59, "Preserving statement boundaries", "Rebuilding tokens while retaining line breaks between Luau statements.");
         await obfDelay(650);
         let body = buildSource(tokens, options.minify, source);
 
@@ -6231,7 +6538,10 @@ body.social-open{overflow:hidden}
             integrityChecksum = b * 65536 + a;
           }
           const initGuard = options.vmIntegrity ? `${vmBuilder.resolverName}(0);` : "";
-          const poolDeclaration = `local ${vmBuilder.resolverName}=${vmBuilder.vmName}(${recordsLiteral},${integrityChecksum});${initGuard}${vmAliasDeclarations.join(";")};`;
+          // Only append a separator when alias declarations actually exist.
+          // Otherwise initGuard already ends in ';' and would produce ';;'.
+          const aliasDeclarations = vmAliasDeclarations.length ? `${vmAliasDeclarations.join(";")};` : "";
+          const poolDeclaration = `local ${vmBuilder.resolverName}=${vmBuilder.vmName}(${recordsLiteral},${integrityChecksum});${initGuard}${aliasDeclarations}`;
           body = vmBuilder.header + (options.minify ? "" : "\n") + poolDeclaration + (options.minify ? "" : "\n") + body;
         } else if (encodedStrings && decoder) body = decoder.header + (options.minify ? "" : "\n") + body;
         await obfDelay(650);
@@ -6272,7 +6582,7 @@ body.social-open{overflow:hidden}
         if (value === "balanced") {
           checks.xorStrings.checked = true;
           checks.numbers.checked = false;
-          checks.minify.checked = true;
+          checks.minify.checked = false;
           checks.wrapper.checked = false;
           checks.junk.checked = false;
           checks.byteMixing.checked = false;
@@ -6292,7 +6602,7 @@ body.social-open{overflow:hidden}
         } else if (value === "strong") {
           checks.xorStrings.checked = true;
           checks.numbers.checked = true;
-          checks.minify.checked = true;
+          checks.minify.checked = false;
           checks.wrapper.checked = false;
           checks.junk.checked = true;
           checks.byteMixing.checked = true;
@@ -6312,7 +6622,7 @@ body.social-open{overflow:hidden}
         } else if (value === "extreme") {
           checks.xorStrings.checked = true;
           checks.numbers.checked = true;
-          checks.minify.checked = true;
+          checks.minify.checked = false;
           checks.wrapper.checked = true;
           checks.junk.checked = true;
           checks.byteMixing.checked = true;
@@ -6584,7 +6894,7 @@ body.social-open{overflow:hidden}
           const stringSummary = result.vmStrings
             ? `${result.vmStrings.toLocaleString()} unique strings pooled · ${result.vmInstructions.toLocaleString()} instructions · ${result.vmKeyBlocks.toLocaleString()} key blocks · ${result.vmBytecodeValues.toLocaleString()} bytecode values${options.vmIntense ? ` · VM-Intense L${result.vmComplexity}` : " · standard VM"}${result.vmIntegrity ? " · payload integrity guard" : ""}${options.vmLazy ? " · lazy decode" : " · eager aliases"}${options.vmFragment ? " · fragmented pool" : " · compact pool"}`
             : `${result.encodedStrings.toLocaleString()} strings encoded${options.byteMixing && options.xorStrings ? " with position-salted bytes" : ""}`;
-          const layoutSummary = options.minify ? "single-line output" : `${lineCount(result.code).toLocaleString()} lines preserved`;
+          const layoutSummary = `${lineCount(result.code).toLocaleString()} lines preserved (safe statement boundaries)`;
           setStatus(`Done · ${result.tokens.toLocaleString()} tokens · ${stringSummary} · ${result.transformedNumbers.toLocaleString()} integer constants rewritten · ${layoutSummary} · ${sizeText}.`, "success");
           await closeProgressOverlay(true);
           showNotification("Obfuscation complete", "Transformed source is ready. Test it in a safe Studio place.", "success");
@@ -7445,7 +7755,7 @@ body.social-open{overflow:hidden}
 .profile-modal.is-security .profile-modal-actions .auth-submit { flex:1 !important; margin:0 !important; }
 @media(max-width:600px){.profile-modal.is-security .profile-modal-body{padding:21px 17px 20px!important;}}
 
-/* Match Lua Helper's one-row pill switcher: click tabs normally, drag horizontally to scrub.
+/* Executor tabs use a one-row pill switcher: click tabs normally, drag horizontally to scrub.
    Vertical movement never changes the pill's row or position. */
 .executor-tabs {
   position:relative !important; display:flex !important; flex-wrap:nowrap !important; justify-content:flex-start !important;
@@ -7556,17 +7866,7 @@ input[type="range"] {
   border-radius:50% !important; background:#171719 !important; box-shadow:none !important;
 }
 
-/* Hide every scrollbar visually, while keeping native scrolling functional. */
-html, body, *, *::before, *::after {
-  scrollbar-width:none !important;
-  -ms-overflow-style:none !important;
-}
-html::-webkit-scrollbar, body::-webkit-scrollbar,
-*::-webkit-scrollbar, *::-webkit-scrollbar-track,
-*::-webkit-scrollbar-thumb, *::-webkit-scrollbar-corner {
-  display:none !important; width:0 !important; height:0 !important;
-  background:transparent !important; border:0 !important;
-}
+/* Restored the browser-native page scrollbar from the main theme. */
 </style>
 
 
@@ -7809,7 +8109,7 @@ html, body, body * { cursor: revert !important; }
         <div class="settings-wallpaper-grid" id="settingsWallpaperGrid">
           <div class="settings-wallpaper-loading"><span class="settings-loading-spinner"></span><span>Loading wallpapers…</span></div>
         </div>
-        <input id="settingsWallpaperImportInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <input id="settingsWallpaperImportInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp,video/mp4,video/webm,video/ogg,video/quicktime" multiple hidden>
         <button class="settings-action-button settings-import-button" id="settingsImportWallpaper" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
           <span>Import Wallpaper</span>
@@ -7881,6 +8181,17 @@ html, body, body * { cursor: revert !important; }
       filter: blur(var(--site-wallpaper-blur,0px));
       transform: scale(1.025);
       opacity: 1;
+    }
+    #siteWallpaperVideo { position:fixed; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; filter:blur(var(--site-wallpaper-blur,0px)); transform:scale(1.025); }
+    body::before,#siteWallpaperVideo { transition:opacity .42s cubic-bezier(.2,.8,.2,1),transform .62s cubic-bezier(.2,.8,.2,1),filter .42s ease; }
+    body.wallpaper-is-changing::before { opacity:.035!important; transform:scale(1.055)!important; }
+    body.wallpaper-is-changing #siteWallpaperVideo { opacity:.035; transform:scale(1.055); }
+    body.has-video-wallpaper::before {
+      background:
+        linear-gradient(rgba(3,3,4,var(--site-wallpaper-strength,.80)),rgba(3,3,4,var(--site-wallpaper-strength,.80))),
+        radial-gradient(circle at 50% -10%,rgba(255,255,255,.10),transparent 34%),
+        radial-gradient(circle at 8% 60%,rgba(255,255,255,.035),transparent 30%),
+        radial-gradient(circle at 92% 75%,rgba(255,255,255,.04),transparent 28%) !important;
     }
 
     .settings-open-button {
@@ -7976,8 +8287,8 @@ html, body, body * { cursor: revert !important; }
     .settings-wallpaper-card { position:relative; min-width:0; aspect-ratio:16/9; overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.13); border-radius:12px; background:rgba(255,255,255,.04); cursor:pointer; isolation:isolate; transition:border-color .2s,transform .2s,box-shadow .2s; }
     .settings-wallpaper-card:hover { transform:translateY(-2px); border-color:rgba(255,255,255,.36); }
     .settings-wallpaper-card.is-selected { border-color:rgba(255,255,255,.85); box-shadow:0 0 0 2px rgba(255,255,255,.11),0 5px 16px rgba(0,0,0,.2); }
-    .settings-wallpaper-card img { display:block; width:100%; height:100%; object-fit:cover; opacity:.87; transition:transform .35s ease,opacity .2s; }
-    .settings-wallpaper-card:hover img { transform:scale(1.055); opacity:1; }
+    .settings-wallpaper-card img,.settings-wallpaper-card video { display:block; width:100%; height:100%; object-fit:cover; opacity:.87; transition:transform .35s ease,opacity .2s; }
+    .settings-wallpaper-card:hover img,.settings-wallpaper-card:hover video { transform:scale(1.055); opacity:1; }
     .settings-wallpaper-card-name { position:absolute; inset:auto 0 0; z-index:1; padding:15px 7px 6px; overflow:hidden; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.78)); font-size:8px; font-weight:620; text-align:left; text-overflow:ellipsis; white-space:nowrap; }
     .settings-wallpaper-card-check { position:absolute; top:7px; right:7px; z-index:2; width:18px; height:18px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; color:#080809; background:#fff; opacity:0; transform:scale(.7); transition:opacity .18s,transform .18s; }
     .settings-wallpaper-card-check svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
@@ -7994,6 +8305,7 @@ html, body, body * { cursor: revert !important; }
     body.auto-stretch-avatars .account-avatar.has-image,
     body.auto-stretch-avatars .account-menu-avatar.has-image { background-size:100% 100% !important; }
     body.auto-stretch-wallpaper::before { background-size:auto,100% 100%,auto,auto,auto !important; }
+    body.auto-stretch-wallpaper #siteWallpaperVideo { object-fit:fill !important; }
     .settings-wallpaper-item{position:relative;min-width:0}
     .settings-wallpaper-delete{position:absolute;z-index:4;top:6px;left:6px;width:23px;height:23px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;background:rgba(10,10,12,.72);backdrop-filter:blur(12px);cursor:pointer}
     .settings-wallpaper-delete:hover{background:rgba(110,35,35,.9);border-color:rgba(255,140,140,.55)}
@@ -8004,6 +8316,7 @@ html, body, body * { cursor: revert !important; }
       .settings-panel-inner { padding:22px 18px 16px; }
     }
     @media(prefers-reduced-motion:reduce) {
+      body::before,#siteWallpaperVideo { transition:none!important; }
       .settings-panel,.settings-backdrop,.settings-open-button,.ios-switch-track,.ios-switch-thumb,.settings-wallpaper-card,.settings-wallpaper-card img { transition:none !important; }
       .settings-loading-spinner { animation:none !important; }
     }
@@ -8197,17 +8510,60 @@ html, body, body * { cursor: revert !important; }
       }
 
       let activeWallpaperObjectUrl = null;
+      let activeVideoWallpaperUrl = null;
+      let wallpaperTransitionTimer = 0;
       function wallpaperCssValue(url) {
         const safe = String(url).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/[\r\n]/g,"");
         return `url("${safe}")`;
       }
-      function applyWallpaper(url,name,persistChoice=true) {
-        if (!url) return;
-        if (activeWallpaperObjectUrl && activeWallpaperObjectUrl !== url) {
-          URL.revokeObjectURL(activeWallpaperObjectUrl); activeWallpaperObjectUrl = null;
+      function isVideoWallpaper(media) {
+        return /^video\//i.test(typeof media === "string" ? media : (media?.type || media?.mediaType || ""));
+      }
+      function transitionWallpaper(render) {
+        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        window.clearTimeout(wallpaperTransitionTimer);
+        if (reduceMotion) { render(); return Promise.resolve(); }
+        document.body.classList.add("wallpaper-is-changing");
+        return new Promise(resolve => {
+          wallpaperTransitionTimer = window.setTimeout(() => {
+            render();
+            requestAnimationFrame(() => {
+              document.body.classList.remove("wallpaper-is-changing");
+              resolve();
+            });
+          }, 210);
+        });
+      }
+      function clearVideoWallpaper() {
+        const video = document.getElementById("siteWallpaperVideo");
+        if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
+        document.body.classList.remove("has-video-wallpaper");
+        activeVideoWallpaperUrl = null;
+      }
+      function applyVideoWallpaper(url) {
+        let video = document.getElementById("siteWallpaperVideo");
+        if (!video) {
+          video = document.createElement("video");
+          video.id = "siteWallpaperVideo";
+          video.muted = true; video.loop = true; video.autoplay = true; video.playsInline = true;
+          video.setAttribute("aria-hidden","true");
+          document.body.prepend(video);
         }
-        if (String(url).startsWith("blob:")) activeWallpaperObjectUrl = url;
-        document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+        if (video.src !== url) { video.src = url; video.load(); }
+        activeVideoWallpaperUrl = url;
+        document.body.classList.add("has-video-wallpaper");
+        video.play().catch(() => {});
+      }
+      async function applyWallpaper(url,name,persistChoice=true) {
+        if (!url) return;
+        await transitionWallpaper(() => {
+          clearVideoWallpaper();
+          if (activeWallpaperObjectUrl && activeWallpaperObjectUrl !== url) {
+            URL.revokeObjectURL(activeWallpaperObjectUrl); activeWallpaperObjectUrl = null;
+          }
+          if (String(url).startsWith("blob:")) activeWallpaperObjectUrl = url;
+          document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+        });
         if (persistChoice) {
           settings.wallpaper = { type:"remote", name:name || "Wallpaper", url };
           persist();
@@ -8264,9 +8620,15 @@ html, body, body * { cursor: revert !important; }
         const blob = await readImportedWallpaper(id);
         if (!blob) throw new Error("This saved wallpaper could not be found.");
         const url = URL.createObjectURL(blob);
-        if (activeWallpaperObjectUrl) URL.revokeObjectURL(activeWallpaperObjectUrl);
-        activeWallpaperObjectUrl = url;
-        document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+        await transitionWallpaper(() => {
+          if (activeWallpaperObjectUrl) URL.revokeObjectURL(activeWallpaperObjectUrl);
+          activeWallpaperObjectUrl = url;
+          if (isVideoWallpaper(blob)) applyVideoWallpaper(url);
+          else {
+            clearVideoWallpaper();
+            document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(url));
+          }
+        });
         if (persistChoice) { settings.wallpaper = { type:"custom", id, name }; persist(); }
         updateSelectedWallpaper();
       }
@@ -8275,11 +8637,16 @@ html, body, body * { cursor: revert !important; }
         const card = document.createElement("button"); card.type = "button"; card.className = "settings-wallpaper-card";
         card.dataset.customWallpaperId = item.id; card.dataset.wallpaperName = item.name;
         card.setAttribute("aria-label",`Set wallpaper ${item.name}`); card.setAttribute("aria-pressed","false");
-        const image = document.createElement("img"); image.alt = ""; image.loading = "lazy";
-        readImportedWallpaper(item.id).then(blob => { if (blob) image.src = URL.createObjectURL(blob); else wrapper.remove(); }).catch(() => wrapper.remove());
-        const label = document.createElement("span"); label.className = "settings-wallpaper-card-name"; label.textContent = item.name.replace(/\.(png|jpe?g|webp|gif)$/i,"");
+        readImportedWallpaper(item.id).then(blob => {
+          if (!blob) { wrapper.remove(); return; }
+          const preview = document.createElement(isVideoWallpaper(blob) ? "video" : "img");
+          preview.alt = ""; preview.loading = "lazy";
+          if (preview instanceof HTMLVideoElement) { preview.muted = true; preview.loop = true; preview.playsInline = true; preview.autoplay = true; preview.preload = "metadata"; }
+          preview.src = URL.createObjectURL(blob); card.prepend(preview);
+        }).catch(() => wrapper.remove());
+        const label = document.createElement("span"); label.className = "settings-wallpaper-card-name"; label.textContent = item.name.replace(/\.(png|jpe?g|webp|gif|avif|bmp|mp4|webm|og[gv]|mov)$/i,"");
         const check = document.createElement("span"); check.className = "settings-wallpaper-card-check"; check.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
-        card.append(image,label,check);
+        card.append(label,check);
         card.addEventListener("click",() => applyCustomWallpaper(item.id,item.name).catch(error => { notificationHint.textContent = error.message; }));
         const remove = document.createElement("button"); remove.type = "button"; remove.className = "settings-wallpaper-delete"; remove.title = `Delete ${item.name}`; remove.setAttribute("aria-label",`Delete ${item.name}`);
         remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
@@ -8291,6 +8658,7 @@ html, body, body * { cursor: revert !important; }
             if (settings.wallpaper?.type === "custom" && settings.wallpaper.id === item.id) {
               settings.wallpaper = defaults.wallpaper;
               if (activeWallpaperObjectUrl) { URL.revokeObjectURL(activeWallpaperObjectUrl); activeWallpaperObjectUrl = null; }
+              clearVideoWallpaper();
               document.documentElement.style.setProperty("--site-wallpaper-image",wallpaperCssValue(DEFAULT_WALLPAPER));
             }
             persist(); wrapper.remove(); updateSelectedWallpaper(); updateWallpaperCount();
@@ -8308,12 +8676,14 @@ html, body, body * { cursor: revert !important; }
         const files = Array.from(event.target.files || []);
         event.target.value = "";
         for (const file of files) {
-          if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)) { notificationHint.textContent = `“${file.name}” is not a supported image.`; continue; }
-          if (file.size > 15*1024*1024) { notificationHint.textContent = `“${file.name}” exceeds the 15 MB limit.`; continue; }
+          const isVideo = isVideoWallpaper(file);
+          if (!/^image\/(png|jpeg|webp|gif|avif|bmp)$/i.test(file.type) && !/^video\/(mp4|webm|ogg|quicktime)$/i.test(file.type)) { notificationHint.textContent = `“${file.name}” is not a supported image or video.`; continue; }
+          const maxSize = isVideo ? 100*1024*1024 : 15*1024*1024;
+          if (file.size > maxSize) { notificationHint.textContent = `“${file.name}” exceeds the ${isVideo ? "100 MB" : "15 MB"} limit.`; continue; }
           const id = (globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
           try {
             await storeImportedWallpaper(file,id);
-            settings.customWallpapers = [...(settings.customWallpapers || []),{ id, name:file.name }];
+            settings.customWallpapers = [...(settings.customWallpapers || []),{ id, name:file.name, mediaType:file.type }];
             await applyCustomWallpaper(id,file.name);
             persist(); renderCustomWallpapers();
             notificationHint.textContent = `“${file.name}” was saved in this browser.`;
@@ -8907,10 +9277,7 @@ html, body, body * { cursor: revert !important; }
     const channel = sb.channel(`sentinel-dm-${state.activeConversationId}`);
     channel.on('postgres_changes', {
       event: '*', schema: 'public', table: 'sentinel_social_messages', filter: `conversation_id=eq.${state.activeConversationId}`
-    }, async payload => {
-      // Sending from this client already performs one explicit refresh after the insert.
-      // Ignore its realtime echo, otherwise the message list is rebuilt twice in a row.
-      if (payload?.eventType === 'INSERT' && payload?.new?.sender_id === state.userId) return;
+    }, async () => {
       const chatVisible = $('socialOverlay')?.classList.contains('visible') && $('socialShell')?.classList.contains('chat-open');
       if (chatVisible) await loadMessages().catch(() => {});
       await refreshSocialData().catch(() => {});
@@ -9104,37 +9471,17 @@ html, body, body * { cursor: revert !important; }
   }
 
   async function showFriendOptions(friend, anchor) {
+    document.querySelectorAll('.social-friend-popover').forEach(menu => menu.remove());
     const row = anchor?.closest('.social-friend-card');
     if (!row) return;
-    const alreadyOpen = row.querySelector('.social-friend-popover');
-    if (alreadyOpen) { alreadyOpen._closePopover?.(); return; }
-    document.querySelectorAll('.social-friend-popover').forEach(menu => menu._closePopover?.());
-
-    const menu = document.createElement('div');
-    menu.className = 'social-friend-popover';
-    menu.setAttribute('role','menu');
-    let closing = false;
-    const closeMenu = after => {
-      if (closing) return;
-      closing = true;
-      document.removeEventListener('pointerdown', onOutside, true);
-      menu.classList.remove('is-open');
-      menu.classList.add('is-closing');
-      window.setTimeout(() => { menu.remove(); if (typeof after === 'function') after(); }, 155);
-    };
-    menu._closePopover = () => closeMenu();
+    const menu = document.createElement('div'); menu.className = 'social-friend-popover';
     const addAction = (label,icon,handler,danger=false) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('role','menuitem');
-      if (danger) button.className = 'danger';
+      const button = document.createElement('button'); button.type = 'button'; if (danger) button.className = 'danger';
       button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${esc(label)}</span>`;
-      button.addEventListener('click', event => { event.stopPropagation(); closeMenu(handler); });
+      button.addEventListener('click',event => { event.stopPropagation(); menu.remove(); document.removeEventListener('pointerdown',close,true); handler(); });
       menu.appendChild(button);
     };
-    const onOutside = event => {
-      if (!menu.contains(event.target) && !anchor.contains(event.target)) closeMenu();
-    };
+    const close = event => { if (!menu.contains(event.target) && event.target !== anchor) { menu.remove(); document.removeEventListener('pointerdown',close,true); } };
     addAction('View profile','<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',() => showSocialProfile(friend));
     addAction('Rename friend','<path d="m16 4 4 4L8 20H4v-4Z"/><path d="m14 6 4 4"/>',() => renameFriend(friend));
     addAction('Remove friend','<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/>',async () => {
@@ -9150,8 +9497,7 @@ html, body, body * { cursor: revert !important; }
       catch (error) { toast('Action failed',error.message || 'Please try again.','error'); }
     },true);
     row.appendChild(menu);
-    requestAnimationFrame(() => { if (menu.isConnected && !closing) menu.classList.add('is-open'); });
-    window.setTimeout(() => { if (!closing) document.addEventListener('pointerdown', onOutside, true); }, 0);
+    setTimeout(() => document.addEventListener('pointerdown',close,true),0);
   }
 
   function initPresence() {
@@ -9186,14 +9532,12 @@ html, body, body * { cursor: revert !important; }
         && $('socialOverlay')?.classList.contains('visible')
         && $('socialShell')?.classList.contains('chat-open');
       if (chatVisible) {
-        // The active conversation channel refreshes the visible chat and sidebar.
-        // Avoid issuing a second social-data refresh for the same incoming message.
         rpc('sentinel_social_mark_dm_read', { p_conversation_id: message.conversation_id }).catch(() => {});
       } else {
         const friend = getFriend(getFriendId(conversation));
         toast('New message', `${profileName(friend)} sent you a message.`, 'success');
-        refreshSocialData().catch(() => {});
       }
+      refreshSocialData().catch(() => {});
     });
     channel.subscribe();
     state.socialChannel = channel;
@@ -9261,6 +9605,377 @@ html, body, body * { cursor: revert !important; }
 })();
 
 </script>
+
+<script id="sentinel-applications-v22-script">
+(() => {
+  "use strict";
+
+  const form = document.getElementById("sentinelApplicationForm");
+  const tabsWrap = document.getElementById("applicationTabs");
+  const pill = document.getElementById("applicationSwitcherPill");
+  const questionsWrap = document.getElementById("applicationRoleQuestions");
+  if (!form || !tabsWrap || !pill || !questionsWrap || typeof sb === "undefined") return;
+
+  const tabs = Array.from(tabsWrap.querySelectorAll("[data-application-role]"));
+  const typeInput = document.getElementById("applicationType");
+  const roleTitle = document.getElementById("applicationRoleTitle");
+  const roleKicker = document.getElementById("applicationRoleKicker");
+  const roleDescription = document.getElementById("applicationRoleDescription");
+  const questionsHeading = document.getElementById("applicationQuestionsHeading");
+  const questionsSubheading = document.getElementById("applicationQuestionsSubheading");
+  const submitButton = document.getElementById("applicationSubmitButton");
+  const submitLabel = submitButton?.querySelector(".application-submit-label");
+  const errorBox = document.getElementById("applicationFormError");
+  const progressBar = document.getElementById("applicationProgressBar");
+  const progressText = document.getElementById("applicationProgressText");
+  const previousSelect = document.getElementById("applicationPreviousExperience");
+  const previousWrap = document.getElementById("applicationPreviousDetailsWrap");
+  const previousDetails = document.getElementById("applicationPreviousDetails");
+
+  const roleConfig = {
+    staff: {
+      title: "Staff Application",
+      kicker: "ROLE APPLICATION / STAFF",
+      description: "Help keep the Sentinel community welcoming, organised and safe.",
+      heading: "Staff-specific questions",
+      subheading: "We want to understand your judgement, communication and approach to community moderation.",
+      questions: [
+        {name:"moderationApproach",label:"What does good community moderation mean to you?",kind:"textarea",required:true,rows:3,placeholder:"Describe the balance between enforcing rules and treating members fairly."},
+        {name:"warningScenario",label:"A member repeatedly ignores a warning. How would you handle the situation?",kind:"textarea",required:true,rows:4,placeholder:"Explain the steps you would take and when you would involve another staff member."},
+        {name:"conflictScenario",label:"Two members start arguing in a public channel. What would you do?",kind:"textarea",required:true,rows:4,placeholder:"How would you calm things down, stay neutral and follow the community rules?"},
+        {name:"friendScenario",label:"What would you do if a close friend broke a community rule?",kind:"textarea",required:true,rows:3,placeholder:"Explain how you would avoid favouritism and handle it fairly."},
+        {name:"staffTeamwork",label:"How would you communicate with the rest of the staff team?",kind:"textarea",required:true,rows:3,placeholder:"For example: reporting incidents, asking for help and handling disagreements."}
+      ]
+    },
+    developer: {
+      title: "Script dev application",
+      kicker: "ROLE APPLICATION / SCRIPT DEVELOPER",
+      description: "Contribute to Sentinel's scripts, tools and technical projects.",
+      heading: "Developer-specific questions",
+      subheading: "Show us what you know, what you have built and how you approach technical problems.",
+      questions: [
+        {name:"devLanguages",label:"Which programming languages or technologies do you know?",kind:"text",required:true,placeholder:"e.g. LuaU, JavaScript, TypeScript, HTML/CSS"},
+        {name:"devExperience",label:"How would you describe your development experience?",kind:"select",required:true,options:["Beginner","Intermediate","Advanced","Professional / production experience"]},
+        {name:"devProjects",label:"Describe a project or script you have worked on.",kind:"textarea",required:true,rows:4,placeholder:"What did it do, what was your contribution and what did you learn?"},
+        {name:"devPortfolio",label:"Portfolio, GitHub, DevForum or project links",kind:"textarea",required:false,rows:2,placeholder:"Add links to work you can share. Leave empty if you do not have any yet."},
+        {name:"devDebugging",label:"When something works inconsistently or produces an error, how do you investigate it?",kind:"textarea",required:true,rows:4,placeholder:"Describe your usual debugging process, how you isolate the issue and how you verify a fix."},
+        {name:"devContribution",label:"Which part of Sentinel would you most like to help develop?",kind:"textarea",required:true,rows:3,placeholder:"Tell us what you would like to work on and why."}
+      ]
+    },
+    tester: {
+      title: "Script Tester",
+      kicker: "ROLE APPLICATION / SCRIPT TESTER",
+      description: "Help improve reliability by testing features and reporting clear, reproducible issues.",
+      heading: "Tester-specific questions",
+      subheading: "We are looking for careful testers who can describe what happened and how to reproduce it.",
+      questions: [
+        {name:"testDevices",label:"Which devices and operating systems can you test on?",kind:"text",required:true,placeholder:"e.g. Windows 11 PC, Android phone, iPhone"},
+        {name:"testExperience",label:"How would you describe your testing experience?",kind:"select",required:true,options:["No formal experience yet","Some personal testing experience","Experienced tester","Professional / QA experience"]},
+        {name:"testMethod",label:"How would you test a new feature before saying it is ready?",kind:"textarea",required:true,rows:4,placeholder:"Explain how you would check normal use, edge cases and whether the feature works consistently."},
+        {name:"testBugReport",label:"What information should a useful bug report contain?",kind:"textarea",required:true,rows:4,placeholder:"Think about steps to reproduce, expected result, actual result and relevant environment details."},
+        {name:"testScenario",label:"You find an issue that only happens sometimes. What would you do next?",kind:"textarea",required:true,rows:4,placeholder:"Describe how you would investigate it and communicate your findings."},
+        {name:"testFocus",label:"What kind of testing are you most comfortable with?",kind:"text",required:true,placeholder:"e.g. usability, regression, compatibility, detailed bug reports"}
+      ]
+    }
+  };
+
+  let activeRole = "staff";
+  let activeTab = tabs[0] || null;
+  let pointerDown = false, didDrag = false, pointerId = null, pressedTab = null;
+  let startX = 0, startLeft = 5, startWidth = 0;
+  let left = 5, width = 0, targetLeft = 5, targetWidth = 0;
+  let velocity = 0, widthVelocity = 0, raf = 0, lastTime = 0, samples = [];
+  let suppressClickUntil = 0;
+
+  function rectFor(button) {
+    const a=tabsWrap.getBoundingClientRect(),b=button.getBoundingClientRect();
+    return {left:b.left-a.left+tabsWrap.scrollLeft,width:b.width};
+  }
+  function paintPill() {
+    pill.style.left=`${left}px`;
+    pill.style.width=`${Math.max(0,width)}px`;
+    pill.style.height="calc(100% - 10px)";
+  }
+  function spring(value,speed,target,dt,stiffness=285,damping=23) {
+    const acceleration=(target-value)*stiffness-speed*damping;
+    speed+=acceleration*dt;value+=speed*dt;
+    return [value,speed];
+  }
+  function animatePill(time) {
+    raf=0;
+    if(!lastTime)lastTime=time;
+    const dt=Math.min(.032,Math.max(.001,(time-lastTime)/1000));lastTime=time;
+    [left,velocity]=spring(left,velocity,targetLeft,dt);
+    [width,widthVelocity]=spring(width,widthVelocity,targetWidth,dt,330,25);
+    paintPill();
+    if(Math.abs(left-targetLeft)<.08&&Math.abs(width-targetWidth)<.08&&Math.abs(velocity)+Math.abs(widthVelocity)<.5){
+      left=targetLeft;width=targetWidth;velocity=widthVelocity=0;lastTime=0;paintPill();return;
+    }
+    raf=requestAnimationFrame(animatePill);
+  }
+  function movePill(button,instant=false) {
+    if(!button)return;
+    activeTab=button;
+    const rect=rectFor(button);targetLeft=rect.left;targetWidth=rect.width;
+    if(instant||!width){
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;lastTime=0;left=targetLeft;width=targetWidth;velocity=widthVelocity=0;paintPill();
+    }else if(!raf)raf=requestAnimationFrame(animatePill);
+  }
+  function nearestTab(clientX) {
+    return tabs.reduce((best,tab)=>{
+      const a=tab.getBoundingClientRect(),b=best.getBoundingClientRect();
+      return Math.abs(clientX-(a.left+a.width/2))<Math.abs(clientX-(b.left+b.width/2))?tab:best;
+    },tabs[0]);
+  }
+
+  function questionMarkup(question) {
+    const required = question.required ? " required" : "";
+    const marker = question.required ? ' <i>*</i>' : "";
+    const label = `${question.label}${marker}`;
+    if (question.kind === "select") {
+      const options = (question.options || []).map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+      return `<div class="application-field"><label for="appq-${question.name}">${escapeHtml(question.label)}${marker}</label><select id="appq-${question.name}" name="${question.name}"${required}><option value="" selected disabled>Select an answer</option>${options}</select></div>`;
+    }
+    if (question.kind === "textarea") {
+      return `<div class="application-field application-field-full"><label for="appq-${question.name}">${escapeHtml(question.label)}${marker}</label><textarea id="appq-${question.name}" name="${question.name}" rows="${question.rows || 3}" maxlength="1800" placeholder="${escapeHtml(question.placeholder || "")}"${required}></textarea></div>`;
+    }
+    return `<div class="application-field application-field-full"><label for="appq-${question.name}">${escapeHtml(question.label)}${marker}</label><input id="appq-${question.name}" name="${question.name}" type="text" maxlength="500" placeholder="${escapeHtml(question.placeholder || "")}"${required}></div>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+
+  function selectRole(role, instant=false) {
+    const config = roleConfig[role];
+    if (!config) return;
+    activeRole = role;
+    typeInput.value = role;
+    roleTitle.textContent = config.title;
+    roleKicker.textContent = config.kicker;
+    roleDescription.textContent = config.description;
+    questionsHeading.textContent = config.heading;
+    questionsSubheading.textContent = config.subheading;
+    questionsWrap.innerHTML = config.questions.map(questionMarkup).join("");
+    tabs.forEach(tab => {
+      const active = tab.dataset.applicationRole === role;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    const target = tabs.find(tab => tab.dataset.applicationRole === role);
+    movePill(target, instant);
+    updateProgress();
+    window.setTimeout(updateProgress, 60);
+  }
+
+  function onTabPointerDown(event) {
+    if(event.button!==undefined&&event.button!==0)return;
+    const tab=event.target.closest?.("[data-application-role]");
+    if(!tab||!tabsWrap.contains(tab))return;
+    pointerDown=true;didDrag=false;pointerId=event.pointerId;pressedTab=tab;
+    startX=event.clientX;startLeft=left;startWidth=width;samples=[];
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;lastTime=0;tabsWrap.classList.add("is-pressed");
+  }
+  function onTabPointerMove(event) {
+    if(!pointerDown||(pointerId!=null&&event.pointerId!==pointerId))return;
+    const dx=event.clientX-startX;
+    if(!didDrag&&Math.abs(dx)<6)return;
+    didDrag=true;
+    if(event.cancelable)event.preventDefault();
+    const now=performance.now();samples.push({x:event.clientX,t:now});samples=samples.filter(v=>now-v.t<90);
+    const first=samples[0],speed=first?(event.clientX-first.x)/Math.max(1,now-first.t):0;
+    const squeeze=Math.min(Math.abs(speed)*2.1,startWidth*.12);
+    width=Math.max(startWidth-squeeze,startWidth*.84);
+    const max=Math.max(5,tabsWrap.scrollWidth-width-5);
+    left=Math.max(5,Math.min(max,startLeft+dx));paintPill();
+    const target=nearestTab(event.clientX);
+    tabs.forEach(tab=>tab.classList.toggle("is-drag-target",tab===target));
+  }
+  function onTabPointerUp(event,cancelled=false) {
+    if(!pointerDown||(pointerId!=null&&event?.pointerId!=null&&event.pointerId!==pointerId))return;
+    const wasDrag=didDrag,released=event?.clientX??startX,clicked=pressedTab;
+    pointerDown=false;didDrag=false;pointerId=null;pressedTab=null;
+    tabsWrap.classList.remove("is-pressed");tabs.forEach(tab=>tab.classList.remove("is-drag-target"));
+    if(cancelled){movePill(activeTab,false);return;}
+    const target=wasDrag?nearestTab(released):clicked;
+    if(target)selectRole(target.dataset.applicationRole);
+    suppressClickUntil=performance.now()+220;
+  }
+  tabsWrap.addEventListener("pointerdown",onTabPointerDown);
+  document.addEventListener("pointermove",onTabPointerMove,{passive:false});
+  document.addEventListener("pointerup",event=>onTabPointerUp(event,false));
+  document.addEventListener("pointercancel",event=>onTabPointerUp(event,true));
+  tabsWrap.addEventListener("click",event=>{
+    if(event.detail>0&&performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();return;}
+    const tab=event.target.closest?.("[data-application-role]");
+    if(tab&&tabsWrap.contains(tab))selectRole(tab.dataset.applicationRole);
+  });
+  tabsWrap.addEventListener("scroll",()=>requestAnimationFrame(()=>movePill(activeTab,true)),{passive:true});
+  window.addEventListener("resize",()=>requestAnimationFrame(()=>movePill(activeTab,true)),{passive:true});
+
+  previousSelect?.addEventListener("change", () => {
+    const show = previousSelect.value === "yes";
+    previousWrap.hidden = !show;
+    previousDetails.required = show;
+    if (!show) previousDetails.value = "";
+    updateProgress();
+  });
+
+  function updateProgress() {
+    const controls = Array.from(form.querySelectorAll("input[required],select[required],textarea[required]"))
+      .filter(el => el.type !== "checkbox" && el.type !== "hidden" && el.name !== "website" && !el.disabled && el.offsetParent !== null);
+    const check = form.querySelector("#applicationAccuracy");
+    const filled = controls.filter(el => String(el.value || "").trim().length > 0).length + (check?.checked ? 1 : 0);
+    const total = controls.length + 1;
+    const percent = total ? Math.round((filled / total) * 100) : 0;
+    progressBar.style.width = `${percent}%`;
+    progressText.textContent = `${percent}%`;
+  }
+
+  function clearApplicationFieldError(control) {
+    if(!control)return;
+    control.removeAttribute("aria-invalid");
+    const field=control.closest(".application-field");
+    if(field){field.classList.remove("has-error");field.querySelector(".application-field-error")?.remove();}
+    if(control.id==="applicationAccuracy"){
+      const consent=control.closest(".application-consent");
+      consent?.classList.remove("has-error");consent?.querySelector(".application-field-error")?.remove();
+    }
+  }
+  function setApplicationFieldError(control,message) {
+    if(!control)return;
+    control.setAttribute("aria-invalid","true");
+    const container=control.id==="applicationAccuracy"?control.closest(".application-consent"):control.closest(".application-field");
+    if(!container)return;
+    container.classList.add("has-error");container.querySelector(".application-field-error")?.remove();
+    const error=document.createElement("div");error.className="application-field-error";error.setAttribute("role","alert");error.textContent=message;
+    container.appendChild(error);
+  }
+  function validateApplicationForm() {
+    form.querySelectorAll(".application-field-error").forEach(node=>node.remove());
+    form.querySelectorAll(".application-field.has-error,.application-consent.has-error").forEach(node=>node.classList.remove("has-error"));
+    form.querySelectorAll('[aria-invalid="true"]').forEach(node=>node.removeAttribute("aria-invalid"));
+    const controls=Array.from(form.querySelectorAll("input[required],select[required],textarea[required]"))
+      .filter(control=>control.id!=="applicationWebsite"&&!control.disabled&&!control.closest("[hidden]"));
+    let firstInvalid=null;
+    for(const control of controls){
+      let valid=true,message="Please complete this field.";
+      if(control.type==="checkbox"){
+        valid=control.checked;message="Please confirm that the information is accurate.";
+      }else{
+        valid=String(control.value??"").trim().length>0;
+        if(control.tagName==="SELECT")message="Please select an option.";
+      }
+      if(valid&&control.id==="applicationDiscordId"&&!/^\d{17,20}$/.test(control.value.trim())){
+        valid=false;message="Enter a valid numeric Discord ID (17–20 digits).";
+      }
+      if(!valid){setApplicationFieldError(control,message);if(!firstInvalid)firstInvalid=control;}
+    }
+    if(firstInvalid){
+      firstInvalid.scrollIntoView({behavior:"smooth",block:"center"});
+      window.setTimeout(()=>firstInvalid.focus({preventScroll:true}),220);
+      return false;
+    }
+    return true;
+  }
+  form.addEventListener("input",event=>{
+    if(event.target.matches("input,select,textarea"))clearApplicationFieldError(event.target);
+    updateProgress();
+  });
+  form.addEventListener("change",event=>{
+    if(event.target.matches("input,select,textarea"))clearApplicationFieldError(event.target);
+    updateProgress();
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    errorBox.classList.remove("visible");
+    errorBox.textContent = "";
+
+    if (!validateApplicationForm()) return;
+
+    const {data:sessionData, error:sessionError} = await sb.auth.getSession();
+    if (sessionError || !sessionData?.session) {
+      errorBox.textContent = "Please log in to your Sentinel account before submitting an application.";
+      errorBox.classList.add("visible");
+      if (typeof window.showAuthOverlay === "function") window.showAuthOverlay();
+      return;
+    }
+
+    const config = roleConfig[activeRole];
+    const labels = {
+      discordUsername:"Discord username",
+      discordId:"Discord ID",
+      timeZone:"Time zone",
+      previousExperience:"Previous staff / developer / tester experience",
+      previousExperienceDetails:"Previous community and role",
+      weeklyAvailability:"Weekly availability",
+      usualSchedule:"Usual days and times",
+      motivation:"Why I want to join Sentinel",
+      contribution:"What I would bring to the team",
+      additionalInformation:"Additional information"
+    };
+    const answers = [];
+    const formData = new FormData(form);
+    for (const [name, rawValue] of formData.entries()) {
+      if (["applicationType","website","accuracy"].includes(name)) continue;
+      const value = String(rawValue ?? "").trim();
+      if (!value) continue;
+      const roleQuestion = config.questions.find(question => question.name === name);
+      const label = labels[name] || roleQuestion?.label || name;
+      answers.push({name, label, value});
+    }
+
+    submitButton.disabled = true;
+    submitLabel.textContent = "Submitting…";
+    try {
+      const {data, error} = await sb.functions.invoke("submit-application", {
+        body: {applicationType:activeRole, answers, consent:document.getElementById("applicationAccuracy").checked, website:document.getElementById("applicationWebsite").value}
+      });
+      if (error) {
+        let detail = error.message || "The application could not be sent.";
+        try {
+          const context = error.context;
+          if (context && typeof context.json === "function") {
+            const payload = await context.json();
+            if (payload?.error) detail = payload.error;
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!data?.ok) throw new Error(data?.error || "The application could not be sent.");
+      form.reset();
+      previousWrap.hidden = true;
+      previousDetails.required = false;
+      selectRole(activeRole, true);
+      updateProgress();
+      if (typeof window.showNotification === "function") {
+        window.showNotification("Application submitted", "Your application has been sent to the Sentinel team.", "success");
+      } else {
+        errorBox.textContent = "Your application has been submitted successfully.";
+        errorBox.classList.add("visible");
+        errorBox.style.borderColor = "rgba(120,255,160,.25)";
+      }
+    } catch (error) {
+      errorBox.textContent = error?.message || "Something went wrong while submitting your application.";
+      errorBox.classList.add("visible");
+    } finally {
+      submitButton.disabled = false;
+      submitLabel.textContent = "Submit application";
+    }
+  });
+
+  selectRole("staff", true);
+  requestAnimationFrame(() => movePill(activeTab, true));
+  updateProgress();
+  window._reinitApplicationTabs = () => {
+    selectRole(activeRole, true);
+    requestAnimationFrame(() => movePill(activeTab, true));
+  };
+})();
+</script>
+
 </body>
 </html>
 
@@ -9303,52 +10018,55 @@ html, body, body * { cursor: revert !important; }
 #notificationContainer .notification{pointer-events:auto!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(38,38,42,.62),rgba(15,15,18,.62))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 20px 55px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.15)!important;backdrop-filter:blur(32px) saturate(170%)!important;-webkit-backdrop-filter:blur(32px) saturate(170%)!important}
 @media(max-width:600px){#notificationContainer{right:12px!important;bottom:12px!important;width:calc(100vw - 24px)!important}}
 @media(prefers-reduced-motion:reduce){.social-shell,.social-dialog,.social-dialog-root,.social-profile-options,.social-emoji-picker,.notification-center-menu,.social-overlay{animation:none!important;transition:none!important}}
-
-
-/* Friend-row ellipsis: keep its circles clearly white, not SVG-default black. */
-.social-friend-actions .social-icon-action[aria-label="Friend options"] {
-  color:#fff !important;
-  border-color:rgba(255,255,255,.18) !important;
-  background:rgba(255,255,255,.065) !important;
-}
-.social-friend-actions .social-icon-action[aria-label="Friend options"] svg {
-  width:15px !important;
-  height:15px !important;
-  fill:#fff !important;
-  stroke:#fff !important;
-  stroke-width:.4px !important;
-}
-.social-friend-actions .social-icon-action[aria-label="Friend options"]:hover {
-  color:#fff !important;
-  background:rgba(255,255,255,.15) !important;
-  border-color:rgba(255,255,255,.3) !important;
-}
-
-/* Glass popover entrance and exit. */
-.social-friend-popover {
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(-7px) scale(.965);
-  transform-origin:top right;
-  pointer-events:none;
-  transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1),visibility .16s ease;
-  will-change:opacity,transform;
-  background:rgba(23,23,26,.84) !important;
-  -webkit-backdrop-filter:blur(20px) saturate(145%);
-  backdrop-filter:blur(20px) saturate(145%);
-}
-.social-friend-popover.is-open {
-  opacity:1;
-  visibility:visible;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
-.social-friend-popover.is-closing {
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(-5px) scale(.97);
-  pointer-events:none;
-}
-.social-friend-popover button { color:rgba(255,255,255,.92) !important; }
-@media (prefers-reduced-motion:reduce) { .social-friend-popover { transition:none !important; } }
 </style>
+
+<style id="sentinel-lua-helper-subtab-skin">
+/* Keep each switcher's native layout and interaction area; share Lua Helper's visual skin. */
+.executor-tabs,
+#section-applications .application-tabs{
+  margin-bottom:28px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:20px!important;
+  background:rgba(3,3,4,.5)!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.18)!important;
+}
+#section-applications .application-tabs{min-height:0!important}
+#section-applications .application-tabs{
+  width:min(640px,calc(100% - 48px))!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+#section-applications .application-tabs .executor-tab{
+  flex:1 1 0!important;
+  min-height:40px!important;
+  padding:0 14px!important;
+  white-space:nowrap!important;
+}
+.executor-switcher-pill,
+#section-applications .application-tabs .executor-switcher-pill{
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:14px!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 54%,rgba(255,255,255,.14))!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(0,0,0,.18),0 4px 16px rgba(0,0,0,.18)!important;
+}
+.executor-tab,
+#section-applications .application-tabs .executor-tab{
+  border-radius:14px!important;
+  color:rgba(245,247,255,.46)!important;
+  font:650 11.5px/1 "Inter",sans-serif!important;
+  transition:color .22s!important;
+}
+.executor-tab:hover,
+#section-applications .application-tabs .executor-tab:hover{color:rgba(245,247,255,.78)!important}
+.executor-tab.active,
+#section-applications .application-tabs .executor-tab.active{color:#fff!important}
+@media(max-width:680px){
+  .executor-tabs,
+  #section-applications .application-tabs{margin-bottom:20px!important}
+  #section-applications .application-tabs{width:calc(100% - 24px)!important}
+  .executor-tab,
+  #section-applications .application-tabs .executor-tab{font-size:10px!important}
+  #section-applications .application-tabs .executor-tab{min-height:36px!important;padding:0 10px!important}
+}
+</style>
+
