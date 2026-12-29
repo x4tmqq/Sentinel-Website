@@ -463,6 +463,7 @@
   #profile .pf-top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
   #profile .pf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-weight:500;transition:background-color .2s,border-color .2s,transform .15s var(--ease-out);isolation:isolate;overflow:hidden;position:relative}
   #profile .pf-btn:hover{background:var(--surface-hover);border-color:#ffffff38}
+  #profile .pf-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
   #profile .pf-btn:active{transform:scale(.97)}
   #profile .pf-btn.primary{background:#fff;color:#000;border-color:#fff;font-weight:600}
   #profile .pf-btn.primary:hover{background:var(--accent-hover)}
@@ -472,6 +473,122 @@
 
   /* layout */
   #profile .pf-shell{max-width:1520px;margin:0 auto;padding:30px 28px 64px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr);gap:30px;align-items:start}
+  #profile .settings-layout{min-height:100vh;display:grid;grid-template-columns:198px minmax(0,1fr);background:#0b0b0d}
+  #profile .settings-sidebar{position:sticky;top:0;height:100vh;min-height:620px;display:flex;flex-direction:column;padding:14px 10px 12px;background:#08080a;border-right:1px solid #222227;color:#92929b;z-index:25}
+  #profile .settings-brand{height:28px;display:flex;align-items:center;gap:9px;padding:0 8px;color:#fff;font-size:13px}
+  #profile .settings-search{height:30px;margin:12px 0 10px;padding:0 9px;display:flex;align-items:center;gap:8px;border:1px solid #242429;border-radius:9px;background:#101013;font-size:11.5px;white-space:nowrap}
+  #profile .settings-search>span:first-child{font-size:17px;color:#777780} #profile .settings-search>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}
+  #profile .settings-search kbd{padding:2px 5px;border-radius:4px;background:#1a1a1f;color:#777780;font:10px ui-monospace,monospace}
+  #profile .settings-side-nav{display:flex;flex-direction:column;gap:2px}
+  #profile .settings-side-nav a,#profile .settings-side-nav button,#profile .settings-sidebar-bottom>a,#profile .settings-sidebar-bottom>button{width:100%;height:29px;display:flex;align-items:center;gap:9px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:#92929b;text-decoration:none;text-align:left;font-size:11.5px}
+  #profile .settings-side-nav span,#profile .settings-sidebar-bottom>button span,#profile .settings-sidebar-bottom>a span{width:13px;flex:none;text-align:center;font-size:12px;color:#85858f}
+  #profile .settings-side-nav a.current{color:#fff;background:#151519}
+  #profile .settings-side-nav button:disabled,#profile .settings-sidebar-bottom>button:disabled{opacity:.64;cursor:not-allowed}
+  #profile .settings-side-label{display:flex;justify-content:space-between;margin:18px 7px 4px;font-size:10px;color:#74747d}
+  #profile .settings-sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+  #profile .settings-sidebar-bottom small{margin-left:auto;color:#d9d9df;font-size:9px;font-weight:600}
+  #profile .settings-health{display:flex;align-items:center;gap:8px;padding:0 9px;margin:0 0 6px;font-size:10.5px;color:#b8c5ce}
+  #profile .settings-health i{width:7px;height:7px;border-radius:50%;background:#35dc87;box-shadow:0 0 8px #35dc8790}
+  #profile .settings-sidebar-user{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 3px 0;border-top:1px solid #202024;color:#fff;font-size:10.5px}
+  #profile .settings-sidebar-avatar{width:27px;height:27px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#222228;font-size:11px}
+  #profile .settings-sidebar-user>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:1px;min-width:0}
+  #profile .settings-sidebar-user b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  #profile .settings-sidebar-user small,#profile .settings-sidebar-user>i{color:#85858f;font-style:normal;font-size:9px}
+  #profile .settings-main{min-width:0;width:100%;max-width:1840px;margin:0 auto;padding:24px clamp(22px,4vw,54px) 50px}
+  #profile .settings-page-title{margin:0 0 8px;color:#e8e8eb;font-size:32px;line-height:1.15;letter-spacing:-.04em;font-weight:650}
+  #profile .settings-primary-tabs{display:flex;align-items:center;gap:0;min-height:42px;border-bottom:1px solid #26262b;overflow-x:auto;scrollbar-width:none}
+  #profile .settings-primary-tabs::-webkit-scrollbar{display:none}
+  #profile .settings-primary-tabs button{position:relative;flex:none;height:42px;padding:0 14px;border:0;background:transparent;color:#9b9ba3;font-size:11.5px;font-weight:500;white-space:nowrap}
+  #profile .settings-primary-tabs button[aria-selected="true"]{color:#f4f4f5}
+  #profile .settings-primary-tabs button[aria-selected="true"]:after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:#ececf0;border-radius:2px}
+  #profile .settings-primary-tabs button:disabled{color:#64646d;cursor:not-allowed}
+  #profile .settings-primary-tabs button small{display:none}
+  #profile .settings-view[hidden]{display:none!important}
+  #profile .settings-account-view,#profile .settings-profile-view{padding-top:20px}
+  #profile .settings-account-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 2px 18px}
+  #profile .settings-account-person{display:flex;align-items:center;gap:14px;min-width:0}
+  #profile .settings-account-avatar{width:50px;height:50px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#202027;color:#fff;font-weight:650}
+  #profile .settings-account-avatar img{width:100%;height:100%;object-fit:cover}
+  #profile .settings-account-avatar.small{width:38px;height:38px}
+  #profile .settings-account-person h2{margin:0;color:#ededf0;font-size:16px;font-weight:600}
+  #profile .settings-account-person p{margin:3px 0 0;color:#888891;font-size:11.5px}
+  #profile .settings-account-actions{display:flex;gap:8px;flex:none}
+  #profile .settings-account-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:16px}
+  #profile .settings-overview-card{padding:16px;border:1px solid #25252a;border-radius:14px;background:#121215}
+  #profile .settings-overview-card h3{margin:0 0 14px;color:#ededf0;font-size:12px;font-weight:600}
+  #profile .settings-plan-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #242429}
+  #profile .settings-plan-title>div{display:flex;flex-direction:column;gap:2px}
+  #profile .settings-plan-title b{font-size:24px;line-height:1.15;letter-spacing:-.04em}
+  #profile .settings-plan-title span{color:#85858f;font-size:10.5px}
+  #profile .settings-metric{padding:9px 0 0}
+  #profile .settings-metric>div{display:flex;justify-content:space-between;color:#9c9ca4;font-size:10.5px}
+  #profile .settings-metric b{color:#dddde2;font-weight:550}
+  #profile .settings-metric>i{display:block;height:4px;margin-top:5px;border-radius:9px;background:#25252a}
+  #profile .settings-metric em{display:block;height:100%;border-radius:inherit;background:#d6d6dc}
+  #profile .settings-account-note{margin:13px 0 0;padding-top:11px;border-top:1px solid #242429;color:#71717a;font-size:10px}
+  #profile .settings-account-details{margin:0}
+  #profile .settings-account-details>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #242429;font-size:10.5px}
+  #profile .settings-account-details>div:first-child{border-top:0;padding-top:0}
+  #profile .settings-account-details dt{color:#85858f}
+  #profile .settings-account-details dd{margin:0;color:#dedee3;text-align:right;overflow-wrap:anywhere}
+  #profile .settings-discord-card{grid-column:1/-1}
+  #profile .settings-discord-person{display:flex;align-items:center;gap:11px}
+  #profile .settings-discord-person>div{display:flex;flex:1;flex-direction:column;gap:3px}
+  #profile .settings-discord-person b{font-size:11px}
+  #profile .settings-discord-person small{color:#888891;font-size:10px}
+  #profile .settings-discord-person small i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#35dc87}
+  #profile .settings-discord-status{padding:5px 9px;border:1px solid #234a37;border-radius:7px;background:#10251a;color:#54d994;font-size:10px}
+  #profile .settings-profile-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 14px}
+  #profile .settings-profile-meta>p{margin:0;color:#a1a1aa;font-size:11.5px}
+  #profile .settings-profile-meta>p b{color:#d8d8dd;font-weight:500}
+  #profile .settings-profile-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  #profile .settings-save-status{margin-right:4px;color:#85858f;font-size:10.5px}
+  #profile .pf-shell{max-width:none;margin:0;padding:14px 0 0;grid-template-columns:minmax(310px,360px) minmax(0,1fr);gap:20px}
+  #profile .pf-editor{gap:12px}
+  #profile .pf-head{display:none}
+  #profile .pf-tabs{padding:0;gap:20px;overflow-x:auto;border:0;border-bottom:1px solid #25252a;border-radius:0;background:transparent;box-shadow:none}
+  #profile .pf-tab{position:relative;height:34px;padding:0 3px;border-radius:0;color:#9999a2;font-size:11.5px}
+  #profile .pf-tab:hover{background:transparent;color:#fff}
+  #profile .pf-tab[aria-selected="true"]{background:transparent;color:#f5f5f6;box-shadow:none}
+  #profile .pf-tab[aria-selected="true"]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#ededf0}
+  #profile .pf-pane.active{gap:12px}
+  #profile .pf-card{padding:15px 15px;border-radius:12px;background:#141417;box-shadow:none}
+  #profile .pf-card h2{font-size:12px}
+  #profile .pf-card .pf-sub{margin:2px 0 12px;font-size:10.5px}
+  #profile .pf-preview-head{min-height:28px;gap:10px;font-size:10.5px}
+  #profile .pf-preview-instruction{color:#a1a1aa}
+  #profile .pf-preview-tools{display:flex;align-items:center;gap:12px}
+  #profile .pf-preview-tools>b{color:#81818a;font-weight:500}
+  #profile .pf-preview-replay{padding:0;border:0;background:transparent;color:#9a9aa2;font-size:10px}
+  #profile .pf-device-switch{display:flex;gap:2px;padding:2px;border:1px solid #29292e;border-radius:8px;background:#17171a}
+  #profile .pf-device-switch button{height:23px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#97979f;font-size:10px}
+  #profile .pf-device-switch button.active{background:#f4f4f5;color:#111}
+  #profile .pf-showcase{height:min(720px,calc(100vh - 210px));min-height:500px;border:0;border-radius:14px;box-shadow:none}
+  #profile .pf-preview-wrap.phone-mode .pf-showcase{width:min(360px,100%);height:min(720px,calc(100vh - 210px));min-height:500px;margin:0 auto;border:7px solid #242429;border-radius:34px}
+  #profile .settings-primary-tabs button:disabled small{display:inline-block;margin-left:5px;color:#686871;font-size:8px;font-weight:450}
+  #profile .settings-account-actions .pf-btn{height:31px;padding:0 12px;font-size:10.5px}
+  #profile .settings-profile-actions .pf-btn{height:30px;padding:0 11px;font-size:10px}
+  #profile .pf-card .pf-row{padding:9px 0}
+  #profile .pf-card .pf-row-label b{font-size:11.5px}
+  #profile .pf-card .pf-row-label small{font-size:9.5px}
+  #profile .pf-card .pf-field{margin-top:10px}
+  #profile .pf-card .pf-input,#profile .pf-card .pf-textarea,#profile .pf-card .pf-select{padding:8px 10px;border-radius:8px;font-size:11px}
+  #profile .pf-card .pf-textarea{min-height:70px}
+  #profile .pf-card .pf-btn{height:29px;padding:0 10px;border-radius:8px;font-size:10px}
+  #profile .pf-card .pf-seg button{padding:5px 8px;font-size:10px}
+  #profile .pf-media-row{min-height:60px;padding:9px 10px;gap:10px}
+  #profile .pf-avatar-editor{width:38px;height:38px}
+  #profile .pf-pane[data-pane="profile"]>.profile-media-card{order:1}
+  #profile .pf-pane[data-pane="profile"]>.profile-identity-card{order:2}
+  #profile .pf-pane[data-pane="profile"]>.profile-colour-card{order:3}
+  #profile .pf-pane[data-pane="profile"]>.profile-privacy-card{order:4}
+  #profile .profile-colour-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #profile .profile-colour-swatches{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  #profile .profile-colour-swatches button{width:22px;height:22px;padding:0;border:2px solid #141417;border-radius:50%;box-shadow:0 0 0 1px #ffffff38;background:var(--swatch);transition:transform .15s,box-shadow .15s}
+  #profile .profile-colour-swatches button:hover{transform:scale(1.12)}
+  #profile .profile-colour-swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff}
+  #profile .profile-colour-custom{display:flex;align-items:center;gap:7px;color:#8b8b94;font-size:9.5px}
+  #profile .profile-colour-custom input{width:28px;height:28px;padding:2px;border:1px solid #303036;border-radius:8px;background:#1a1a1e}
   #profile .pf-editor{min-width:0;display:flex;flex-direction:column;gap:18px}
   #profile .pf-head h1{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:#0000;background:linear-gradient(#fff 0%,#c9c9d0 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
   #profile .pf-head p{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
@@ -639,6 +756,7 @@
   #profile .pf-profile-card .pf-online i{width:6px;height:6px;border-radius:50%;background:var(--success)}
   #profile .pf-profile-card .pf-bio{margin:12px 0 0;max-width:640px;white-space:pre-line;word-break:break-word;font-size:14px;line-height:1.6;color:#ffffffb3}
   #profile .pf-profile-card .pf-stats{margin:18px 0 0;padding-top:14px;border-top:1px solid;display:flex;flex-wrap:wrap;gap:22px}
+  #profile .pf-profile-card .pf-stats>div{display:flex;align-items:baseline;gap:4px}
   #profile .pf-profile-card .pf-stats dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
   #profile .pf-profile-card .pf-stats dt{font-size:12.5px;color:#ffffff80}
   #profile .pf-profile-card .pf-player-foot{margin-top:16px;border-top:1px solid #ffffff1a;padding-top:14px}
@@ -700,10 +818,37 @@
     #profile .pf-shell{grid-template-columns:1fr}
     #profile .pf-preview-wrap{position:relative;top:0;order:-1}
     #profile .pf-showcase{height:600px}
+    #profile .settings-account-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:900px){
+    #profile .settings-layout{grid-template-columns:64px minmax(0,1fr)}
+    #profile .settings-sidebar{align-items:center;padding:12px 6px}
+    #profile .settings-brand{justify-content:center;padding:0}
+    #profile .settings-brand b,#profile .settings-search,#profile .settings-side-nav a:not(.current),#profile .settings-side-nav button,#profile .settings-side-label,#profile .settings-sidebar-bottom>button,#profile .settings-sidebar-bottom>a,#profile .settings-health,#profile .settings-sidebar-user>span:nth-child(2),#profile .settings-sidebar-user>i{display:none}
+    #profile .settings-side-nav{margin-top:18px}
+    #profile .settings-side-nav a.current{width:38px;justify-content:center;padding:0;font-size:0}
+    #profile .settings-side-nav a.current span{font-size:15px}
+    #profile .settings-sidebar-bottom{width:100%;align-items:center}
+    #profile .settings-sidebar-user{border:0;padding:0}
   }
   @media(max-width:600px){
-    #profile .pf-top{padding:0 14px;gap:8px}
-    #profile .pf-top-title{display:none}
+    #profile .settings-layout{display:block}
+    #profile .settings-sidebar{position:relative;height:auto;min-height:0;display:block;padding:10px 12px;border-right:0;border-bottom:1px solid #232327}
+    #profile .settings-brand{height:27px;justify-content:flex-start}
+    #profile .settings-side-nav,#profile .settings-sidebar-bottom,#profile .settings-side-label{display:none}
+    #profile .settings-main{padding:18px 14px 36px}
+    #profile .settings-page-title{font-size:27px}
+    #profile .settings-primary-tabs button{padding:0 11px}
+    #profile .settings-account-head,#profile .settings-profile-meta{align-items:flex-start;flex-direction:column}
+    #profile .settings-account-actions{flex-wrap:wrap}
+    #profile .settings-account-grid{grid-template-columns:1fr}
+    #profile .settings-discord-card{grid-column:auto}
+    #profile .settings-profile-actions{width:100%}
+    #profile .pf-shell{padding:10px 0 30px}
+    #profile .pf-preview-head{align-items:flex-start;flex-direction:column}
+    #profile .pf-preview-tools{width:100%;justify-content:space-between}
+    #profile .pf-showcase,#profile .pf-preview-wrap.phone-mode .pf-showcase{height:520px;min-height:420px}
+    #profile .pf-card .pf-grid2{grid-template-columns:1fr}
     #profile .pf-shell{padding:18px 14px 48px}
     #profile .pf-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
     #profile .pf-color-grid,#profile .pf-grid2{grid-template-columns:1fr}
@@ -1560,37 +1705,97 @@ requestAnimationFrame(draw);
 })();
 </script>
 <div id="profile">
-  <header class="pf-top">
-    <a class="pf-top-brand" href="index.html"><i class="slogo" aria-hidden="true"></i>Sentinel</a>
-    <span class="pf-top-sep">/</span>
-    <span class="pf-top-title">Profile customization</span>
-    <div class="pf-top-actions">
-      <button type="button" class="pf-btn ghost" id="pf-reset">Reset</button>
-      <button type="button" class="pf-btn" id="pf-signout" hidden>Sign out</button>
-      <button type="button" class="pf-btn primary" id="pf-save">Save changes</button>
-    </div>
-  </header>
+  <div class="settings-layout">
+    <aside class="settings-sidebar">
+      <a class="settings-brand" href="index.html"><i class="slogo" aria-hidden="true"></i><b>Sentinel</b></a>
+      <div class="settings-search"><span>⌕</span><span>Search or act...</span><kbd>Ctrl K</kbd></div>
+      <nav class="settings-side-nav" aria-label="Main navigation">
+        <a class="current" href="index.html"><span>▦</span>Overview</a>
+        <button disabled title="Not finished yet"><span>♙</span>Players</button>
+        <button disabled title="Not finished yet"><span>△</span>Logs</button>
+        <button disabled title="Not finished yet"><span>‹›</span>Scripts</button>
+        <button disabled title="Not finished yet"><span>✎</span>Editor</button>
+        <button disabled title="Not finished yet"><span>▤</span>Hubs</button>
+        <button disabled title="Not finished yet"><span>◉</span>Discord bot</button>
+        <button disabled title="Not finished yet"><span>◎</span>Publish</button>
+      </nav>
+      <div class="settings-side-label">Your scripts <span>＋</span></div>
+      <div class="settings-sidebar-bottom">
+        <div class="settings-health"><i></i>All systems normal</div>
+        <button disabled title="Not finished yet"><span>♧</span>Plans <small>Upgrade</small></button>
+        <button disabled title="Not finished yet"><span>‹›</span>API &amp; AI</button>
+        <button disabled title="Not finished yet"><span>◌</span>Support</button>
+        <button disabled title="Not finished yet"><span>▣</span>Docs <small>↗</small></button>
+        <button disabled title="Not finished yet"><span>◷</span>What's new</button>
+        <a href="https://discord.gg/dyQsQVV8ck" target="_blank" rel="noopener"><span>◉</span>Discord <small>↗</small></a>
+        <div class="settings-sidebar-user"><span class="settings-sidebar-avatar" id="settings-sidebar-avatar">S</span><span><b id="settings-sidebar-name">Sentinel user</b><small>Free</small></span><i>⌄</i></div>
+      </div>
+    </aside>
+
+    <main class="settings-main">
+      <h1 class="settings-page-title">Settings</h1>
+      <nav class="settings-primary-tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" role="tab" aria-selected="false" data-settings-tab="account">Account</button>
+        <button type="button" role="tab" aria-selected="true" data-settings-tab="profile">Profile</button>
+        <button type="button" role="tab" aria-selected="false" disabled title="Not finished yet">API &amp; AI <small>Locked</small></button>
+        <button type="button" role="tab" aria-selected="false" disabled title="Not finished yet">Security <small>Locked</small></button>
+        <button type="button" role="tab" aria-selected="false" disabled title="Not finished yet">Team <small>Locked</small></button>
+        <button type="button" role="tab" aria-selected="false" disabled title="Not finished yet">Invite <small>Locked</small></button>
+        <button type="button" role="tab" aria-selected="false" disabled title="Not finished yet">Appearance <small>Locked</small></button>
+      </nav>
+
+      <section class="settings-view settings-account-view" id="settings-account" hidden>
+        <div class="settings-account-head">
+          <div class="settings-account-person">
+            <span class="settings-account-avatar"><span id="settings-account-fallback">S</span><img id="settings-account-avatar" alt="" hidden></span>
+            <div><h2 id="settings-account-username">Sentinel user</h2><p>Developer · Free plan · UID <span id="settings-account-uid">—</span></p></div>
+          </div>
+          <div class="settings-account-actions"><button type="button" class="pf-btn" id="settings-view-profile">View profile ↗</button><button type="button" class="pf-btn primary" data-open-profile> Edit profile</button></div>
+        </div>
+        <div class="settings-account-grid">
+          <section class="settings-overview-card">
+            <h3>Plan and usage</h3>
+            <div class="settings-plan-title"><div><b>Free</b><span>Free forever. Upgrade when your script grows.</span></div><button class="pf-btn" type="button" disabled title="Not finished yet">Upgrade</button></div>
+            <div class="settings-metric"><div><span>Scripts</span><b>—</b></div><i><em style="width:0"></em></i></div>
+            <div class="settings-metric"><div><span>Keys</span><b>—</b></div><i><em style="width:0"></em></i></div>
+            <div class="settings-metric"><div><span>Storage</span><b>—</b></div><i><em style="width:0"></em></i></div>
+            <p class="settings-account-note">Usage tracking is not finished yet.</p>
+          </section>
+          <section class="settings-overview-card">
+            <h3>Account</h3>
+            <dl class="settings-account-details">
+              <div><dt>Username</dt><dd id="settings-detail-name">—</dd></div>
+              <div><dt>Signed in with</dt><dd>Discord</dd></div>
+              <div><dt>Account ID</dt><dd id="settings-detail-id">—</dd></div>
+              <div><dt>Profile link</dt><dd>Coming soon</dd></div>
+            </dl>
+          </section>
+          <section class="settings-overview-card settings-discord-card">
+            <h3>Discord</h3>
+            <div class="settings-discord-person"><span class="settings-account-avatar small"><span id="settings-discord-fallback">S</span><img id="settings-discord-avatar" alt="" hidden></span><div><b id="settings-discord-name">Sentinel user</b><small><i></i>Connected with Discord</small></div><span class="settings-discord-status">Connected</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="settings-view settings-profile-view" id="settings-profile">
+        <div class="settings-profile-meta"><p>Your public page, UID <b id="settings-profile-uid">—</b>.</p><div class="settings-profile-actions"><span class="settings-save-status" id="pf-save-status">All changes saved</span><button type="button" class="pf-btn ghost" id="pf-reset">Reset</button><button type="button" class="pf-btn" id="pf-signout" hidden>Sign out</button><button type="button" class="pf-btn primary" id="pf-save">Save changes</button><button type="button" class="pf-btn" id="settings-open-preview">Open my page ↗</button></div></div>
 
   <div class="pf-shell">
     <div class="pf-editor">
       <div class="pf-head">
-        <h1>Customize your profile</h1>
-        <p>Make your card yours — themes, effects, colors, music and every little detail, live.</p>
+        <h1>Profile</h1>
+        <p>Personalize your public page.</p>
       </div>
 
       <div class="pf-tabs" role="tablist" aria-label="Customization sections">
-        <button class="pf-tab" role="tab" aria-selected="true" data-tab="presets">Presets</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="profile">Profile</button>
+        <button class="pf-tab" role="tab" aria-selected="true" data-tab="you">You</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="style">Style</button>
         <button class="pf-tab" role="tab" aria-selected="false" data-tab="background">Background</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="card">Card</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="effects">Effects</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="name">Name &amp; badges</button>
         <button class="pf-tab" role="tab" aria-selected="false" data-tab="music">Music</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="enter">Enter screen</button>
-        <button class="pf-tab" role="tab" aria-selected="false" data-tab="colors">Colors</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="extras">Extras</button>
       </div>
 
-      <div class="pf-pane active" data-pane="presets">
+      <div class="pf-pane" data-pane="presets">
         <div class="pf-card">
           <h2>Themes</h2>
           <p class="pf-sub">One click applies a complete look. Fine-tune anything afterwards.</p>
@@ -1598,36 +1803,32 @@ requestAnimationFrame(draw);
         </div>
       </div>
 
-      <div class="pf-pane" data-pane="profile">
-        <div class="pf-card">
+      <div class="pf-pane active" data-pane="profile">
+        <div class="pf-card profile-identity-card">
           <h2>Identity</h2>
           <p class="pf-sub">Shown on your card and public profile.</p>
           <div class="pf-field"><label for="pf-display">Display name</label><input class="pf-input" id="pf-display" maxlength="32" placeholder="Your name"></div>
           <div class="pf-field"><label for="pf-handle-in">Handle</label><input class="pf-input" id="pf-handle-in" maxlength="32" placeholder="username"></div>
           <div class="pf-field"><label for="pf-bio">Bio</label><textarea class="pf-textarea" id="pf-bio" maxlength="300" placeholder="Tell people what you build…"></textarea></div>
-          <div class="pf-grid2" style="margin-top:12px">
-            <div class="pf-row"><span class="pf-row-label"><b>Typewriter bio</b><small>Animate bio text</small></span><input class="switch" type="checkbox" id="pf-bioType"></div>
-            <div class="pf-row"><span class="pf-row-label"><b>Hide view count</b><small>Keep views private</small></span><input class="switch" type="checkbox" id="pf-hideViews"></div>
-          </div>
         </div>
-        <div class="pf-card">
+        <div class="pf-card profile-media-card">
           <h2>Banner &amp; avatar</h2>
           <p class="pf-sub">Upload your own images, or keep your Discord avatar. Max 2 MB each.</p>
           <div class="pf-media-list">
             <div class="pf-media-row">
-              <div class="pf-media-copy"><b>Profile banner</b><small>Wide image shown behind your profile card.</small></div>
+              <div class="pf-media-copy"><b>Profile picture</b><small>Use a custom image or your Discord avatar.</small></div>
               <div class="pf-media-actions">
-                <label class="pf-btn"><span>Upload banner</span><input type="file" id="pf-banner-file" accept="image/*"></label>
-                <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
-              </div>
-            </div>
-            <div class="pf-media-row">
-              <div class="pf-media-copy"><b>Profile picture</b><small>Choose an image or use your Discord avatar.</small></div>
-              <div class="pf-media-actions">
-                <label class="pf-btn"><span>Upload picture</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
+                <label class="pf-btn"><span>Upload</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
                 <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
               </div>
               <span class="pf-avatar-editor pf-media-avatar" id="pf-avatar-thumb"><span id="pf-avatar-fallback">S</span><img id="pf-avatar-thumb-img" alt="Profile picture preview" hidden></span>
+            </div>
+            <div class="pf-media-row">
+              <div class="pf-media-copy"><b>Banner</b><small>Wide image shown behind your profile card.</small></div>
+              <div class="pf-media-actions">
+                <label class="pf-btn"><span>Upload</span><input type="file" id="pf-banner-file" accept="image/*"></label>
+                <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
+              </div>
             </div>
           </div>
           <div class="pf-grid2" style="margin-top:16px">
@@ -1638,6 +1839,23 @@ requestAnimationFrame(draw);
             <div class="pf-block"><span class="pf-block-title">Avatar position Y</span><input class="range" type="range" min="0" max="100" id="pf-avatar-y"></div>
             <div class="pf-block"><span class="pf-block-title">Avatar zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-avatar-z"></div>
           </div>
+        </div>
+        <div class="pf-card profile-colour-card">
+          <h2>Your colour</h2>
+          <p class="pf-sub">Used for your handle and the banner when you have no picture.</p>
+          <div class="profile-colour-row">
+            <div class="profile-colour-swatches" aria-label="Profile colour presets">
+              <button type="button" data-profile-accent="#7c65ff" style="--swatch:#7c65ff" aria-label="Violet"></button><button type="button" data-profile-accent="#3b82f6" style="--swatch:#3b82f6" aria-label="Blue"></button><button type="button" data-profile-accent="#ec4899" style="--swatch:#ec4899" aria-label="Pink"></button><button type="button" data-profile-accent="#ef4444" style="--swatch:#ef4444" aria-label="Red"></button><button type="button" data-profile-accent="#f59e0b" style="--swatch:#f59e0b" aria-label="Orange"></button><button type="button" data-profile-accent="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button><button type="button" data-profile-accent="#14b8a6" style="--swatch:#14b8a6" aria-label="Teal"></button>
+            </div>
+            <label class="profile-colour-custom"><span>Custom</span><input type="color" id="pf-profile-accent" value="#7c65ff" aria-label="Custom profile colour"></label>
+          </div>
+        </div>
+        <div class="pf-card profile-privacy-card">
+          <h2>Who sees what</h2>
+          <div class="pf-row"><span class="pf-row-label"><b>Public profile</b><small>Allow people to open your page.</small></span><input class="switch" type="checkbox" id="pf-public"></div>
+          <div class="pf-row"><span class="pf-row-label"><b>Runs and players</b><small>Show public activity totals.</small></span><input class="switch" type="checkbox" id="pf-showActivity"></div>
+          <div class="pf-row"><span class="pf-row-label"><b>Online now</b><small>Show when you are active.</small></span><input class="switch" type="checkbox" id="pf-online"></div>
+          <div class="pf-row"><span class="pf-row-label"><b>Show views</b><small>Display your profile view count.</small></span><input class="switch" type="checkbox" id="pf-hideViews"></div>
         </div>
       </div>
 
@@ -1714,6 +1932,7 @@ requestAnimationFrame(draw);
         <div class="pf-card">
           <h2>Name &amp; badges</h2>
           <p class="pf-sub">Text effects for your display name and badge presentation.</p>
+          <div class="pf-row"><span class="pf-row-label"><b>Typewriter bio</b><small>Animate your bio text as it appears.</small></span><input class="switch" type="checkbox" id="pf-bioType"></div>
           <div class="pf-stack">
             <div class="pf-block"><span class="pf-block-title">Name effect</span><div class="pf-seg" data-look="nameFx"></div></div>
             <div class="pf-grid2">
@@ -1780,9 +1999,13 @@ requestAnimationFrame(draw);
     </div>
 
     <div class="pf-preview-wrap">
-      <div class="pf-preview-head"><b>Live preview</b><span>Updates as you edit</span></div>
+      <div class="pf-preview-head"><span class="pf-preview-instruction">Click any part of your page to change it.</span><span class="pf-preview-tools"><b>Live preview</b><button type="button" class="pf-preview-replay" id="pf-replay">Replay</button><span class="pf-device-switch"><button type="button" class="active" data-device="desktop">PC</button><button type="button" data-device="phone">Phone</button></span></span></div>
       <div class="pf-showcase" id="pf-live"></div>
     </div>
+  </div>
+
+      </section>
+    </main>
   </div>
 
   <div class="pf-toast" id="pf-toast" role="status" aria-live="polite"></div>
@@ -1878,11 +2101,11 @@ requestAnimationFrame(draw);
 
   const freshProfile = () => ({
     name:'Sentinel user', handle:'', bio:'', uid:'', joined:new Date().toISOString(),
-    online:true, views:0, accent:'#7c65ff', avatar:'', banner:'',
+    online:true, public:true, showActivity:true, views:0, accent:'#7c65ff', avatar:'', banner:'',
     avatarPos:{...POS}, bannerPos:{...POS}, badges:['member','early']
   });
   const state = { profile:freshProfile(), look:{...DEFAULTS}, media:{bgImage:'',music:'',cover:''} };
-  let activePreset = 'clean', fxCleanup = null, titleTimer = 0, typeTimer = 0, toastTimer = 0;
+  let activePreset = 'clean', fxCleanup = null, titleTimer = 0, typeTimer = 0, toastTimer = 0, discordAvatarUrl = '';
 
   /* ---------- persistence ---------- */
   function load() {
@@ -1902,8 +2125,12 @@ requestAnimationFrame(draw);
   function save(silent) {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
+      const status = $('#pf-save-status');
+      if (status) status.textContent = 'All changes saved';
       if (!silent) toast('Changes saved');
     } catch {
+      const status = $('#pf-save-status');
+      if (status) status.textContent = 'Could not save';
       toast('Storage is full — try smaller images', true);
     }
   }
@@ -1953,6 +2180,12 @@ requestAnimationFrame(draw);
     $('#pf-display').value = p.name || '';
     $('#pf-handle-in').value = p.handle || '';
     $('#pf-bio').value = p.bio || '';
+    $('#pf-profile-accent').value = p.accent && /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : '#7c65ff';
+    $('#pf-public').checked = p.public !== false;
+    $('#pf-showActivity').checked = p.showActivity !== false;
+    $('#pf-online').checked = p.online !== false;
+    $('#pf-hideViews').checked = !state.look.hideViews;
+    $$('[data-profile-accent]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.profileAccent === $('#pf-profile-accent').value)));
     const avatarThumb = $('#pf-avatar-thumb'), avatarImg = $('#pf-avatar-thumb-img'), avatarFallback = $('#pf-avatar-fallback');
     if (avatarThumb && avatarImg && avatarFallback) {
       avatarFallback.textContent = (p.name || 'S').trim().slice(0, 1).toUpperCase();
@@ -1960,7 +2193,6 @@ requestAnimationFrame(draw);
       else { avatarImg.removeAttribute('src'); avatarImg.hidden = true; avatarFallback.hidden = false; }
     }
     $('#pf-bioType').checked = !!l.bioType;
-    $('#pf-hideViews').checked = !!l.hideViews;
     $('#pf-tabType').checked = !!l.tabType;
     $('#pf-tabTitle').value = l.tabTitle || '';
     $('#pf-tilt').checked = !!l.tilt;
@@ -2160,9 +2392,10 @@ requestAnimationFrame(draw);
                         ${p.online ? `<span class="pf-online"><i></i>Online</span>` : ''}
                       </p>
                       ${p.bio ? `<p class="pf-bio" data-edit="bio" style="${l.textColor ? `color:${l.textColor}` : ''}">${l.bioType ? `<span class="pf-bio-type" data-text="${esc(p.bio)}"></span>` : esc(p.bio)}</p>` : ''}
+                      ${p.showActivity !== false ? `<dl class="pf-stats"><div><dd>0</dd><dt>Followers</dt></div><div><dd>0</dd><dt>Scripts</dt></div><div><dd>0</dd><dt>Likes</dt></div><div><dd>0</dd><dt>Runs</dt></div><div><dd>0</dd><dt>Players</dt></div></dl>` : ''}
                       ${showPlayerInFoot ? `<div class="pf-player-foot" data-edit="music">${player}</div>` : ''}
                       ${showPlayerCenter ? `<div style="margin-top:16px">${player}</div>` : ''}
-                      <div class="pf-card-foot"><span>Protected by Sentinel</span>${l.hideViews ? '' : `<span>${compact(p.views)} views</span>`}</div>
+                      <div class="pf-card-foot"><span>${p.public === false ? 'Private profile' : 'Protected by Sentinel'}</span>${l.hideViews ? '' : `<span>${compact(p.views)} views</span>`}</div>
                     </div>
                   </article>
                   <span class="pf-tilt-sheen"></span>
@@ -2198,7 +2431,7 @@ requestAnimationFrame(draw);
     root.addEventListener('click', e => {
       const edit = e.target.closest('[data-edit]');
       if (!edit) return;
-      const map = {banner:'profile',avatar:'profile',name:'name',badges:'name',bio:'profile',music:'music'};
+      const map = {banner:'you',avatar:'you',name:'extras',badges:'extras',bio:'you',music:'music'};
       const tab = map[edit.dataset.edit];
       if (tab) activateTab(tab);
     });
@@ -2281,8 +2514,10 @@ requestAnimationFrame(draw);
     fxCleanup = startFx($('.pf-fx-canvas', root), root, l, glowCol);
   }
   function activateTab(name) {
+    const groups = {you:['profile'],style:['presets','card'],background:['background','effects'],music:['music','enter'],extras:['name','colors']};
+    const panes = groups[name] || [];
     $$('.pf-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
-    $$('.pf-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+    $$('.pf-pane').forEach(p => p.classList.toggle('active', panes.includes(p.dataset.pane)));
   }
 
   function startFx(canvas, host, l, accent) {
@@ -2429,6 +2664,7 @@ requestAnimationFrame(draw);
     if (path.startsWith('look.')) activePreset = '';
     syncControls();
     renderPreview(true);
+    save(true);
   }
   function fileToData(file, cb, maxMB = 2) {
     if (!file) return;
@@ -2441,19 +2677,36 @@ requestAnimationFrame(draw);
 
   /* ---------- events ---------- */
   $$('.pf-tab').forEach(tab => tab.addEventListener('click', () => activateTab(tab.dataset.tab)));
+  $$('[data-settings-tab]').forEach(tab => tab.addEventListener('click', () => {
+    const name = tab.dataset.settingsTab;
+    if (!['account','profile'].includes(name)) return;
+    $$('[data-settings-tab]').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+    $('#settings-account').hidden = name !== 'account';
+    $('#settings-profile').hidden = name !== 'profile';
+  }));
+  $$('[data-open-profile]').forEach(button => button.addEventListener('click', () => $('[data-settings-tab="profile"]').click()));
+  $('#settings-view-profile')?.addEventListener('click', () => { $('[data-settings-tab="profile"]').click(); $('#pf-live')?.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block:'center'}); });
+  $('#settings-open-preview')?.addEventListener('click', () => $('#pf-live')?.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block:'center'}));
+  $('#pf-replay')?.addEventListener('click', () => renderPreview(false));
+  $$('.pf-device-switch [data-device]').forEach(button => button.addEventListener('click', () => {
+    $$('.pf-device-switch [data-device]').forEach(item => item.classList.toggle('active', item === button));
+    $('.pf-preview-wrap').classList.toggle('phone-mode', button.dataset.device === 'phone');
+  }));
   $$('.pf-card').forEach(card => card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - r.left}px`);
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   }, {passive:true}));
   ROOT.addEventListener('click', e => {
+    const accent = e.target.closest('[data-profile-accent]');
+    if (accent) { update('profile.accent', accent.dataset.profileAccent); return; }
     const preset = e.target.closest('[data-preset]');
     if (preset) {
       const p = PRESETS.find(x => x.id === preset.dataset.preset);
       if (p) {
         state.look = {...DEFAULTS, ...p.look, bgPos:{...POS}, ...Object.fromEntries(COLOR_KEYS.map(([k]) => [k, p.look[k] || '']))};
         activePreset = p.id;
-        syncControls(); renderPreview(true);
+        syncControls(); renderPreview(true); save(true);
         return;
       }
     }
@@ -2477,7 +2730,7 @@ requestAnimationFrame(draw);
       return;
     }
     const map = {
-      'pf-display':'profile.name','pf-handle-in':'profile.handle','pf-bio':'profile.bio',
+      'pf-display':'profile.name','pf-handle-in':'profile.handle','pf-bio':'profile.bio','pf-profile-accent':'profile.accent',
       'pf-tabTitle':'look.tabTitle','pf-enterText':'look.enterText',
       'pf-music-url':'media.music','pf-music-title':'look.musicTitle','pf-music-artist':'look.musicArtist',
       'pf-banner-x':'profile.bannerPos.x','pf-banner-y':'profile.bannerPos.y','pf-banner-z':'profile.bannerPos.z',
@@ -2490,8 +2743,11 @@ requestAnimationFrame(draw);
       update(map[t.id], t.type === 'range' || t.type === 'number' ? +t.value : t.value);
       return;
     }
+    if (t.id === 'pf-hideViews') { update('look.hideViews', !t.checked); return; }
     if (t.type === 'checkbox' && t.id.startsWith('pf-')) {
       const key = t.id.slice(3);
+      const profileChecks = {public:'profile.public',showActivity:'profile.showActivity',online:'profile.online'};
+      if (profileChecks[key]) { update(profileChecks[key], t.checked); return; }
       if (key in state.look) update('look.' + key, t.checked);
       return;
     }
@@ -2508,7 +2764,7 @@ requestAnimationFrame(draw);
   });
   const clearBtn = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
   clearBtn('#pf-banner-clear', () => update('profile.banner', ''));
-  clearBtn('#pf-avatar-clear', () => update('profile.avatar', ''));
+  clearBtn('#pf-avatar-clear', () => update('profile.avatar', discordAvatarUrl));
   clearBtn('#pf-bg-clear', () => update('media.bgImage', ''));
   clearBtn('#pf-music-clear', () => update('media.music', ''));
   clearBtn('#pf-cover-clear', () => update('media.cover', ''));
@@ -2518,21 +2774,49 @@ requestAnimationFrame(draw);
     state.look = {...DEFAULTS};
     state.media = {bgImage:'',music:'',cover:''};
     activePreset = 'clean';
-    syncControls(); renderPreview(false);
+    syncControls(); renderPreview(false); save(true);
     toast('Reset to defaults');
   });
   clearBtn('#pf-signout', async () => {
     const token = localStorage.getItem('token');
     if (token) await fetch(API + '/logout', {headers:{Authorization:'Bearer ' + token}}).catch(() => {});
     localStorage.removeItem('token');
+    localStorage.removeItem('sentinel:account:v1');
     location.reload();
   });
 
   /* ---------- boot ---------- */
+  const syncAccountCard = user => {
+    if (!user) return;
+    const name = user.global_name || user.username || 'Sentinel user';
+    const discordId = user.discord_id ? String(user.discord_id) : '';
+    const uid = discordId ? discordId.slice(-4) : '—';
+    const avatar = user.avatar && discordId ? `https://cdn.discordapp.com/avatars/${discordId}/${user.avatar}.${String(user.avatar).startsWith('a_') ? 'gif' : 'png'}?size=128` : '';
+    discordAvatarUrl = avatar;
+    ['#settings-account-username','#settings-detail-name','#settings-discord-name','#settings-sidebar-name'].forEach(sel => { const el = $(sel); if (el) el.textContent = name; });
+    ['#settings-account-uid','#settings-profile-uid'].forEach(sel => { const el = $(sel); if (el) el.textContent = uid; });
+    const detail = $('#settings-detail-id'); if (detail) detail.textContent = discordId ? `${discordId.slice(0,8)}…` : '—';
+    ['#settings-account-avatar','#settings-discord-avatar'].forEach(sel => {
+      const img = $(sel), fallback = $(sel === '#settings-account-avatar' ? '#settings-account-fallback' : '#settings-discord-fallback');
+      if (!img || !fallback) return;
+      fallback.textContent = name.slice(0,1).toUpperCase();
+      if (avatar) { img.src = avatar; img.hidden = false; fallback.hidden = true; }
+      else { img.removeAttribute('src'); img.hidden = true; fallback.hidden = false; }
+    });
+    const sideAvatar = $('#settings-sidebar-avatar');
+    if (sideAvatar) {
+      sideAvatar.textContent = avatar ? '' : name.slice(0,1).toUpperCase();
+      sideAvatar.style.backgroundImage = avatar ? `url("${avatar}")` : '';
+      sideAvatar.style.backgroundSize = 'cover';
+      sideAvatar.style.backgroundPosition = 'center';
+    }
+  };
   load();
   buildControls();
+  activateTab('you');
   syncControls();
   renderPreview(false);
+  try { syncAccountCard(JSON.parse(localStorage.getItem('sentinel:account:v1') || 'null')); } catch {}
   (async () => {
     const token = localStorage.getItem('token');
     if (!token) return;
@@ -2541,6 +2825,7 @@ requestAnimationFrame(draw);
       if (!r.ok) return;
       const user = await r.json();
       if (!user) return;
+      syncAccountCard(user);
       $('#pf-signout').hidden = false;
       const savedName = state.profile.name !== freshProfile().name;
       if (!savedName && user.username) state.profile.name = user.username;
