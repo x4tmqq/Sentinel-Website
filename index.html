@@ -282,6 +282,14 @@
   .tb-account-avatar[hidden],.tb-account-avatar img[hidden],.tb-account-avatar span[hidden]{display:none!important}
   .tb-account-avatar img{width:100%;height:100%;object-fit:cover}
   .tb-account-avatar span{position:absolute;inset:0;display:grid;place-items:center}
+  .tb-account-avatar span{position:absolute;inset:0;display:grid;place-items:center}
+  .tb-account-wrap{position:relative;flex:none}
+  .tb-account-wrap[hidden],.tb-account-menu[hidden]{display:none!important}
+  .tb-account-avatar{padding:0;cursor:pointer;appearance:none}
+  .tb-account-avatar:hover,.tb-account-avatar:focus-visible{border-color:#777781;outline:none;box-shadow:0 0 0 3px #ffffff12}
+  .tb-account-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:50;width:190px;padding:7px;border:1px solid #29292f;border-radius:13px;background:#111114;box-shadow:0 18px 48px #000b;display:flex;flex-direction:column;gap:3px}
+  .tb-account-menu a{display:block;padding:10px 12px;border-radius:8px;color:#d4d4da;text-decoration:none;font-size:13px;font-weight:600}
+  .tb-account-menu a:hover,.tb-account-menu a:focus-visible{background:#ffffff10;color:#fff;outline:none}
   .tb-dd>button,.tb-links>a,.tb-end>a,.tb kbd{font-weight:700}
 </style>
   <style>
@@ -383,7 +391,6 @@
   <style>
 #signin,#signin *{box-sizing:border-box}#signin{margin:0;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#09090b;color:#a1a1a9;font:14px/1.6 Geist,system-ui,sans-serif}#signin a{color:inherit;text-decoration:none}#signin .art{position:relative;margin:10px;min-height:calc(100vh - 20px);border:1px solid #1d1d22;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 30px;background:#0d0d10}#signin .art canvas{position:absolute;inset:0;width:100%;height:100%}#signin .row{position:relative;display:flex;justify-content:space-between}#signin .logo{color:#fff;font-weight:700}#signin .mid{position:relative;text-align:center}#signin h2{margin:0;color:#f4f4f5;font-size:clamp(34px,3.8vw,58px);line-height:1.05;letter-spacing:-.04em}#signin h2 em{display:block;font-family:'Instrument Serif',serif;font-weight:400}#signin .form{display:flex;flex-direction:column;align-items:center;padding:24px}#signin .box{width:min(360px,100%);margin:auto}#signin h1{margin:0 0 10px;color:#eee;font-size:34px;letter-spacing:-.04em}#signin .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;margin-top:30px;border-radius:30px;background:#fff;color:#000;font-weight:700}#signin small{display:block;text-align:center;margin-top:8px;color:#6f6f77}#signin #msg{color:#fbbf24;text-align:center;min-height:22px}#signin .legal{font-size:12px}#signin .legal a{color:#ccc}
 @media(max-width:860px){#signin{grid-template-columns:1fr}#signin .art{display:none}#signin .form{min-height:100vh}}#signin .btn{justify-content:flex-start;padding:0 18px}#signin .btn .go{margin-left:auto}#signin .or{display:flex;align-items:center;gap:14px;margin:6px 0 18px;color:#6f6f77;font-size:12px}#signin .or::before,#signin .or::after{content:"";flex:1;height:1px;background:#1f1f24}#signin .lock{position:relative}#signin .lock button{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #222227;border-radius:30px;background:#0f0f12;color:#a1a1a9;font:700 14px Geist,system-ui,sans-serif;cursor:not-allowed;opacity:.6}#signin .lock span{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 4px;white-space:nowrap;padding:6px 12px;border-radius:8px;background:#fff;color:#000;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}#signin .lock:hover span,#signin .lock:focus-within span{opacity:1;translate:-50% 0}#signin .logo{display:flex;align-items:center;gap:9px}#signin #msg{margin:0;min-height:0}#signin .or{margin:18px 0}
-
   </style>
   
 </head>
@@ -400,6 +407,14 @@
     <a class="tb-search" href="#"><svg class="" viewBox="0 0 24 24" width="14" height="14" style="margin-right:-20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>Search <kbd>Ctrl K</kbd></a>
     <a href="https://discord.gg/dyQsQVV8ck" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" style="display:block"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
     <div class="tb-account-avatar" id="tb-account-avatar" role="img" aria-label="Compte connecté" hidden><img id="tb-account-avatar-img" alt=""><span id="tb-account-avatar-fallback">S</span></div>
+    <div class="tb-account-wrap" id="account-menu-wrap" hidden>
+      <button type="button" class="tb-account-avatar" id="tb-account-avatar" aria-label="Compte connecté" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu"><img id="tb-account-avatar-img" alt=""><span id="tb-account-avatar-fallback">S</span></button>
+      <nav class="tb-account-menu" id="account-menu" aria-label="Account menu" role="menu" hidden>
+        <a role="menuitem" href="signin.html">Login</a>
+        <a role="menuitem" href="settings.html">Settings</a>
+        <a role="menuitem" href="index.html">Dashboard</a>
+      </nav>
+    </div>
     <a href="signin.html" id="tb-signin">Sign in</a><a class="tb-start" id="tb-start" href="signin.html">Start free</a>
   </div>
 </div></header>
@@ -459,7 +474,6 @@ fill(['Potassium', 'Volt', 'Wave', 'Delta', 'Velocity']);   // liste de secours
 const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q);
 const stage = $('.stage'), box = stage.firstElementChild;
 new ResizeObserver(() => box.style.transform = `scale(${stage.clientWidth / 1240})`).observe(stage);
-
 // courbe lisse
 const smooth = p => p.reduce((d, [x, y], i) => {
   if (!i) return `M${x},${y}`;
@@ -470,7 +484,6 @@ const sets = { 7: [31,38,34,46,52,49,61,58,73,69,84,92], 30: [44,40,57,51,66,78,
 const factor = { 7: 1, 30: 3.9, 90: 11.2 };
 const nums = [...$$('[data-n]')];
 let vals = sets[7].map(() => 0), shown = nums.map(() => 0), goal = 7, raf;
-
 function paint() {
   const pts = vals.map((v, i) => [46 + i * 78, 180 - v * 1.35]);
   const prev = pts.map(([x, y]) => [x, 180 - (180 - y) * .72]);
@@ -504,7 +517,6 @@ $$('[data-d]').forEach(b => b.onclick = () => {
   $$('[data-d]').forEach(x => x.classList.toggle('on', x === b));
   go(+b.dataset.d);
 });
-
 // flux en direct (exemples)
 const users = ['nova_rix', 'kaito9921', 'mintfox_', 'zed_runner', 'lunar_ash', 'pixl_dan', 'orbit_77', 'vexo_12', 'lumi_kai', 'nightowl77', 'rexxar_', 'pika_dot', 'sora_blox', 'frostbyte9', 'milo_rblx', 'hexa_nova', 'junipr', 'kiwi_zap', 'dr1ft_', 'echo_mira', 'blaze_404', 'cloudy_ren', 'toxin_v', 'yuzu_cat', 'bolt_eli', 'mocha_lee', 'pixel_fox', 'ryu_san', 'neo_bean', 'star_vik', 'glitch_amy', 'koda_x', 'velvet_oz', 'zeph_01', 'lily_qt', 'marlo_gg', 'icy_dex', 'nox_ivy', 'taro_boba', 'ash_runner', 'comet_jay', 'ruby_sky', 'ozzy_dev', 'luna_pop'];
 const scripts = ['Main Hub', 'Auto Farm', 'Blade Assist'];
@@ -587,7 +599,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 <script>
 const c = document.getElementById('c');
 const gl = c.getContext('webgl', { antialias: false });
-
 const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
 const fs = `
 precision highp float;
@@ -595,7 +606,6 @@ uniform vec2 res;
 uniform float t;
 uniform vec2 m;     // souris (lissee)
 uniform float force;
-
 // distance exacte a une courbe de Bezier quadratique
 float bez(vec2 p, vec2 A, vec2 B, vec2 C){
   vec2 a = B-A, b = A-2.*B+C, c = a*2., d = A-p;
@@ -620,16 +630,13 @@ float bez(vec2 p, vec2 A, vec2 B, vec2 C){
   vec2 e = d+(c+b*s.x)*s.x, f = d+(c+b*s.y)*s.y;
   return sqrt(min(dot(e,e), dot(f,f)));
 }
-
 vec2 P;          // pixel courant, repere de la maquette (hauteur = 961)
-
 // les points sont donnes en pixels sur une maquette 1919 x 961
 vec2 at(float x, float y, float s){
   float W = res.x/res.y * 961.;
   return vec2(x/1919.*W, y)
        + vec2(sin(t*.21+s), cos(t*.17+s*1.7)) * 14.;
 }
-
 // w = epaisseur, b = flou, k = intensite
 float line(vec2 A, vec2 B, vec2 C, float w, float b, float k, float s){
   // calcul a petite echelle, et jamais tout a fait droit (evite les accrocs)
@@ -642,7 +649,6 @@ float line(vec2 A, vec2 B, vec2 C, float w, float b, float k, float s){
   float halo = .20*exp(-d/(9.+w*4.+b*2.)) + .05*exp(-d/70.);
   return k*l*(core + halo);
 }
-
 void main(){
   vec2 uv = gl_FragCoord.xy/res;
   P = vec2(uv.x, 1.-uv.y) * vec2(res.x/res.y, 1.) * 961.;
@@ -650,7 +656,6 @@ void main(){
   vec2 q = p - m;
   float pull = force*exp(-dot(q,q)/.05);
   P += vec2(q.x, -q.y) * pull * 260.;
-
   float v = 0.;
   // boucles du haut
   v += line(at(655.,-50.,0.), at(820.,300.,.4), at(970.,-50.,.8), 2.0, .3, 1.0, .2);
@@ -673,7 +678,6 @@ void main(){
   v += line(at(1210.,1020.,10.), at(1650.,460.,10.3), at(1950.,475.,10.6), .7, .4, .40, 4.6);
   v += line(at(1570.,985.,11.), at(1720.,860.,11.3), at(1950.,775.,11.6), 2.2, 1.2, .70, .5);
   v += line(at(1720.,990.,12.), at(1820.,895.,12.2), at(1950.,840.,12.4), 3.5, 3.0, .45, 5.8);
-
   v = 1. - exp(-v*1.15);   // les croisements restent doux
   vec3 col = vec3(.043,.043,.051) + v*vec3(.80,.81,.88);
   col += vec3(.80,.81,.87) * force * .05 * exp(-dot(q,q)/.025);
@@ -681,7 +685,6 @@ void main(){
   col += (n-.5)/255.;
   gl_FragColor = vec4(col, 1.);
 }`;
-
 if (gl) {
   const prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -701,11 +704,9 @@ if (gl) {
   const uRes = gl.getUniformLocation(prog, 'res');
   const uT = gl.getUniformLocation(prog, 't');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const uM = gl.getUniformLocation(prog, 'm');
   const uF = gl.getUniformLocation(prog, 'force');
   let tx = 0, ty = 0, tf = 0, mx = 0, my = 0, mf = 0, last = 0;
-
   function draw(ms) {
     // suivi fluide, independant du nombre d'images par seconde
     const k = 1 - Math.exp(-Math.min(ms - last, 100) / 140);
@@ -1005,7 +1006,6 @@ document.fonts.ready.then(() => {
     return g.appendChild(t);
   });
   whole.replaceWith(g);
-
   let x = -1e4, y = -1e4, raf = 0, last = 0;
   const now_ = letters.map(() => 0);
   const step = now => {
@@ -1054,7 +1054,6 @@ document.fonts.ready.then(() => {
   }, { threshold: .08 });
   els.forEach(el => { el.classList.add('rv'); io.observe(el); });
 })();
-
 // defilement fluide a la molette (le tactile et le clavier restent natifs)
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1088,7 +1087,6 @@ document.fonts.ready.then(() => {
 </script>
 </div>
 <div id="signin">
-
 <section class="art"><canvas id="w" aria-hidden="true"></canvas>
   <div class="row"><a class="logo" href="index.html"><img src="data:image/png;base64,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" alt="" width="24" height="24">Sentinel</a><a href="#">Docs</a></div>
   <div class="mid"><h2>Roblox scripts,<em>protected.</em></h2><p>Keys, bans and live control for every player,<br>behind one loader line.</p></div>
@@ -1109,11 +1107,12 @@ document.fonts.ready.then(() => {
 </div>
 <script>
 (() => {
-
 const API = 'https://gvbhjtwkdmrkrlfkxtsh.supabase.co/functions/v1/auth';
 const ACCOUNT_KEY = 'sentinel:account:v1';
 (async () => {
   const btn = document.getElementById('discord'), msg = document.getElementById('msg');
+  const accountMenuWrap = document.getElementById('account-menu-wrap');
+  const accountMenu = document.getElementById('account-menu');
   const accountAvatar = document.getElementById('tb-account-avatar');
   const accountAvatarImg = document.getElementById('tb-account-avatar-img');
   const accountAvatarFallback = document.getElementById('tb-account-avatar-fallback');
@@ -1139,10 +1138,32 @@ const ACCOUNT_KEY = 'sentinel:account:v1';
       accountAvatarImg.hidden = true;
       accountAvatarFallback.hidden = false;
     }
+    accountMenuWrap.hidden = false;
     accountAvatar.hidden = false;
     signinLink?.setAttribute('hidden', '');
     startLink?.setAttribute('hidden', '');
   };
+  const closeAccountMenu = () => {
+    accountMenu.hidden = true;
+    accountAvatar.setAttribute('aria-expanded', 'false');
+  };
+  accountAvatar.addEventListener('click', () => {
+    const open = accountAvatar.getAttribute('aria-expanded') === 'true';
+    accountAvatar.setAttribute('aria-expanded', String(!open));
+    accountMenu.hidden = open;
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#account-menu-wrap')) closeAccountMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !accountMenu.hidden) {
+      closeAccountMenu();
+      accountAvatar.focus();
+    }
+  });
+  accountMenu.addEventListener('click', e => {
+    if (e.target.closest('a')) closeAccountMenu();
+  });
   const cachedAccount = readCachedAccount();
   const savedToken = localStorage.getItem('token');
   if (savedToken && cachedAccount) {
@@ -1150,7 +1171,6 @@ const ACCOUNT_KEY = 'sentinel:account:v1';
     // Une session déjà enregistrée ne doit jamais rester sur l'écran de connexion.
     if (window.SentinelRouter?.view() === 'signin') window.SentinelRouter.go('home', true);
   }
-
   const hash = new URLSearchParams(location.hash.slice(1));
   const returnedToken = hash.get('token');
   const nonceMatches = hash.get('nonce') && hash.get('nonce') === sessionStorage.getItem('nonce');
@@ -1161,11 +1181,9 @@ const ACCOUNT_KEY = 'sentinel:account:v1';
   const hasAuthResult = !!(returnedToken || hash.get('error'));
   if (hash.get('error') && msg) msg.textContent = 'Sign-in failed, try again.';
   if (hasAuthResult) history.replaceState(null, '', location.pathname + location.search);
-
   let token = localStorage.getItem('token');
   let user = cachedAccount;
   const headers = () => ({ Authorization: 'Bearer ' + token });
-
   btn?.addEventListener('click', async e => {
     e.preventDefault();
     if (token) {
@@ -1178,7 +1196,6 @@ const ACCOUNT_KEY = 'sentinel:account:v1';
     sessionStorage.setItem('nonce', nonce);
     location.href = API + '/login?nonce=' + encodeURIComponent(nonce);
   });
-
   if (!token) return;
   try {
     const r = await fetch(API + '/me', { headers: headers() });
@@ -1186,6 +1203,8 @@ const ACCOUNT_KEY = 'sentinel:account:v1';
       localStorage.removeItem('token');
       localStorage.removeItem(ACCOUNT_KEY);
       if (accountAvatar) accountAvatar.hidden = true;
+      if (accountAvatar) accountAvatar.hidden = true;
+      if (accountMenuWrap) accountMenuWrap.hidden = true;
       signinLink?.removeAttribute('hidden');
       startLink?.removeAttribute('hidden');
       return;
@@ -1227,9 +1246,7 @@ function draw(t) {
   if (!still) requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
-
 })();
 </script>
-
 </body>
 </html>
