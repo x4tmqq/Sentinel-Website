@@ -278,12 +278,19 @@
   .tb .tb-start:hover{color:#000}
   @media (max-width:960px){.tb-links,.tb-search{display:none!important}.tb-end{margin-left:auto}}
   .tb-end{display:flex;align-items:center;gap:18px}
+  .tb-account-avatar{width:34px;height:34px;flex:none;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #34343b;border-radius:50%;background:#202027;color:#fff;font-size:13px;font-weight:700}
+  .tb-account-avatar[hidden]{display:none}
+  .tb-account-avatar img{width:100%;height:100%;object-fit:cover}
+  .tb-account-avatar span{position:absolute;inset:0;display:grid;place-items:center}
+  .tb-account-avatar img:not([src=""])+span{display:none}
   .tb-dd>button,.tb-links>a,.tb-end>a,.tb kbd{font-weight:700}
 </style>
   <style>
-  html[data-view="home"] #signin{display:none!important}
-  html[data-view="signin"] #home{display:none!important}
+  html[data-view="home"] #signin,html[data-view="home"] #profile{display:none!important}
+  html[data-view="signin"] #home,html[data-view="signin"] #profile{display:none!important}
+  html[data-view="profile"] #home,html[data-view="profile"] #signin{display:none!important}
   body.signin-view{background:#09090b;-webkit-user-select:auto;user-select:auto}
+  body.profile-view{background:#08080a;-webkit-user-select:auto;user-select:auto}
   @keyframes sg-view-in{from{opacity:0;transform:translateY(10px) scale(.99);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
   @keyframes sg-view-out{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:translateY(-8px) scale(.99);filter:blur(4px)}}
   @keyframes sg-home-out{from{opacity:1}to{opacity:0}}
@@ -306,6 +313,7 @@
   html[data-view="signin"] #signin .box>:nth-child(7){animation-delay:.50s}
   html[data-view="signin"] #signin .legal{animation:sg-rise .55s cubic-bezier(.2,.7,.2,1) .56s both}
   html[data-view="signin"] #signin.sg-out{animation:sg-view-out .24s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+  html[data-view="profile"] #profile.sg-out{animation:sg-view-out .24s cubic-bezier(.4,0,1,1) both;pointer-events:none}
   html[data-view="home"] #home.sg-out{animation:sg-home-out .22s ease-out both;pointer-events:none}
   html.sg-back #home{animation:sg-home-in .5s ease-out both}
   @media(prefers-reduced-motion:reduce){
@@ -315,34 +323,44 @@
     html[data-view="signin"] #signin .form,
     html[data-view="signin"] #signin .box>*,
     html[data-view="signin"] #signin .legal,
-    html[data-view="signin"] #signin.sg-out,html[data-view="home"] #home.sg-out,html.sg-back #home{animation:none!important}
+    html[data-view="signin"] #signin.sg-out,
+    html[data-view="profile"] #profile,
+    html[data-view="profile"] #profile.sg-out,
+    html[data-view="home"] #home.sg-out,html.sg-back #home{animation:none!important}
   }
   </style>
 <script>
 (() => {
   const titleHome = 'Roblox Scripts, protected.';
   const titleSignin = 'Sign in · Sentinel';
+  const titleProfile = 'Customize profile · Sentinel';
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSignin = () => {
     const h = location.hash.slice(1);
     return h === 'signin' || /(?:^|&)(?:token|error)=/.test(h);
   };
-  let signin = isSignin(), ready = false, timer = 0, backTimer = 0, token = 0;
+  const isProfile = () => {
+    const h = location.hash.slice(1);
+    return h === 'profile' || h === 'settings/profile';
+  };
+  let view = isSignin() ? 'signin' : isProfile() ? 'profile' : 'home', ready = false, timer = 0, backTimer = 0, token = 0;
+  const commit = value => {
+    view = value;
+    document.documentElement.dataset.view = value;
+    document.title = value === 'signin' ? titleSignin : value === 'profile' ? titleProfile : titleHome;
+    if (document.body) {
+      document.body.classList.toggle('signin-view', value === 'signin');
+      document.body.classList.toggle('profile-view', value === 'profile');
+    }
+    clearTimeout(backTimer);
+    document.documentElement.classList.toggle('sg-back', value === 'home' && ready && !reduced());
+    if (value === 'home') backTimer = setTimeout(() => document.documentElement.classList.remove('sg-back'), 550);
+    if (ready) scrollTo(0, 0);
+  };
   const apply = (value, animate) => {
-    const current = document.documentElement.dataset.view === 'signin';
-    if (value === current && ready) return;
-    const commit = () => {
-      signin = value;
-      document.documentElement.dataset.view = value ? 'signin' : 'home';
-      document.title = value ? titleSignin : titleHome;
-      if (document.body) document.body.classList.toggle('signin-view', value);
-      clearTimeout(backTimer);
-      document.documentElement.classList.toggle('sg-back', !value && ready && !reduced());
-      if (!value) backTimer = setTimeout(() => document.documentElement.classList.remove('sg-back'), 550);
-      if (ready) scrollTo(0, 0);
-    };
+    if (value === view && ready) return;
     clearTimeout(timer);
-    const from = document.getElementById(current ? 'signin' : 'home');
+    const from = document.getElementById(view);
     if (from) from.classList.remove('sg-out');
     if (animate && ready && !reduced()) {
       const my = ++token;
@@ -350,24 +368,28 @@
       timer = setTimeout(() => {
         if (my !== token) return;
         if (from) from.classList.remove('sg-out');
-        commit();
+        commit(value);
       }, 230);
     } else {
       token++;
-      commit();
+      commit(value);
     }
   };
-  apply(signin, false);
+  commit(view);
+  window.SentinelRouter = { go: apply, view: () => view };
   addEventListener('DOMContentLoaded', () => {
     ready = true;
-    document.body.classList.toggle('signin-view', signin);
+    document.body.classList.toggle('signin-view', view === 'signin');
+    document.body.classList.toggle('profile-view', view === 'profile');
   });
-  addEventListener('hashchange', () => apply(isSignin(), true));
+  addEventListener('hashchange', () => apply(isSignin() ? 'signin' : isProfile() ? 'profile' : 'home', true));
   addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href="signin.html"],a[href="index.html"]');
+    const a = e.target.closest && e.target.closest('a[href="signin.html"],a[href="index.html"],a[href="profile.html"],a[href="#profile"],a[href="#settings/profile"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const href = a.getAttribute('href');
+    const next = href === 'signin.html' ? 'signin' : href === 'index.html' ? 'home' : 'profile';
     e.preventDefault();
-    apply(a.getAttribute('href') === 'signin.html', true);
+    apply(next, true);
   });
 })();
 </script>
@@ -376,10 +398,305 @@
 @media(max-width:860px){#signin{grid-template-columns:1fr}#signin .art{display:none}#signin .form{min-height:100vh}}#signin .btn{justify-content:flex-start;padding:0 18px}#signin .btn .go{margin-left:auto}#signin .or{display:flex;align-items:center;gap:14px;margin:6px 0 18px;color:#6f6f77;font-size:12px}#signin .or::before,#signin .or::after{content:"";flex:1;height:1px;background:#1f1f24}#signin .lock{position:relative}#signin .lock button{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #222227;border-radius:30px;background:#0f0f12;color:#a1a1a9;font:700 14px Geist,system-ui,sans-serif;cursor:not-allowed;opacity:.6}#signin .lock span{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 4px;white-space:nowrap;padding:6px 12px;border-radius:8px;background:#fff;color:#000;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}#signin .lock:hover span,#signin .lock:focus-within span{opacity:1;translate:-50% 0}#signin .logo{display:flex;align-items:center;gap:9px}#signin #msg{margin:0;min-height:0}#signin .or{margin:18px 0}
 
   </style>
+  <style>
+  /* ============================================================
+     Profile customization — design tokens & components
+     Reproduced from BlackAir Protect (protect.blackair.dev)
+     ============================================================ */
+  :root{
+    --bg:#08080a;--bg-elevated:#0e0e11;--surface:#141417;--surface-hover:#1c1c20;
+    --border:#ffffff13;--border-strong:#ffffff26;--text:#f4f4f5;--text-muted:#a1a1aa;
+    --text-faint:#71717a;--brand:#fff;--brand-hover:#e4e4e7;--accent:#fff;
+    --accent-hover:#e4e4e7;--accent-ink:#000;--pop:#19191c;--success:#4ade80;
+    --warning:#eab308;--danger:#f4616d;--ease-out:cubic-bezier(.16, 1, .3, 1);
+    --ease-slide:cubic-bezier(.32, .72, 0, 1);
+    --shadow-card:inset 0 1px 0 #ffffff09, 0 1px 2px #0000004d;
+    --shadow-pop:inset 0 1px 0 #ffffff0f, 0 2px 4px #0000004d, 0 16px 48px #0000008c
+  }
+  @keyframes pf-card-in{0%{opacity:0;transform:translateY(8px)}}
+  @keyframes pf-view-in{0%{opacity:0;transform:translate(22px)}}
+  @keyframes pf-tab-body-in{0%{opacity:0}}
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pf-rainbow { to { background-position: 200% 50%; } }
+  @keyframes pf-shimmer { 0% { background-position: 150% 50%; } 100% { background-position: -50% 50%; } }
+  @keyframes pf-caret { 50% { opacity: 0; } }
+  @keyframes pf-enter-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pf-breathe { 50% { opacity: .55; } }
+  @keyframes pf-pop { from { opacity: 0; transform: scale(.4) translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pf-ping { 0% { box-shadow: 0 0 0 0 var(--pf-ring, #fff8); opacity: 1; } 100% { box-shadow: 0 0 0 14px transparent; opacity: 1; } }
+  @keyframes pf-neon { 0%, 19%, 21%, 23%, 55%, 57%, 100% { opacity: 1; } 20%, 22%, 56% { opacity: .55; } }
+  /* card entrances */
+  @keyframes pf-in-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pf-in-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes pf-in-zoom { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes pf-in-flip { from { opacity: 0; transform: perspective(900px) rotateX(-55deg) translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes pf-in-blur { from { opacity: 0; filter: blur(18px); transform: scale(1.04); } to { opacity: 1; filter: none; transform: none; } }
+  @keyframes pf-in-bounce { 0% { opacity: 0; transform: translateY(40px) scale(.9); } 60% { opacity: 1; transform: translateY(-8px) scale(1.02); } 80% { transform: translateY(3px); } 100% { transform: none; } }
+  /* card idle */
+  @keyframes pf-float { 50% { transform: translateY(-8px); } }
+  @keyframes pf-swell { 50% { transform: scale(1.015); } }
+  /* background */
+  @keyframes pf-kenburns { from { transform: scale(1.05); } to { transform: scale(1.18) translate(-2%, -2%); } }
+  @keyframes pf-pan { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+  @keyframes pf-hue { to { filter: hue-rotate(360deg); } }
+  @keyframes pf-aurora-a { 0%,100% { transform: translate(-10%, -10%) scale(1); } 50% { transform: translate(15%, 10%) scale(1.25); } }
+  @keyframes pf-aurora-b { 0%,100% { transform: translate(10%, 15%) scale(1.1); } 50% { transform: translate(-15%, -5%) scale(.9); } }
+  /* player */
+  @keyframes pf-bar { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+  .pf-caret::after { content: ""; display: inline-block; width: .08em; height: 1em; margin-left: .06em; vertical-align: -0.12em; background: currentColor; animation: pf-caret 1s steps(1) infinite; }
+  @media (prefers-reduced-motion: reduce) { .pf-anim { animation: none !important; } .pf-caret::after { animation: none; } }
+
+  #profile,#profile *{box-sizing:border-box}
+  #profile{min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #profile.sg-out{animation:sg-view-out .24s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+  html[data-view="profile"] #profile{animation:pf-view-in .5s var(--ease-out) both}
+  body.profile-view{background:#08080a;-webkit-user-select:auto;user-select:auto}
+  #profile button,#profile input,#profile textarea,#profile select{font:inherit;color:inherit}
+  #profile button{cursor:pointer}
+  #profile a{color:inherit;text-decoration:none}
+
+  /* topbar */
+  #profile .pf-top{position:sticky;top:0;z-index:30;height:58px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid var(--border);background:rgba(14,14,17,.86);backdrop-filter:blur(16px)}
+  #profile .pf-top-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.02em}
+  #profile .pf-top-sep{color:var(--text-faint)}
+  #profile .pf-top-title{color:var(--text-muted);font-size:13.5px}
+  #profile .pf-top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  #profile .pf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-weight:500;transition:background-color .2s,border-color .2s,transform .15s var(--ease-out);isolation:isolate;overflow:hidden;position:relative}
+  #profile .pf-btn:hover{background:var(--surface-hover);border-color:#ffffff38}
+  #profile .pf-btn:active{transform:scale(.97)}
+  #profile .pf-btn.primary{background:#fff;color:#000;border-color:#fff;font-weight:600}
+  #profile .pf-btn.primary:hover{background:var(--accent-hover)}
+  #profile .pf-btn.ghost{background:transparent;border-color:transparent;color:var(--text-muted)}
+  #profile .pf-btn.ghost:hover{background:#ffffff0a;color:var(--text)}
+  #profile .pf-btn.danger{color:var(--danger)}
+
+  /* layout */
+  #profile .pf-shell{max-width:1440px;margin:0 auto;padding:26px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:24px;align-items:start}
+  #profile .pf-editor{min-width:0;display:flex;flex-direction:column;gap:18px}
+  #profile .pf-head h1{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:#0000;background:linear-gradient(#fff 0%,#c9c9d0 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
+  #profile .pf-head p{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
+  #profile .pf-tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;border:1px solid var(--border);border-radius:13px;background:var(--surface);scrollbar-width:none}
+  #profile .pf-tabs::-webkit-scrollbar{display:none}
+  #profile .pf-tab{flex:none;height:32px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:var(--text-muted);font-size:13px;font-weight:500;transition:background-color .18s,color .18s}
+  #profile .pf-tab:hover{color:var(--text);background:#ffffff08}
+  #profile .pf-tab[aria-selected="true"]{background:#ffffff14;color:#fff;box-shadow:inset 0 1px 0 #ffffff12}
+  #profile .pf-pane{display:none;animation:pf-tab-body-in .25s var(--ease-out) both}
+  #profile .pf-pane.active{display:flex;flex-direction:column;gap:16px}
+
+  /* cards & controls */
+  #profile .pf-card{background:var(--surface);border:1px solid #ffffff14;border-radius:18px;box-shadow:var(--shadow-card);padding:18px 20px;position:relative;animation:pf-card-in .38s var(--ease-out) backwards}
+  #profile .pf-card:nth-child(2){animation-delay:40ms}
+  #profile .pf-card:nth-child(3){animation-delay:80ms}
+  #profile .pf-card:nth-child(n+4){animation-delay:.12s}
+  #profile .pf-card h2{margin:0 0 2px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+  #profile .pf-card .pf-sub{margin:0 0 16px;font-size:12.5px;color:var(--text-faint)}
+  #profile .pf-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--border)}
+  #profile .pf-row:first-of-type{border-top:0}
+  #profile .pf-row-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+  #profile .pf-row-label b{font-size:13.5px;font-weight:500;color:var(--text)}
+  #profile .pf-row-label small{font-size:12px;color:var(--text-faint)}
+  #profile .pf-field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+  #profile .pf-field label{font-size:12.5px;font-weight:500;color:var(--text-muted)}
+  #profile .pf-input,.pf-textarea,.pf-select{width:100%;background:#ffffff08;border:1px solid var(--border-strong);border-radius:11px;padding:9px 12px;font-size:13.5px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .25s var(--ease-out),background-color .18s}
+  #profile .pf-input:hover,#profile .pf-textarea:hover,#profile .pf-select:hover{background:#ffffff0c}
+  #profile .pf-input:focus,#profile .pf-textarea:focus,#profile .pf-select:focus{border-color:#ffffff42;box-shadow:0 0 0 4px #ffffff0f;background:#ffffff0d}
+  #profile .pf-input::placeholder,#profile .pf-textarea::placeholder{color:var(--text-faint)}
+  #profile .pf-textarea{resize:vertical;min-height:84px;line-height:1.55}
+  #profile .pf-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #profile .pf-hint{font-size:12px;color:var(--text-faint);margin-top:6px}
+
+  /* exact BlackAir switch */
+  #profile .switch{appearance:none;cursor:pointer;background:#2c2c31;border-radius:999px;flex:none;width:32px;height:18px;transition:background-color .18s;position:relative;border:0}
+  #profile .switch:after{content:"";width:14px;height:14px;transition:transform .26s var(--ease-out), width .2s var(--ease-out), background-color .18s;background:#a1a1aa;border-radius:999px;position:absolute;top:2px;left:2px;box-shadow:0 1px 2px #0006}
+  #profile .switch:active:after{width:17px}
+  #profile .switch:checked:active:after{transform:translate(11px)}
+  #profile .switch:checked{background:var(--accent)}
+  #profile .switch:checked:after{background:var(--accent-ink);transform:translate(14px)}
+  #profile .switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* exact BlackAir range */
+  #profile .range{appearance:none;cursor:pointer;background:0 0;height:18px;width:100%;border:0;margin:0}
+  #profile .range:focus-visible{outline:none}
+  #profile .range::-webkit-slider-runnable-track{background:linear-gradient(to right, var(--accent) var(--p), #ffffff1f var(--p));border-radius:999px;height:4px}
+  #profile .range::-webkit-slider-thumb{appearance:none;background:var(--accent);border-radius:999px;width:16px;height:16px;margin-top:-6px;transition:transform .12s;box-shadow:0 0 0 1px #0006,0 2px 6px #00000080}
+  #profile .range:active::-webkit-slider-thumb,#profile .range:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}
+  #profile .range::-moz-range-track{background:#ffffff1f;border-radius:999px;height:4px}
+  #profile .range::-moz-range-progress{background:var(--accent);border-radius:999px;height:4px}
+  #profile .range::-moz-range-thumb{background:var(--accent);border:0;border-radius:999px;width:16px;height:16px}
+  #profile .pf-slider{display:flex;flex-direction:column;gap:5px;min-width:140px}
+  #profile .pf-slider-head{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted)}
+  #profile .pf-slider-head span:last-child{color:var(--text);font-variant-numeric:tabular-nums}
+
+  /* segmented options */
+  #profile .pf-seg{display:flex;flex-wrap:wrap;gap:6px}
+  #profile .pf-seg button{padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:#ffffff06;color:var(--text-muted);font-size:12.5px;font-weight:500;transition:background-color .15s,border-color .15s,color .15s}
+  #profile .pf-seg button:hover{background:#ffffff0e;color:var(--text)}
+  #profile .pf-seg button[aria-pressed="true"]{background:#ffffff;color:#000;border-color:#fff;font-weight:600}
+  #profile .pf-stack{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  #profile .pf-stack:first-of-type{margin-top:0}
+  #profile .pf-block{display:flex;flex-direction:column;gap:8px}
+  #profile .pf-block>label,#profile .pf-block>.pf-block-title{font-size:12.5px;font-weight:500;color:var(--text-muted)}
+
+  /* color control */
+  #profile .pf-color{display:flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid var(--border-strong);border-radius:10px;padding:4px 8px 4px 4px}
+  #profile .pf-color input[type=color]{width:26px;height:26px;border:0;border-radius:7px;padding:0;background:none;cursor:pointer;appearance:none;-webkit-appearance:none}
+  #profile .pf-color input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+  #profile .pf-color input[type=color]::-webkit-color-swatch{border:1px solid #ffffff2e;border-radius:7px}
+  #profile .pf-color input[type=text]{width:76px;background:none;border:0;outline:none;font:12px ui-monospace,Consolas,monospace;color:var(--text)}
+  #profile .pf-color button{border:0;background:none;color:var(--text-faint);font-size:13px;padding:2px 4px}
+  #profile .pf-color button:hover{color:var(--text)}
+  #profile .pf-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+  /* file upload */
+  #profile .pf-upload{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #profile .pf-upload label{cursor:pointer}
+  #profile .pf-upload input[type=file]{display:none}
+
+  /* presets */
+  #profile .pf-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #profile .pf-preset{padding:0;border:1px solid var(--border-strong);border-radius:14px;overflow:hidden;background:var(--surface);text-align:left;transition:border-color .2s,transform .2s var(--ease-out);animation:pf-card-in .38s var(--ease-out) backwards}
+  #profile .pf-preset:hover{border-color:#ffffff4d;transform:translateY(-2px)}
+  #profile .pf-preset[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 1px #fff}
+  #profile .pf-preset-swatch{height:62px;position:relative;overflow:hidden}
+  #profile .pf-preset-swatch i{position:absolute;left:-20%;top:-30%;width:70%;height:90%;border-radius:50%;filter:blur(26px);opacity:.85}
+  #profile .pf-preset-swatch i:last-child{left:auto;top:auto;right:-20%;bottom:-35%}
+  #profile .pf-preset-name{display:block;padding:9px 11px;font-size:13px;font-weight:600;color:var(--text)}
+
+  /* preview pane */
+  #profile .pf-preview-wrap{position:sticky;top:82px;display:flex;flex-direction:column;gap:10px}
+  #profile .pf-preview-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px;font-size:12.5px;color:var(--text-faint)}
+  #profile .pf-preview-head b{color:var(--text-muted);font-weight:500}
+  #profile .pf-showcase{position:relative;height:min(760px,calc(100vh - 128px));min-height:520px;width:100%;overflow:hidden;border:1px solid var(--border-strong);border-radius:16px;background:#08080a;box-shadow:var(--shadow-pop);font-family:Geist,system-ui,sans-serif;color:#fff}
+  #profile .pf-showcase .pf-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+  #profile .pf-showcase .pf-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #profile .pf-showcase .pf-bg-dim{position:absolute;inset:0}
+  #profile .pf-showcase .pf-bg-aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.65}
+  #profile .pf-showcase .pf-fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+  #profile .pf-showcase .pf-scroll{position:relative;z-index:2;height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:28px 24px 20px}
+  #profile .pf-showcase .pf-scroll::-webkit-scrollbar{display:none}
+  #profile .pf-showcase .pf-inner{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  #profile .pf-showcase .pf-enter-screen{position:absolute;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;background:rgba(0,0,0,.7);backdrop-filter:blur(24px)}
+  #profile .pf-showcase .pf-enter-screen span{font-size:18px;font-weight:500;letter-spacing:.2em;text-transform:lowercase;color:#eaeaf0;animation:pf-enter-in 600ms ease both,pf-breathe 2.6s ease-in-out 700ms infinite}
+  #profile .pf-showcase .pf-credit{text-align:center;font-size:12px;color:#ffffff73;margin-top:auto}
+  #profile .pf-showcase .pf-credit a{color:#ffffffb3;text-decoration:underline;text-underline-offset:4px}
+  #profile .pf-showcase .pf-tilt-wrap{position:relative;transform-style:preserve-3d}
+  #profile .pf-showcase .pf-tilt-sheen{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.13),transparent 45%)}
+
+  /* profile card (exact ProfilePageLayout header) */
+  #profile .pf-profile-card{overflow:hidden;border:1px solid;border-radius:16px;--pf-r:15px;background:var(--surface)}
+  #profile .pf-profile-card .pf-banner{position:relative;overflow:hidden;background:rgba(255,255,255,.04);height:144px}
+  #profile .pf-profile-card .pf-banner-mask{position:relative;height:100%;overflow:hidden;mask-image:linear-gradient(to bottom,#000 58%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent);background-size:cover;background-position:center}
+  #profile .pf-profile-card .pf-banner-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;opacity:.55;filter:blur(40px)}
+  #profile .pf-profile-card .pf-banner-accent{position:absolute;inset-inline:0;bottom:0;height:3px}
+  #profile .pf-profile-card .pf-card-body{padding:0 24px 22px}
+  #profile .pf-profile-card .pf-card-top{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:-64px}
+  #profile .pf-profile-card.center .pf-card-top,#profile .pf-profile-card.center .pf-name-row,#profile .pf-profile-card.center .pf-handle,#profile .pf-profile-card.center .pf-bio,#profile .pf-profile-card.center .pf-actions{justify-content:center;text-align:center}
+  #profile .pf-profile-card .pf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+  #profile .pf-profile-card .pf-share{height:34px;padding:0 15px;border-radius:999px;border:1px solid #ffffff26;background:transparent;color:#fff;font-size:12.5px;font-weight:500;transition:background-color .2s}
+  #profile .pf-profile-card .pf-share:hover{background:#ffffff10}
+  #profile .pf-profile-card .pf-avatar-wrap{position:relative;flex:none}
+  #profile .pf-profile-card .pf-avatar-fx{position:absolute;inset:-5px;border-radius:999px;pointer-events:none}
+  #profile .pf-profile-card .pf-avatar-square .pf-avatar-fx,#profile .pf-profile-card .pf-avatar-square .pf-avatar-inner{border-radius:28%}
+  #profile .pf-profile-card .pf-avatar-inner{position:relative;height:100%;width:100%;overflow:hidden;border-radius:999px;border:4px solid var(--surface);background:var(--surface-hover)}
+  #profile .pf-profile-card .pf-avatar-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #profile .pf-profile-card .pf-avatar-letter{display:grid;place-items:center;width:100%;height:100%;font-size:30px;font-weight:600}
+  #profile .pf-profile-card .pf-name-row{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  #profile .pf-profile-card .pf-name{margin:0;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.02em;word-break:break-word}
+  #profile .pf-profile-card .pf-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  #profile .pf-profile-card .pf-badge{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;outline:none;transition:transform .15s}
+  #profile .pf-profile-card .pf-badge:hover,#profile .pf-profile-card .pf-badge:focus-visible{transform:translateY(-2px)}
+  #profile .pf-profile-card .pf-badge svg{display:block}
+  #profile .pf-profile-card .pf-badge-tip{pointer-events:none;position:absolute;bottom:calc(100% + 7px);left:50%;transform:translate(-50%,4px);width:max-content;max-width:220px;padding:7px 10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--pop);box-shadow:var(--shadow-pop);text-align:left;opacity:0;transition:opacity .15s,transform .15s;z-index:20}
+  #profile .pf-profile-card .pf-badge:hover .pf-badge-tip,#profile .pf-profile-card .pf-badge:focus-visible .pf-badge-tip{opacity:1;transform:translate(-50%,0)}
+  #profile .pf-profile-card .pf-badge-tip b{display:block;font-size:12px;font-weight:500}
+  #profile .pf-profile-card .pf-badge-tip span{display:block;font-size:11.5px;color:var(--text-muted)}
+  #profile .pf-profile-card .pf-handle{margin:5px 0 0;font-size:12.5px;color:#ffffff80;display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+  #profile .pf-profile-card .pf-handle .pf-dot{color:#ffffff40}
+  #profile .pf-profile-card .pf-handle .pf-online{color:var(--success);display:inline-flex;align-items:center;gap:5px}
+  #profile .pf-profile-card .pf-online i{width:6px;height:6px;border-radius:50%;background:var(--success)}
+  #profile .pf-profile-card .pf-bio{margin:12px 0 0;max-width:640px;white-space:pre-line;word-break:break-word;font-size:14px;line-height:1.6;color:#ffffffb3}
+  #profile .pf-profile-card .pf-stats{margin:18px 0 0;padding-top:14px;border-top:1px solid;display:flex;flex-wrap:wrap;gap:22px}
+  #profile .pf-profile-card .pf-stats dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  #profile .pf-profile-card .pf-stats dt{font-size:12.5px;color:#ffffff80}
+  #profile .pf-profile-card .pf-player-foot{margin-top:16px;border-top:1px solid #ffffff1a;padding-top:14px}
+  #profile .pf-profile-card .pf-card-foot{margin-top:16px;border-top:1px solid var(--border);padding-top:12px;font-size:12px;color:var(--text-faint);display:flex;gap:12px;flex-wrap:wrap}
+
+  /* exact BlackAir music player */
+  #profile .pf-player{color:#fff}
+  #profile .pf-player-mini{display:flex;align-items:center;gap:8px;height:36px;max-width:100%;border-radius:999px;border:1px solid #ffffff26;background:#0000004d;padding:0 4px}
+  #profile .pf-player-cover{position:relative;display:block;flex:none;overflow:hidden;border-radius:8px;background:#ffffff1a}
+  #profile .pf-player-cover img{width:100%;height:100%;object-fit:cover}
+  #profile .pf-player-cover .pf-cover-empty{display:grid;place-items:center;width:100%;height:100%;color:#ffffff80}
+  #profile .pf-player-title{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:500}
+  #profile .pf-player-bars{display:flex;align-items:end;gap:2px;height:12px;flex:none}
+  #profile .pf-player-bars i{display:block;width:2.5px;height:100%;border-radius:999px;transform-origin:bottom;animation:pf-bar .75s ease-in-out infinite}
+  #profile .pf-player-bars i:nth-child(2){animation-delay:.12s}
+  #profile .pf-player-bars i:nth-child(3){animation-delay:.24s}
+  #profile .pf-play-btn{display:grid;place-items:center;flex:none;border:0;border-radius:8px;background:#fff;color:#000;transition:transform .15s}
+  #profile .pf-play-btn:active{transform:scale(.95)}
+  #profile .pf-player-card{display:flex;flex-direction:column;gap:4px}
+  #profile .pf-player-main{display:flex;align-items:center;gap:12px}
+  #profile .pf-player-meta{min-width:0;flex:1}
+  #profile .pf-player-meta .pf-t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+  #profile .pf-player-meta .pf-a{margin-top:2px;font-size:12.5px;color:#ffffff8c}
+  #profile .pf-player-seek{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+  #profile .pf-player-time{width:34px;text-align:right;font-size:11.5px;color:#ffffff73;font-variant-numeric:tabular-nums}
+  #profile .pf-player-ctrls{display:flex;align-items:center;gap:6px;flex:none}
+  #profile .pf-icon-btn{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:#ffffff99;transition:background-color .18s,color .18s}
+  #profile .pf-icon-btn:hover{background:#ffffff12;color:#fff}
+  #profile .pf-player-slider{position:relative;width:78px;height:20px;display:flex;align-items:center}
+  #profile .pf-player-slider input{width:100%;margin:0;appearance:none;background:#ffffff26;height:4px;border-radius:999px;outline:none;cursor:pointer}
+  #profile .pf-player-slider input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
+
+  /* exact BlackAir editor affordances */
+  #profile .pf-pick [data-edit]{cursor:pointer;position:relative}
+  #profile .pf-pick [data-edit]:after{content:"";opacity:0;pointer-events:none;background:#ffffff0d;border-radius:10px;transition:opacity .14s;position:absolute;inset:-5px -8px;box-shadow:inset 0 0 0 1.5px #fff9}
+  #profile .pf-pick [data-edit=avatar]:after{background:0 0;border-radius:28%;inset:-4px}
+  #profile .pf-pick [data-edit=avatar][data-round]:after{border-radius:999px}
+  #profile .pf-pick [data-edit=badges]:after{inset:-3px -5px}
+  #profile .pf-pick [data-edit=banner]:after{border-radius:var(--pf-r,0) var(--pf-r,0) 0 0;inset:0}
+  #profile .pf-pick [data-edit=music]:after{border-radius:0 0 var(--pf-r,0) var(--pf-r,0);inset:0}
+  @media (hover:hover){#profile .pf-pick [data-edit]:hover:not(:has([data-edit]:hover)):after{opacity:1}}
+  #profile .ed-row{transition:background-color .5s}
+  #profile .ed-row[data-hit]{background-color:#ffffff12;transition-duration:.12s}
+  #profile .theme-card{transition:border-color .2s,background-color .2s}
+  #profile .theme-card[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent)}
+  #profile dialog.sheet{border:0;border-left:1px solid var(--border-strong);width:min(500px,100vw);max-width:100vw;height:100dvh;max-height:none;color:var(--text);transition:transform .34s var(--ease-slide),overlay .34s allow-discrete,display .34s allow-discrete;background:#111114;margin:0 0 0 auto;padding:0;transform:translate(100%);box-shadow:-24px 0 64px #0000008c}
+  #profile dialog.sheet[open]{transform:none}
+  #profile dialog.sheet::backdrop{background:#00000073}
+
+  /* toast */
+  #profile .pf-toast{position:fixed;bottom:22px;right:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:14px;border:1px solid var(--border-strong);background:var(--pop);color:var(--text);font-size:13.5px;box-shadow:var(--shadow-pop);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease-out)}
+  #profile .pf-toast.show{opacity:1;transform:none}
+  #profile .pf-toast.error b{color:var(--danger)}
+  #profile .pf-toast b{color:var(--success)}
+  #profile .pf-editor .pf-card:before{content:"";border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),#ffffff57,transparent 70%);-webkit-mask-composite:xor;-webkit-mask-source-type:auto,auto;padding:1px;transition:opacity .3s;position:absolute;inset:-1px;-webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-composite:exclude}
+  #profile .pf-editor .pf-card:hover:before{opacity:1}
+
+  @media(max-width:1080px){
+    #profile .pf-shell{grid-template-columns:1fr}
+    #profile .pf-preview-wrap{position:relative;top:0;order:-1}
+    #profile .pf-showcase{height:600px}
+  }
+  @media(max-width:600px){
+    #profile .pf-top{padding:0 14px;gap:8px}
+    #profile .pf-top-title{display:none}
+    #profile .pf-shell{padding:18px 14px 48px}
+    #profile .pf-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #profile .pf-color-grid,#profile .pf-grid2{grid-template-columns:1fr}
+    #profile .pf-row{flex-wrap:wrap}
+    #profile .pf-player-seek{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html[data-view="profile"] #profile,#profile .pf-card,#profile .pf-preset,#profile .pf-pane{animation:none!important}
+  }
+
+  </style>
 </head>
 <body>
 <div id="home">
 <header class="tb"><div class="tb-in">
+    <a class="tb-account-avatar" id="tb-account-avatar" href="profile.html" aria-label="Mon profil" hidden><img id="tb-account-avatar-img" alt=""><span id="tb-account-avatar-fallback">S</span></a>
   <a class="tb-logo" href="#"><i class="slogo" aria-hidden="true"></i>Sentinel</a>
   <nav class="tb-links" aria-label="Main">
     <div class="tb-dd"><button type="button">Product</button><div class="tb-menu"><a href="#">Key system</a><a href="#">Obfuscator</a><a href="#">Whitelist</a></div></div>
@@ -389,7 +706,7 @@
   <div class="tb-end">
     <a class="tb-search" href="#"><svg class="" viewBox="0 0 24 24" width="14" height="14" style="margin-right:-20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>Search <kbd>Ctrl K</kbd></a>
     <a href="https://discord.gg/dyQsQVV8ck" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" style="display:block"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-    <a href="signin.html">Sign in</a><a class="tb-start" href="signin.html">Start free</a>
+    <a href="signin.html" id="tb-signin">Sign in</a><a class="tb-start" id="tb-start" href="signin.html">Start free</a>
   </div>
 </div></header>
 <canvas id="c" aria-hidden="true"></canvas>
@@ -1100,40 +1417,104 @@ document.fonts.ready.then(() => {
 (() => {
 
 const API = 'https://gvbhjtwkdmrkrlfkxtsh.supabase.co/functions/v1/auth';
+const ACCOUNT_KEY = 'sentinel:account:v1';
 (async () => {
   const btn = document.getElementById('discord'), msg = document.getElementById('msg');
+  const accountAvatar = document.getElementById('tb-account-avatar');
+  const accountAvatarImg = document.getElementById('tb-account-avatar-img');
+  const accountAvatarFallback = document.getElementById('tb-account-avatar-fallback');
+  const signinLink = document.getElementById('tb-signin');
+  const startLink = document.getElementById('tb-start');
+  const readCachedAccount = () => {
+    try { return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null'); }
+    catch { return null; }
+  };
+  const showAccount = account => {
+    if (!accountAvatar || !account) return;
+    const name = account.username || account.global_name || 'Sentinel';
+    accountAvatarFallback.textContent = name.slice(0, 1).toUpperCase();
+    if (account.avatar && account.discord_id) {
+      const ext = String(account.avatar).startsWith('a_') ? 'gif' : 'png';
+      accountAvatarImg.src = `https://cdn.discordapp.com/avatars/${account.discord_id}/${account.avatar}.${ext}?size=128`;
+      accountAvatarImg.hidden = false;
+      accountAvatarFallback.hidden = true;
+    } else {
+      accountAvatarImg.removeAttribute('src');
+      accountAvatarImg.hidden = true;
+      accountAvatarFallback.hidden = false;
+    }
+    accountAvatar.hidden = false;
+    signinLink?.setAttribute('hidden', '');
+    startLink?.setAttribute('hidden', '');
+  };
+  const cachedAccount = readCachedAccount();
+  const savedToken = localStorage.getItem('token');
+  if (savedToken && cachedAccount) {
+    showAccount(cachedAccount);
+    // Une session déjà enregistrée ne doit jamais rester sur l'écran de connexion.
+    if (window.SentinelRouter?.view() === 'signin') window.SentinelRouter.go('home', true);
+  }
+
   const hash = new URLSearchParams(location.hash.slice(1));
-  if (hash.get('token') && hash.get('nonce') === sessionStorage.getItem('nonce'))
-    localStorage.setItem('token', hash.get('token'));
-  if (hash.get('error')) msg.textContent = 'Sign-in failed, try again.';
-  history.replaceState(null, '', location.pathname);
+  const returnedToken = hash.get('token');
+  const nonceMatches = hash.get('nonce') && hash.get('nonce') === sessionStorage.getItem('nonce');
+  if (returnedToken && nonceMatches) {
+    localStorage.setItem('token', returnedToken);
+    sessionStorage.removeItem('nonce');
+  }
+  const hasAuthResult = !!(returnedToken || hash.get('error'));
+  if (hash.get('error') && msg) msg.textContent = 'Sign-in failed, try again.';
+  if (hasAuthResult) history.replaceState(null, '', location.pathname + location.search);
 
-  const token = localStorage.getItem('token');
-  const headers = { Authorization: 'Bearer ' + token };
-  let user = null;
+  let token = localStorage.getItem('token');
+  let user = cachedAccount;
+  const headers = () => ({ Authorization: 'Bearer ' + token });
 
-  btn.addEventListener('click', async e => {
+  btn?.addEventListener('click', async e => {
     e.preventDefault();
-    if (user) {
-      await fetch(API + '/logout', { headers });
+    if (token) {
+      await fetch(API + '/logout', { headers: headers() }).catch(() => {});
       localStorage.removeItem('token');
+      localStorage.removeItem(ACCOUNT_KEY);
       return location.reload();
     }
     const nonce = crypto.randomUUID();
     sessionStorage.setItem('nonce', nonce);
-    location.href = API + '/login?nonce=' + nonce;
+    location.href = API + '/login?nonce=' + encodeURIComponent(nonce);
   });
 
   if (!token) return;
   try {
-    const r = await fetch(API + '/me', { headers });
-    if (!r.ok) return;
+    const r = await fetch(API + '/me', { headers: headers() });
+    if (r.status === 401 || r.status === 403) {
+      localStorage.removeItem('token');
+      localStorage.removeItem(ACCOUNT_KEY);
+      if (accountAvatar) accountAvatar.hidden = true;
+      signinLink?.removeAttribute('hidden');
+      startLink?.removeAttribute('hidden');
+      return;
+    }
+    if (!r.ok) {
+      if (user) showAccount(user);
+      return;
+    }
     user = await r.json();
-    document.querySelector('#signin h1').textContent = "You're signed in";
-    msg.textContent = 'Connected as ' + user.username;
-    btn.lastChild.previousSibling.textContent = 'Sign out';
+    if (!user) return;
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify(user));
+    showAccount(user);
+    if (btn) {
+      document.querySelector('#signin h1').textContent = "You're signed in";
+      if (msg) msg.textContent = 'Connected as ' + (user.username || 'Sentinel');
+      btn.lastChild.previousSibling.textContent = 'Sign out';
+    }
+    // Après le retour OAuth et la validation du compte, ouvrir la personnalisation du profil.
+    if (window.SentinelRouter?.view() === 'signin') {
+      window.SentinelRouter.go('profile', true);
+    }
   } catch (e) {
-    msg.textContent = 'Server unreachable, try again.';
+    // Le cache local garde l'avatar visible si l'API est momentanément indisponible.
+    if (user) showAccount(user);
+    if (msg) msg.textContent = 'Server unreachable, try again.';
   }
 })();
 const c = document.getElementById('w'), g = c.getContext('2d');
@@ -1154,6 +1535,984 @@ function draw(t) {
 requestAnimationFrame(draw);
 
 })();
+</script>
+<div id="profile">
+  <header class="pf-top">
+    <a class="pf-top-brand" href="index.html"><i class="slogo" aria-hidden="true"></i>Sentinel</a>
+    <span class="pf-top-sep">/</span>
+    <span class="pf-top-title">Profile customization</span>
+    <div class="pf-top-actions">
+      <button type="button" class="pf-btn ghost" id="pf-reset">Reset</button>
+      <button type="button" class="pf-btn" id="pf-signout" hidden>Sign out</button>
+      <button type="button" class="pf-btn primary" id="pf-save">Save changes</button>
+    </div>
+  </header>
+
+  <div class="pf-shell">
+    <div class="pf-editor">
+      <div class="pf-head">
+        <h1>Customize your profile</h1>
+        <p>Make your card yours — themes, effects, colors, music and every little detail, live.</p>
+      </div>
+
+      <div class="pf-tabs" role="tablist" aria-label="Customization sections">
+        <button class="pf-tab" role="tab" aria-selected="true" data-tab="presets">Presets</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="profile">Profile</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="background">Background</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="card">Card</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="effects">Effects</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="name">Name &amp; badges</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="music">Music</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="enter">Enter screen</button>
+        <button class="pf-tab" role="tab" aria-selected="false" data-tab="colors">Colors</button>
+      </div>
+
+      <div class="pf-pane active" data-pane="presets">
+        <div class="pf-card">
+          <h2>Themes</h2>
+          <p class="pf-sub">One click applies a complete look. Fine-tune anything afterwards.</p>
+          <div class="pf-presets" id="pf-presets"></div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="profile">
+        <div class="pf-card">
+          <h2>Identity</h2>
+          <p class="pf-sub">Shown on your card and public profile.</p>
+          <div class="pf-field"><label for="pf-display">Display name</label><input class="pf-input" id="pf-display" maxlength="32" placeholder="Your name"></div>
+          <div class="pf-field"><label for="pf-handle-in">Handle</label><input class="pf-input" id="pf-handle-in" maxlength="32" placeholder="username"></div>
+          <div class="pf-field"><label for="pf-bio">Bio</label><textarea class="pf-textarea" id="pf-bio" maxlength="300" placeholder="Tell people what you build…"></textarea></div>
+          <div class="pf-grid2" style="margin-top:12px">
+            <div class="pf-row"><span class="pf-row-label"><b>Typewriter bio</b><small>Animate bio text</small></span><input class="switch" type="checkbox" id="pf-bioType"></div>
+            <div class="pf-row"><span class="pf-row-label"><b>Hide view count</b><small>Keep views private</small></span><input class="switch" type="checkbox" id="pf-hideViews"></div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <h2>Banner &amp; avatar</h2>
+          <p class="pf-sub">Upload your own images, or keep your Discord avatar. Max 2 MB each.</p>
+          <div class="pf-upload">
+            <label class="pf-btn"><span>Upload banner</span><input type="file" id="pf-banner-file" accept="image/*"></label>
+            <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
+            <label class="pf-btn"><span>Upload avatar</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
+            <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
+          </div>
+          <div class="pf-grid2" style="margin-top:16px">
+            <div class="pf-block"><span class="pf-block-title">Banner position X</span><input class="range" type="range" min="0" max="100" id="pf-banner-x"></div>
+            <div class="pf-block"><span class="pf-block-title">Banner position Y</span><input class="range" type="range" min="0" max="100" id="pf-banner-y"></div>
+            <div class="pf-block"><span class="pf-block-title">Banner zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-banner-z"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar position X</span><input class="range" type="range" min="0" max="100" id="pf-avatar-x"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar position Y</span><input class="range" type="range" min="0" max="100" id="pf-avatar-y"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-avatar-z"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="background">
+        <div class="pf-card">
+          <h2>Background</h2>
+          <p class="pf-sub">Behind your card, across the whole profile.</p>
+          <div class="pf-stack">
+            <div class="pf-block"><span class="pf-block-title">Type</span><div class="pf-seg" data-look="bg"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><label>Main color</label><div class="pf-color" data-color="bgColor"></div></div>
+              <div class="pf-block"><label>Second color</label><div class="pf-color" data-color="bgColor2"></div></div>
+            </div>
+            <div class="pf-upload"><label class="pf-btn"><span>Upload background image</span><input type="file" id="pf-bg-file" accept="image/*"></label><button type="button" class="pf-btn ghost" id="pf-bg-clear">Remove</button></div>
+            <div class="pf-block"><span class="pf-block-title">Background motion</span><div class="pf-seg" data-look="bgMotion"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><span class="pf-block-title">Position X</span><input class="range" type="range" min="0" max="100" id="pf-bgpos-x"></div>
+              <div class="pf-block"><span class="pf-block-title">Position Y</span><input class="range" type="range" min="0" max="100" id="pf-bgpos-y"></div>
+              <div class="pf-block"><span class="pf-block-title">Zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-bgpos-z"></div>
+            </div>
+            <div class="pf-grid2">
+              <div class="pf-block"><span class="pf-block-title">Dim <em id="pf-dim-v"></em></span><input class="range" type="range" min="0" max="100" id="pf-dim"></div>
+              <div class="pf-block"><span class="pf-block-title">Blur <em id="pf-blur-v"></em></span><input class="range" type="range" min="0" max="30" id="pf-blur"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="card">
+        <div class="pf-card">
+          <h2>Card &amp; layout</h2>
+          <p class="pf-sub">Shape, surface and entrance of your profile card.</p>
+          <div class="pf-stack">
+            <div class="pf-block"><span class="pf-block-title">Layout</span><div class="pf-seg" data-look="layout"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Surface</span><div class="pf-seg" data-look="card"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><label>Card color</label><div class="pf-color" data-color="cardColor"></div></div>
+              <div class="pf-block"><label>Card border</label><div class="pf-color" data-color="cardBorder"></div></div>
+            </div>
+            <div class="pf-block"><span class="pf-block-title">Opacity <em id="pf-cardAlpha-v"></em></span><input class="range" type="range" min="10" max="100" id="pf-cardAlpha"></div>
+            <div class="pf-block"><span class="pf-block-title">Corner radius <em id="pf-radius-v"></em></span><input class="range" type="range" min="0" max="32" id="pf-radius"></div>
+            <div class="pf-grid2">
+              <div class="pf-row"><span class="pf-row-label"><b>3D tilt</b><small>Follows your cursor</small></span><input class="switch" type="checkbox" id="pf-tilt"></div>
+              <div class="pf-row"><span class="pf-row-label"><b>Outer glow</b><small>Soft accent halo</small></span><input class="switch" type="checkbox" id="pf-glow"></div>
+            </div>
+            <div class="pf-block"><span class="pf-block-title">Entrance</span><div class="pf-seg" data-look="entrance"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Idle motion</span><div class="pf-seg" data-look="idle"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Font</span><div class="pf-seg" data-look="font"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Alignment</span><div class="pf-seg" data-look="align"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Banner size</span><div class="pf-seg" data-look="bannerSize"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar shape</span><div class="pf-seg" data-look="avatarShape"></div></div>
+            <div class="pf-block"><span class="pf-block-title">Card columns</span><div class="pf-seg" data-look="cols"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="effects">
+        <div class="pf-card">
+          <h2>Particles &amp; cursor</h2>
+          <p class="pf-sub">Animated canvas effects, tuned to your density and colors.</p>
+          <div class="pf-stack">
+            <div class="pf-block"><span class="pf-block-title">Particle effect</span><div class="pf-seg" data-look="effect"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><span class="pf-block-title">Density <em id="pf-density-v"></em></span><input class="range" type="range" min="20" max="200" id="pf-density"></div>
+              <div class="pf-block"><label>Effect color</label><div class="pf-color" data-color="effectColor"></div></div>
+            </div>
+            <div class="pf-block"><span class="pf-block-title">Cursor effect</span><div class="pf-seg" data-look="cursor"></div></div>
+            <div class="pf-block"><label>Cursor color</label><div class="pf-color" data-color="cursorColor"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="name">
+        <div class="pf-card">
+          <h2>Name &amp; badges</h2>
+          <p class="pf-sub">Text effects for your display name and badge presentation.</p>
+          <div class="pf-stack">
+            <div class="pf-block"><span class="pf-block-title">Name effect</span><div class="pf-seg" data-look="nameFx"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><label>Name color</label><div class="pf-color" data-color="nameColor"></div></div>
+              <div class="pf-block"><label>Accent / glow</label><div class="pf-color" data-color="glowColor"></div></div>
+            </div>
+            <div class="pf-block"><span class="pf-block-title">Badge style</span><div class="pf-seg" data-look="badgeStyle"></div></div>
+            <div class="pf-block"><label>Badge color</label><div class="pf-color" data-color="badgeColor"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-row"><span class="pf-row-label"><b>Animated tab title</b><small>Type your title in the browser tab</small></span><input class="switch" type="checkbox" id="pf-tabType"></div>
+            </div>
+            <div class="pf-field"><label for="pf-tabTitle">Tab title</label><input class="pf-input" id="pf-tabTitle" maxlength="80" placeholder="Sentinel · My profile"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="music">
+        <div class="pf-card">
+          <h2>Music player</h2>
+          <p class="pf-sub">Add a soundtrack to your profile (MP3 / OGG / WAV, max 2 MB for uploads).</p>
+          <div class="pf-stack">
+            <div class="pf-field"><label for="pf-music-url">Music URL</label><input class="pf-input" id="pf-music-url" placeholder="https://…/track.mp3"></div>
+            <div class="pf-upload"><label class="pf-btn"><span>Upload audio</span><input type="file" id="pf-music-file" accept="audio/*"></label><button type="button" class="pf-btn ghost" id="pf-music-clear">Remove</button></div>
+            <div class="pf-grid2">
+              <div class="pf-field"><label for="pf-music-title">Title</label><input class="pf-input" id="pf-music-title" maxlength="60" placeholder="Untitled"></div>
+              <div class="pf-field"><label for="pf-music-artist">Artist</label><input class="pf-input" id="pf-music-artist" maxlength="60" placeholder="Artist"></div>
+            </div>
+            <div class="pf-upload"><label class="pf-btn"><span>Upload cover</span><input type="file" id="pf-cover-file" accept="image/*"></label><button type="button" class="pf-btn ghost" id="pf-cover-clear">Remove</button></div>
+            <div class="pf-block"><span class="pf-block-title">Player style</span><div class="pf-seg" data-look="player"></div></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><span class="pf-block-title">Volume <em id="pf-volume-v"></em></span><input class="range" type="range" min="0" max="100" id="pf-volume"></div>
+              <div class="pf-block"><label>Player bar color</label><div class="pf-color" data-color="barColor"></div></div>
+            </div>
+            <div class="pf-grid2">
+              <div class="pf-row"><span class="pf-row-label"><b>Animated bars</b><small>Show playing indicator</small></span><input class="switch" type="checkbox" id="pf-bars"></div>
+              <div class="pf-row"><span class="pf-row-label"><b>Loop</b><small>Repeat the track</small></span><input class="switch" type="checkbox" id="pf-loop"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="enter">
+        <div class="pf-card">
+          <h2>Enter screen</h2>
+          <p class="pf-sub">A curtain visitors click through to enter your profile.</p>
+          <div class="pf-stack">
+            <div class="pf-row"><span class="pf-row-label"><b>Enable enter screen</b><small>Show an intro curtain</small></span><input class="switch" type="checkbox" id="pf-enter"></div>
+            <div class="pf-field"><label for="pf-enterText">Enter text</label><input class="pf-input" id="pf-enterText" maxlength="60" placeholder="click to enter"></div>
+            <div class="pf-grid2">
+              <div class="pf-block"><label>Text color</label><div class="pf-color" data-color="enterColor"></div></div>
+              <div class="pf-block"><label>Curtain tint</label><div class="pf-color" data-color="enterBg"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-pane" data-pane="colors">
+        <div class="pf-card">
+          <h2>All colors</h2>
+          <p class="pf-sub">Every accent used across your card, effects and player. Leave empty to use defaults.</p>
+          <div class="pf-color-grid" id="pf-color-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-preview-wrap">
+      <div class="pf-preview-head"><b>Live preview</b><span>Updates as you edit</span></div>
+      <div class="pf-showcase" id="pf-live"></div>
+    </div>
+  </div>
+
+  <div class="pf-toast" id="pf-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const ROOT = document.getElementById('profile');
+  if (!ROOT) return;
+  const $ = (s, r = ROOT) => r.querySelector(s);
+  const $$ = (s, r = ROOT) => [...r.querySelectorAll(s)];
+  const API = 'https://gvbhjtwkdmrkrlfkxtsh.supabase.co/functions/v1/auth';
+  const KEY = 'sentinel:profile:v1';
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const COLOR_KEYS = [
+    ['cardColor','Card'],['cardBorder','Card border'],['nameColor','Name'],['textColor','Bio'],
+    ['subColor','Handle and info'],['badgeColor','Badges'],['glowColor','Glow'],['effectColor','Effect'],
+    ['cursorColor','Mouse effect'],['playerColor','Player'],['barColor','Player bar'],
+    ['enterColor','Enter text'],['enterBg','Enter screen']
+  ];
+  const COLOR_DEFAULTS = Object.fromEntries(COLOR_KEYS.map(([k]) => [k, '']));
+  const POS = { x: 50, y: 50, z: 1 };
+  const DEFAULTS = {
+    layout:'page',bannerSize:'medium',avatarShape:'circle',align:'left',font:'sans',cols:3,
+    bg:'plain',bgColor:'#0b0b0e',bgColor2:'#2a1650',bgMotion:'none',bgPos:{...POS},
+    dim:40,blur:0,effect:'none',density:100,card:'solid',cardAlpha:100,radius:16,
+    tilt:false,glow:false,entrance:'rise',idle:'none',avatarFx:'none',nameFx:'none',
+    bioType:false,badgeStyle:'plain',hideBadges:[],cursor:'default',enter:false,
+    enterText:'click to enter',musicTitle:'',musicArtist:'',volume:50,player:'card',
+    bars:true,loop:true,tabTitle:'',tabType:false,hideViews:false,...COLOR_DEFAULTS
+  };
+  const PRESETS = [
+    {id:'clean',name:'Clean',look:{...COLOR_DEFAULTS,bg:'plain',bgMotion:'none',effect:'none',card:'solid',cardAlpha:100,tilt:false,glow:false,nameFx:'none',cursor:'default',entrance:'rise',idle:'none',avatarFx:'none',badgeStyle:'plain'}},
+    {id:'night',name:'Night sky',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#05060f',bgColor2:'#1b2a5c',dim:20,effect:'stars',card:'glass',cardAlpha:100,tilt:true,glow:true,glowColor:'#6d8cff',nameFx:'glow',cursor:'sparkle',entrance:'zoom',idle:'float',avatarFx:'ring',badgeStyle:'glow'}},
+    {id:'winter',name:'Winter',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#0d1520',bgColor2:'#3a5876',dim:25,effect:'snow',card:'glass',cardAlpha:100,tilt:true,nameFx:'shimmer',entrance:'blur',idle:'none',avatarFx:'none',badgeStyle:'color',subColor:'#a5c8ea'}},
+    {id:'storm',name:'Rain',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#07090c',bgColor2:'#26313d',dim:35,effect:'rain',card:'glass',cardAlpha:100,tilt:true,nameFx:'none',cursor:'trail',entrance:'fade',idle:'none',avatarFx:'none',badgeStyle:'plain'}},
+    {id:'neon',name:'Neon',look:{...COLOR_DEFAULTS,bg:'aurora',bgColor:'#0a0014',bgColor2:'#5b0e6b',bgMotion:'hue',dim:15,effect:'fireflies',card:'clear',tilt:true,glow:true,glowColor:'#d946ef',nameFx:'neon',nameColor:'#f0abfc',cursor:'glow',entrance:'flip',idle:'float',avatarFx:'spin',badgeStyle:'glow'}},
+    {id:'cute',name:'Cute',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#2b0f22',bgColor2:'#f472b6',dim:30,effect:'hearts',card:'glass',cardAlpha:100,tilt:true,glow:true,glowColor:'#f9a8d4',nameFx:'typewriter',cursor:'sparkle',entrance:'bounce',idle:'breathe',avatarFx:'pulse',badgeStyle:'color',barColor:'#f472b6'}},
+    {id:'sakura',name:'Sakura',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#1a0f14',bgColor2:'#7a3b55',dim:20,effect:'sakura',card:'glass',cardAlpha:100,tilt:true,glow:false,nameFx:'gradient',nameColor:'#ffd1e3',glowColor:'#ff8fb8',cursor:'sparkle',entrance:'rise',idle:'float',avatarFx:'ring',badgeStyle:'color'}},
+    {id:'ocean',name:'Ocean',look:{...COLOR_DEFAULTS,bg:'aurora',bgColor:'#021018',bgColor2:'#0e7490',bgMotion:'none',dim:20,effect:'bubbles',card:'glass',cardAlpha:100,tilt:true,glow:true,glowColor:'#22d3ee',nameFx:'shimmer',cursor:'glow',entrance:'zoom',idle:'float',avatarFx:'ring',badgeStyle:'glow',barColor:'#22d3ee'}},
+    {id:'party',name:'Party',look:{...COLOR_DEFAULTS,bg:'gradient',bgColor:'#0b0b14',bgColor2:'#3b2a8c',bgMotion:'hue',dim:15,effect:'confetti',card:'solid',cardAlpha:85,tilt:true,glow:true,nameFx:'rainbow',cursor:'trail',entrance:'bounce',idle:'breathe',avatarFx:'spin',badgeStyle:'color'}}
+  ];
+  const OPTS = {
+    bg:['plain','color','gradient','aurora','banner','image'],
+    bgMotion:['none','zoom','pan','hue'],
+    layout:['page','card'], card:['solid','glass','clear'],
+    entrance:['none','fade','rise','zoom','flip','blur','bounce'],
+    idle:['none','float','breathe'], font:['sans','serif','rounded'],
+    align:['left','center'], bannerSize:['none','small','medium','large'],
+    avatarShape:['circle','rounded'], avatarFx:['none','ring','pulse','spin'],
+    cols:[2,3,4], effect:['none','stars','snow','rain','fireflies','hearts','sakura','bubbles','confetti'],
+    cursor:['default','trail','sparkle','glow'],
+    nameFx:['none','glow','neon','gradient','rainbow','shimmer','typewriter'],
+    badgeStyle:['plain','color','glow'], player:['card','mini','hidden']
+  };
+  const FONTS = {
+    sans:undefined,
+    serif:"ui-serif, 'Iowan Old Style', Georgia, 'Times New Roman', serif",
+    rounded:"ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', system-ui, sans-serif"
+  };
+  const BADGE_SHAPE = {
+    team:'M12 2.2 19.8 5.1c.4.15.7.55.7 1v5.3c0 4.7-3.3 8.4-8.5 10.3-5.2-1.9-8.5-5.6-8.5-10.3V6.1c0-.45.3-.85.7-1L12 2.2Z',
+    plan:'M10.6 2.6a2 2 0 0 1 2.8 0l8 8a2 2 0 0 1 0 2.8l-8 8a2 2 0 0 1-2.8 0l-8-8a2 2 0 0 1 0-2.8l8-8Z',
+    earned:'M10.9 2.6a2.2 2.2 0 0 1 2.2 0l6.6 3.8c.7.4 1.1 1.1 1.1 1.9v7.4c0 .8-.4 1.5-1.1 1.9l-6.6 3.8a2.2 2.2 0 0 1-2.2 0l-6.6-3.8a2.2 2.2 0 0 1-1.1-1.9V8.3c0-.8.4-1.1 1.1-1.9l6.6-3.8Z',
+    given:'M12 1.03 12.71 1.14 13.39 1.43 14.02 1.85 14.6 2.3 15.15 2.71 15.72 3.01 16.34 3.2 17.02 3.31 17.75 3.39 18.49 3.54 19.18 3.81 19.76 4.24 20.19 4.82 20.46 5.51 20.61 6.25 20.69 6.98 20.8 7.66 20.99 8.28 21.29 8.85 21.7 9.4 22.15 9.98 22.57 10.61 22.86 11.29 22.97 12 22.86 12.71 22.57 13.39 22.15 14.02 21.7 14.6 21.29 15.15 20.99 15.72 20.8 16.34 20.69 17.02 20.61 17.75 20.46 18.49 20.19 19.18 19.76 19.76 19.18 20.19 18.49 20.46 17.75 20.61 17.02 20.69 16.34 20.8 15.72 20.99 15.15 21.29 14.6 21.7 14.02 22.15 13.39 22.57 12.71 22.86 12 22.97 11.29 22.86 10.61 22.57 9.98 22.15 9.4 21.7 8.85 21.29 8.28 20.99 7.66 20.8 6.98 20.69 6.25 20.61 5.51 20.46 4.82 20.19 4.24 19.76 3.81 19.18 3.54 18.49 3.39 17.75 3.31 17.02 3.2 16.34 3.01 15.72 2.71 15.15 2.3 14.6 1.85 14.02 1.43 13.39 1.14 12.71 1.03 12Z'
+  };
+  const BADGES = {
+    member:{name:'Member',text:'Signed in to Sentinel.',color:'#38bdf8',kind:'given',icon:'M9 12.2 11.1 14.3 15.5 9.9',stroke:true},
+    early:{name:'Early',text:'Here from the very beginning.',color:'#fbbf24',kind:'earned',icon:'M9.5 10.5 14.5 13.5M9.5 13.5 14.5 10.5',stroke:true},
+    builder:{name:'Builder',text:'Builds protected scripts.',color:'#4ade80',kind:'earned',icon:'M9.5 8.5 6.5 12l3 3.5M14.5 8.5 17.5 12l-3 3.5M13 7 11 17',stroke:true}
+  };
+  const BADGE_SCALE = {team:.5,plan:.44,earned:.52,given:.52};
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rgba = (hex, a) => {
+    const n = parseInt(String(hex || '#ffffff').slice(1), 16) || 0xffffff;
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a))})`;
+  };
+  const hexAlpha = (hex, a) => {
+    const n = parseInt(String(hex || '#ffffff').slice(1), 16) || 0xffffff;
+    return `${hex || '#ffffff'}${Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0')}`;
+  };
+  const glowShadow = c => `0 0 18px -4px ${rgba(c,.22)}, 0 0 44px -6px ${rgba(c,.16)}, 0 0 96px 0 ${rgba(c,.1)}`;
+  const posStyle = p => {
+    const q = p || POS;
+    return `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${q.x}% ${q.y}%;${q.z === 1 ? '' : `transform:scale(${q.z});transform-origin:${q.x}% ${q.y}%;`}`;
+  };
+  const entranceAnim = e => e !== 'none' ? `pf-in-${e} ${e === 'bounce' ? 900 : 800}ms ${e === 'bounce' ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.16,1,.3,1)'} both` : '';
+  const fmtTime = s => Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
+  const compact = n => n < 1e3 ? String(n) : n < 1e6 ? `${(n / 1e3).toFixed(+(n < 1e4)).replace(/\.0$/, '')}k` : `${(n / 1e6).toFixed(1).replace(/\.0$/, '')}M`;
+
+  const freshProfile = () => ({
+    name:'Sentinel user', handle:'', bio:'', uid:'', joined:new Date().toISOString(),
+    online:true, views:0, accent:'#ffffff', avatar:'', banner:'',
+    avatarPos:{...POS}, bannerPos:{...POS}, badges:['member','early']
+  });
+  const state = { profile:freshProfile(), look:{...DEFAULTS}, media:{bgImage:'',music:'',cover:''} };
+  let activePreset = 'clean', fxCleanup = null, titleTimer = 0, typeTimer = 0, toastTimer = 0;
+
+  /* ---------- persistence ---------- */
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!raw) return;
+      Object.assign(state.profile, raw.profile || {});
+      state.profile.avatarPos = {...POS, ...(raw.profile?.avatarPos || {})};
+      state.profile.bannerPos = {...POS, ...(raw.profile?.bannerPos || {})};
+      Object.assign(state.look, DEFAULTS, raw.look || {});
+      state.look.bgPos = {...POS, ...(raw.look?.bgPos || {})};
+      Object.assign(state.media, raw.media || {});
+    } catch {}
+    const matched = PRESETS.find(p => JSON.stringify({...DEFAULTS, ...p.look}) === JSON.stringify({...DEFAULTS, ...state.look}));
+    activePreset = matched ? matched.id : '';
+  }
+  function save(silent) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (!silent) toast('Changes saved');
+    } catch {
+      toast('Storage is full — try smaller images', true);
+    }
+  }
+  function toast(text, error) {
+    const el = $('#pf-toast');
+    el.className = 'pf-toast' + (error ? ' error' : '');
+    el.innerHTML = `<b>${error ? '!' : '✓'}</b><span>${esc(text)}</span>`;
+    requestAnimationFrame(() => el.classList.add('show'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  /* ---------- control builders ---------- */
+  function buildControls() {
+    $('#pf-presets').innerHTML = PRESETS.map(p => {
+      const a = p.look.bgColor || '#141417', b = p.look.bgColor2 || '#5b0e6b';
+      return `<button type="button" class="pf-preset" data-preset="${p.id}" aria-pressed="false">
+        <span class="pf-preset-swatch" style="background:${a}"><i style="background:${b}"></i><i style="background:${p.look.glowColor || b}"></i></span>
+        <span class="pf-preset-name">${esc(p.name)}</span>
+      </button>`;
+    }).join('');
+    $$('.pf-seg[data-look]').forEach(box => {
+      const key = box.dataset.look;
+      box.innerHTML = OPTS[key].map(v => `<button type="button" data-set="${key}" data-val="${v}" aria-pressed="false">${typeof v === 'number' ? v : v.replace(/([A-Z])/g, ' $1').replace(/^./, m => m.toUpperCase())}</button>`).join('');
+    });
+    $$('.pf-color').forEach(box => {
+      const key = box.dataset.color;
+      box.innerHTML = `<input type="color" data-cpicker="${key}" value="#ffffff" aria-label="${key} color">
+        <input type="text" data-chex="${key}" value="" placeholder="auto" maxlength="7" spellcheck="false" aria-label="${key} hex">
+        <button type="button" data-cclear="${key}" title="Use default">✕</button>`;
+    });
+    $('#pf-color-grid').innerHTML = COLOR_KEYS.map(([k, name]) => `<div class="pf-block">
+      <label>${esc(name)}</label>
+      <div class="pf-color" data-color="${k}">
+        <input type="color" data-cpicker="${k}" value="#ffffff" aria-label="${name} color">
+        <input type="text" data-chex="${k}" value="" placeholder="auto" maxlength="7" spellcheck="false" aria-label="${name} hex">
+        <button type="button" data-cclear="${k}" title="Use default">✕</button>
+      </div>
+    </div>`).join('');
+  }
+  const setSliderVar = input => {
+    const min = +input.min || 0, max = +input.max || 100;
+    input.style.setProperty('--p', `${((+input.value - min) / (max - min)) * 100}%`);
+  };
+  function syncControls() {
+    const p = state.profile, l = state.look, m = state.media;
+    $('#pf-display').value = p.name || '';
+    $('#pf-handle-in').value = p.handle || '';
+    $('#pf-bio').value = p.bio || '';
+    $('#pf-bioType').checked = !!l.bioType;
+    $('#pf-hideViews').checked = !!l.hideViews;
+    $('#pf-tabType').checked = !!l.tabType;
+    $('#pf-tabTitle').value = l.tabTitle || '';
+    $('#pf-tilt').checked = !!l.tilt;
+    $('#pf-glow').checked = !!l.glow;
+    $('#pf-enter').checked = !!l.enter;
+    $('#pf-enterText').value = l.enterText || 'click to enter';
+    $('#pf-bars').checked = !!l.bars;
+    $('#pf-loop').checked = !!l.loop;
+    $('#pf-music-url').value = m.music && !m.music.startsWith('data:') ? m.music : '';
+    $('#pf-music-title').value = l.musicTitle || '';
+    $('#pf-music-artist').value = l.musicArtist || '';
+
+    const setRange = (id, val, label) => {
+      const el = $(id);
+      if (!el) return;
+      el.value = val;
+      setSliderVar(el);
+      if (label) $(`#${id.slice(1)}-v`).textContent = `${Math.round(val * 100) / 100}${label}`;
+    };
+    setRange('#pf-banner-x', p.bannerPos.x); setRange('#pf-banner-y', p.bannerPos.y); setRange('#pf-banner-z', p.bannerPos.z);
+    setRange('#pf-avatar-x', p.avatarPos.x); setRange('#pf-avatar-y', p.avatarPos.y); setRange('#pf-avatar-z', p.avatarPos.z);
+    setRange('#pf-bgpos-x', l.bgPos.x); setRange('#pf-bgpos-y', l.bgPos.y); setRange('#pf-bgpos-z', l.bgPos.z);
+    setRange('#pf-dim', l.dim, '%'); setRange('#pf-blur', l.blur, 'px');
+    setRange('#pf-cardAlpha', l.cardAlpha, '%'); setRange('#pf-radius', l.radius, 'px');
+    setRange('#pf-density', l.density, '%'); setRange('#pf-volume', l.volume, '%');
+
+    $$('.pf-seg[data-look]').forEach(box => {
+      const val = String(l[box.dataset.look]);
+      $$('button', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+    });
+    $$('.pf-color[data-color]').forEach(box => {
+      const v = l[box.dataset.color] || '';
+      const cp = $('[data-cpicker]', box), hx = $('[data-chex]', box);
+      cp.value = /^#[0-9a-f]{6}$/i.test(v) ? v : '#ffffff';
+      hx.value = v;
+    });
+    $$('.pf-preset').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === activePreset)));
+  }
+
+  /* ---------- preview renderers ---------- */
+  function nameFxHTML(text, l, accent) {
+    const o = l.glowColor || l.nameColor || accent || '#ffffff', c = l.nameColor || '#ffffff';
+    const t = esc(text);
+    if (l.nameFx === 'typewriter') return `<span class="pf-type" data-text="${esc(text)}">${t}</span>`;
+    if (l.nameFx === 'glow') return `<span style="text-shadow:0 0 18px ${o}aa,0 0 42px ${o}55">${t}</span>`;
+    if (l.nameFx === 'neon') return `<span class="pf-anim" style="color:#fff;text-shadow:0 0 4px #fff,0 0 10px ${o},0 0 22px ${o},0 0 44px ${o};animation:pf-neon 4s linear infinite">${t}</span>`;
+    if (l.nameFx === 'gradient') return `<span style="background-image:linear-gradient(90deg,${c},${o});-webkit-background-clip:text;background-clip:text;color:transparent">${t}</span>`;
+    if (l.nameFx === 'rainbow') return `<span class="pf-anim" style="background-image:linear-gradient(90deg,#ff5f6d,#ffc371,#47e891,#3fa7ff,#b06bff,#ff5f6d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pf-rainbow 4s linear infinite">${t}</span>`;
+    if (l.nameFx === 'shimmer') return `<span class="pf-anim" style="background-image:linear-gradient(100deg,${c} 40%,${o === '#ffffff' ? '#9a9aa3' : o} 50%,${c} 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pf-shimmer 3.2s ease-in-out infinite">${t}</span>`;
+    return t;
+  }
+  function badgesHTML(l) {
+    const keys = Object.keys(BADGES).filter(k => !l.hideBadges.includes(k));
+    if (!keys.length) return '';
+    return `<span class="pf-badges">${keys.map((id, idx) => {
+      const b = BADGES[id], col = l.badgeColor || b.color;
+      const coloured = l.badgeStyle !== 'plain' || !!l.badgeColor;
+      const size = 24 * (BADGE_SCALE[b.kind] || .5);
+      const fill = coloured ? col : '#e4e4e9';
+      const hint = l.badgeStyle === 'glow' ? `filter:drop-shadow(0 0 3px ${col}55);` : '';
+      const anim = l.entrance !== 'none' ? `animation:pf-pop 420ms cubic-bezier(.2,1.4,.4,1) ${500 + 70 * idx}ms both;` : '';
+      const grad = `bg${id}${idx}`, shape = BADGE_SHAPE[b.kind];
+      return `<span class="pf-badge" tabindex="0" aria-label="${b.name}: ${b.text}" style="${hint}${anim}" data-edit="badges">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <defs><linearGradient id="${grad}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+          </linearGradient></defs>
+          <path d="${shape}" fill="${fill}"/><path d="${shape}" fill="url(#${grad})"/>
+          <path d="${b.icon}" transform="translate(${12 - size / 2},${12 - size / 2 - (b.kind === 'team' ? .5 : 0)}) scale(${size / 24})" fill="${b.stroke ? 'none' : '#0c0c0f'}" stroke="${b.stroke ? '#0c0c0f' : 'none'}" stroke-width="${b.stroke ? 1.7 : 0}" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="pf-badge-tip" role="tooltip"><b style="color:${coloured ? col : 'var(--text)'}">${b.name}</b><span>${b.text}</span></span>
+      </span>`;
+    }).join('')}</span>`;
+  }
+  function playerHTML(l, m, playing, muted) {
+    const audio = $('#pf-audio');
+    const dur = audio?.duration || 0, cur = audio?.currentTime || 0;
+    const title = l.musicTitle || 'Untitled';
+    const barCol = l.barColor || l.glowColor || '#ffffff';
+    const pcol = l.playerColor ? `background:${hexAlpha(l.playerColor, .78)}` : '';
+    const playIcon = playing
+      ? '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2a.7.7 0 0 0 0-1.2l-8-5.2c-.5-.4-1.2 0-1.2.6Z"/></svg>';
+    const volIcon = `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/>${muted || l.volume === 0 ? '<path d="m11 6 3.5 4m0-4L11 10"/>' : '<path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.4 3.8a6 6 0 0 1 0 8.4"/>'}</svg>`;
+    const cover = (size) => `<span class="pf-player-cover" style="width:${size}px;height:${size}px;min-width:${size}px;border-radius:${size > 30 ? '8px' : '999px'}${playing ? ';animation:spin 6s linear infinite' : ''}">
+      ${m.cover ? `<img src="${esc(m.cover)}" alt="">` : `<span class="pf-cover-empty"><svg width="${size * .42}" height="${size * .42}" viewBox="0 0 16 16" fill="currentColor"><path d="M6 12.5a2 2 0 1 1-2-2c.4 0 .7.1 1 .2V3.2l8-1.7v8.8a2 2 0 1 1-2-2c.4 0 .7.1 1 .2V4.1L6 5.3v7.2Z"/></svg></span>`}
+    </span>`;
+    const bars = l.bars ? `<span class="pf-player-bars">${[0,1,2].map(i => `<i style="background:${barCol};animation-duration:${.75 + .15 * i}s;animation-delay:${.12 * i}s;${playing ? '' : 'animation-play-state:paused'}"></i>`).join('')}</span>` : '';
+    const mute = `<button type="button" class="pf-icon-btn" data-pf-mute aria-label="${muted ? 'Unmute' : 'Mute'}" style="color:#ffffff99">${volIcon}</button>`;
+    const play = (size) => `<button type="button" class="pf-play-btn" data-pf-play aria-label="${playing ? 'Pause' : 'Play'}" style="width:${size}px;height:${size}px">${playIcon}</button>`;
+    if (l.player === 'hidden') return `<div class="pf-player" data-edit="music" data-keep style="${pcol}">${mute}</div>`;
+    if (l.player === 'mini') return `<div class="pf-player pf-player-mini" data-edit="music" data-keep style="${pcol}">${cover(28)}<span class="pf-player-title">${esc(title)}</span>${bars}${play(28)}</div>`;
+    return `<div class="pf-player pf-player-card" data-edit="music" data-keep style="${pcol}">
+      <div class="pf-player-main">
+        <button type="button" class="pf-play-btn" data-pf-play aria-label="${playing ? 'Pause' : 'Play'}" style="width:44px;height:44px;border-radius:8px;position:relative">
+          ${cover(44)}<span style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45)">${playing
+            ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2a.7.7 0 0 0 0-1.2l-8-5.2c-.5-.4-1.2 0-1.2.6Z"/></svg>'}</span>
+        </button>
+        <div class="pf-player-meta"><p class="pf-t"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(title)}</span>${bars}</p>${l.musicArtist ? `<p class="pf-a">${esc(l.musicArtist)}</p>` : ''}</div>
+        <div class="pf-player-seek"><span class="pf-player-time">${fmtTime(cur)}</span>
+          <div class="pf-player-slider" style="flex:1"><input type="range" min="0" max="1000" value="${dur ? Math.round(cur / dur * 1000) : 0}" data-pf-seek aria-label="Song position" style="background:linear-gradient(to right,${barCol} ${dur ? cur / dur * 100 : 0}%,#ffffff26 ${dur ? cur / dur * 100 : 0}%)"></div>
+          <span class="pf-player-time">${fmtTime(dur)}</span></div>
+        <div class="pf-player-ctrls">${mute}
+          <div class="pf-player-slider"><input type="range" min="0" max="100" value="${muted ? 0 : l.volume}" data-pf-vol aria-label="Volume"></div>
+        </div>
+      </div>
+      <div style="margin-top:6px;padding:0 2px" class="pf-player-seek-mobile"></div>
+    </div>`;
+  }
+  function renderPreview(preserveAudio) {
+    const p = state.profile, l = state.look, m = state.media;
+    const audio = preserveAudio ? $('#pf-audio') : null;
+    const aState = audio ? {time:audio.currentTime, paused:audio.paused} : null;
+    if (fxCleanup) { fxCleanup(); fxCleanup = null; }
+    clearInterval(typeTimer); clearInterval(titleTimer);
+
+    const accent = p.accent || '#ffffff';
+    const glowCol = l.glowColor || accent;
+    const bgImage = l.bg === 'image' ? m.bgImage : l.bg === 'banner' ? p.banner : null;
+    let bgStyle;
+    if (l.bg === 'color' || l.bg === 'aurora') bgStyle = `background:${l.bgColor}`;
+    else if (l.bg === 'gradient') bgStyle = `background:radial-gradient(120% 90% at 50% 0%,${l.bgColor2} 0%,${l.bgColor} 60%)`;
+    else bgStyle = 'background:#08080a';
+    const bgMotion = l.bgMotion === 'hue' ? 'animation:pf-hue 18s linear infinite' : '';
+    const imgAnim = l.bgMotion === 'zoom' ? 'animation:pf-kenburns 22s ease-in-out infinite alternate'
+                  : l.bgMotion === 'pan' ? 'animation:pf-pan 30s ease-in-out infinite alternate' : '';
+    const cardBg = l.card === 'glass'
+      ? rgba(l.cardColor || '#ffffff', (l.cardColor ? .45 : .06) * l.cardAlpha / 100)
+      : l.card === 'clear' ? 'transparent' : rgba(l.cardColor || '#141417', l.cardAlpha / 100);
+    const cardBorder = l.cardBorder ? `1px solid ${l.cardBorder}` : (l.card === 'clear' ? '1px solid transparent' : '1px solid #ffffff1a');
+    const cardStyle = `background:${cardBg};${cardBorder};border-radius:${l.radius}px;--pf-r:${Math.max(0, l.radius - 1)}px;${l.glow ? `box-shadow:${glowShadow(glowCol)}` : ''};${FONTS[l.font] ? `font-family:${FONTS[l.font]}` : ''}`;
+    const bannerHeights = {small:96,medium:144,large:176,none:0};
+    const avatarSize = l.bannerSize === 'none' ? 88 : 96;
+    const centered = l.align === 'center';
+
+    const playing = aState ? !aState.paused : false;
+    const muted = aState ? audio.muted : false;
+    const player = m.music ? playerHTML(l, m, playing, muted) : '';
+    const showPlayerInFoot = player && l.player === 'card';
+    const showPlayerAbove = player && l.player !== 'card' && !centered;
+    const showPlayerCenter = player && l.player !== 'card' && centered;
+    const accentBanner = accent && !p.banner ? `background:linear-gradient(120deg,${accent},${rgba(accent, .35)})` : '';
+    const avatarFx = l.avatarFx;
+    const avatarRing = avatarFx !== 'none' ? glowCol : accent;
+    const avatarShape = l.avatarShape === 'rounded' ? '28%' : '999px';
+    let avatarFxHTML = '';
+    if (avatarFx === 'ring') avatarFxHTML = `<span class="pf-avatar-fx pf-anim" style="background:conic-gradient(from 0deg,${avatarRing},transparent 35%,${avatarRing} 60%,transparent 85%,${avatarRing});animation:spin 3.5s linear infinite"></span>`;
+    else if (avatarFx === 'pulse') avatarFxHTML = `<span class="pf-avatar-fx pf-anim" style="--pf-ring:${avatarRing};animation:pf-ping 2.2s ease-out infinite"></span>`;
+    else if (avatarFx === 'spin') avatarFxHTML = `<span class="pf-avatar-fx pf-anim" style="border:2px dashed ${avatarRing};animation:spin 9s linear infinite"></span>`;
+    const avatarImg = p.avatar
+      ? `<img src="${esc(p.avatar)}" alt="" style="${posStyle(p.avatarPos)}">`
+      : `<span class="pf-avatar-letter">${esc((p.name || 'S').slice(0, 1).toUpperCase())}</span>`;
+    const joined = new Date(p.joined).toLocaleDateString('en', {month:'short',year:'numeric',timeZone:'UTC'});
+
+    const root = $('#pf-live');
+    root.innerHTML = `
+      <div class="pf-bg" style="${bgStyle}${bgMotion ? `;${bgMotion}` : ''}">
+        ${l.bg === 'aurora' ? `<span class="pf-bg-aurora pf-anim" style="left:-20%;top:-20%;width:80%;height:80%;background:${l.bgColor2};animation:pf-aurora-a 16s ease-in-out infinite"></span>
+          <span class="pf-bg-aurora pf-anim" style="bottom:-25%;right:-20%;width:75%;height:75%;background:${glowCol};animation:pf-aurora-b 20s ease-in-out infinite"></span>` : ''}
+        ${bgImage ? `<img class="pf-bg-img pf-anim" src="${esc(bgImage)}" alt="" style="${posStyle(l.bg === 'banner' ? p.bannerPos : l.bgPos)};filter:${l.blur ? `blur(${l.blur}px)` : 'none'};${l.blur && !imgAnim ? 'transform:scale(1.06);' : ''}${imgAnim}">` : ''}
+        <div class="pf-bg-dim" style="background:rgba(0,0,0,${l.dim / 100})"></div>
+      </div>
+      <canvas class="pf-fx-canvas" aria-hidden="true"></canvas>
+      <div class="pf-scroll" data-preview-scroll>
+        <div class="pf-inner">
+          <div class="pf-entrance" style="animation:${entranceAnim(l.entrance)}">
+            <div class="pf-idle ${l.idle !== 'none' ? 'pf-anim' : ''}" style="${l.idle === 'float' ? 'animation:pf-float 6s ease-in-out 1s infinite' : l.idle === 'breathe' ? 'animation:pf-swell 5s ease-in-out 1s infinite' : ''}">
+              <div class="pf-tilt-wrap" style="perspective:1100">
+                <div class="pf-tilt" style="position:relative;border-radius:${l.radius}px;transform-style:preserve-3d;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)">
+                  <article class="pf-profile-card pf-pick ${centered ? 'center' : ''}" style="${cardStyle}">
+                    ${bannerHeights[l.bannerSize] ? `<div class="pf-banner" data-edit="banner" style="height:${bannerHeights[l.bannerSize]}px;${accent && !p.banner ? `background-color:${accent}` : ''}">
+                      <div class="pf-banner-mask" style="${!p.banner && accent ? accentBanner : ''}">
+                        ${p.banner ? `<img src="${esc(p.banner)}" alt="" style="${posStyle(p.bannerPos)}">` : !accent && p.avatar ? `<span class="pf-banner-blur" style="background-image:url('${esc(p.avatar).replace(/'/g, '%27')}')"></span>` : ''}
+                      </div>
+                      ${accent && p.banner ? `<span class="pf-banner-accent" style="background-color:${accent}"></span>` : ''}
+                    </div>` : ''}
+                    <div class="pf-card-body" style="padding:${bannerHeights[l.bannerSize] ? '0 24px 22px' : '24px'}">
+                      <div class="pf-card-top">
+                        <div class="pf-avatar-wrap ${l.avatarShape === 'rounded' ? 'pf-avatar-square' : ''}" data-edit="avatar" ${l.avatarShape === 'circle' ? 'data-round' : ''} style="width:${avatarSize}px;height:${avatarSize}px;margin-top:${bannerHeights[l.bannerSize] ? -64 : 0}px">
+                          ${avatarFxHTML}
+                          <div class="pf-avatar-inner" style="border-color:${avatarFx !== 'none' ? avatarRing : accent === '#ffffff' ? '#141417' : accent};border-radius:${avatarShape}">
+                            ${avatarImg}
+                          </div>
+                        </div>
+                        ${!centered ? `<div class="pf-actions">${showPlayerAbove ? player : ''}<button type="button" class="pf-share" data-pf-share>Share</button></div>` : ''}
+                      </div>
+                      <div class="pf-name-row" data-edit="name">
+                        <h1 class="pf-name" style="${l.nameColor ? `color:${l.nameColor}` : ''}">${nameFxHTML(p.name || 'Sentinel user', l, accent)}</h1>
+                        ${badgesHTML(l)}
+                      </div>
+                      <p class="pf-handle" style="${l.subColor ? `color:${l.subColor}` : ''}">
+                        ${p.handle ? `<span style="${l.subColor ? '' : accent !== '#ffffff' ? `color:${accent}` : 'color:rgba(255,255,255,.75)'}">@${esc(p.handle)}</span><span class="pf-dot">·</span>` : ''}
+                        ${p.uid ? `UID ${esc(p.uid)}<span class="pf-dot">·</span>` : ''}
+                        Joined ${joined}
+                        ${!l.hideViews ? `<span class="pf-dot">·</span><span>👁 ${compact(p.views)} ${p.views === 1 ? 'view' : 'views'}</span>` : ''}
+                        ${p.online ? `<span class="pf-online"><i></i>Online</span>` : ''}
+                      </p>
+                      ${p.bio ? `<p class="pf-bio" data-edit="bio" style="${l.textColor ? `color:${l.textColor}` : ''}">${l.bioType ? `<span class="pf-bio-type" data-text="${esc(p.bio)}"></span>` : esc(p.bio)}</p>` : ''}
+                      ${showPlayerInFoot ? `<div class="pf-player-foot" data-edit="music">${player}</div>` : ''}
+                      ${showPlayerCenter ? `<div style="margin-top:16px">${player}</div>` : ''}
+                      <div class="pf-card-foot"><span>Protected by Sentinel</span>${l.hideViews ? '' : `<span>${compact(p.views)} views</span>`}</div>
+                    </div>
+                  </article>
+                  <span class="pf-tilt-sheen"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="pf-credit">Developer profiles on <a href="index.html">Sentinel</a> · <a href="profile.html">Edit profile</a></p>
+        </div>
+      </div>
+      ${l.enter ? `<button type="button" class="pf-enter-screen" data-pf-enter aria-label="Enter profile" style="${l.enterBg ? `background:${hexAlpha(l.enterBg, .8)}` : ''}">
+        <span class="pf-anim" style="${l.enterColor ? `color:${l.enterColor}` : ''};animation:pf-enter-in 600ms ease both,pf-breathe 2.6s ease-in-out 700ms infinite">${esc(l.enterText || 'click to enter')}</span>
+      </button>` : ''}
+      <audio id="pf-audio" src="${esc(m.music)}" ${l.loop ? 'loop' : ''} preload="metadata" style="display:none"></audio>
+    `;
+    const audioEl = $('#pf-audio');
+    if (aState && audioEl && m.music) {
+      audioEl.muted = muted;
+      audioEl.volume = l.volume / 100;
+      try { audioEl.currentTime = aState.time; } catch {}
+      if (!aState.paused) audioEl.play().catch(() => {});
+    }
+    bindPreview(accent);
+    if (document.documentElement.dataset.view !== 'profile') return;
+    if (l.tabType && l.tabTitle) startTabTitle(l.tabTitle);
+    else document.title = 'Customize profile · Sentinel';
+  }
+
+  function bindPreview(accent) {
+    const root = $('#pf-live');
+    const l = state.look, glowCol = l.glowColor || accent;
+    /* clickable edit affordances (.pf-pick) */
+    root.addEventListener('click', e => {
+      const edit = e.target.closest('[data-edit]');
+      if (!edit) return;
+      const map = {banner:'profile',avatar:'profile',name:'name',badges:'name',bio:'profile',music:'music'};
+      const tab = map[edit.dataset.edit];
+      if (tab) activateTab(tab);
+    });
+    /* 3D tilt */
+    if (l.tilt) {
+      const wrap = $('.pf-tilt-wrap', root), tilt = $('.pf-tilt', root), sheen = $('.pf-tilt-sheen', root);
+      let st = {rx:0,ry:0,gx:50,gy:50,hover:false};
+      wrap.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = tilt.getBoundingClientRect();
+        st = {rx:(.5 - (e.clientY - r.top) / r.height) * 14, ry:((e.clientX - r.left) / r.width - .5) * 16, gx:(e.clientX - r.left) / r.width * 100, gy:(e.clientY - r.top) / r.height * 100, hover:true};
+        tilt.style.transform = `rotateX(${st.rx}deg) rotateY(${st.ry}deg) translateZ(0)`;
+        tilt.style.transition = 'transform 80ms linear';
+        sheen.style.opacity = '1';
+        sheen.style.borderRadius = `${l.radius}px`;
+        sheen.style.background = `radial-gradient(circle at ${st.gx}% ${st.gy}%,rgba(255,255,255,.13),transparent 45%)`;
+      });
+      wrap.addEventListener('pointerleave', () => {
+        tilt.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+        tilt.style.transition = 'transform 600ms cubic-bezier(.2,.8,.2,1)';
+        sheen.style.opacity = '0';
+      });
+      tilt.style.boxShadow = `${glowShadow(glowCol)}, 0 30px 80px -20px rgba(0,0,0,.8)`;
+    }
+    /* typewriter name & bio */
+    const startType = (el, text) => {
+      let i = 0;
+      el.textContent = reduced() ? text : '';
+      if (reduced()) return;
+      const tick = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, el.classList.contains('pf-bio-type') ? 28 : 70); };
+      setTimeout(tick, el.classList.contains('pf-bio-type') ? 600 : 250);
+    };
+    const nameT = $('.pf-type', root);
+    if (nameT) startType(nameT, nameT.dataset.text);
+    const bioT = $('.pf-bio-type', root);
+    if (bioT) { bioT.classList.add('pf-bio-type'); startType(bioT, bioT.dataset.text); }
+    /* share */
+    const share = $('[data-pf-share]', root);
+    if (share) share.addEventListener('click', () => {
+      navigator.clipboard?.writeText(location.href.split('#')[0]).then(() => { share.textContent = 'Link copied'; setTimeout(() => share.textContent = 'Share', 1600); }).catch(() => {});
+    });
+    /* enter screen */
+    const enter = $('[data-pf-enter]', root);
+    if (enter) enter.addEventListener('click', () => {
+      enter.remove();
+      const a = $('#pf-audio');
+      if (a) a.play().catch(() => {});
+    });
+    /* audio controls */
+    const audio = $('#pf-audio');
+    if (audio && state.media.music) {
+      audio.volume = l.volume / 100;
+      audio.addEventListener('timeupdate', () => {
+        const seek = $('[data-pf-seek]', root);
+        if (seek && audio.duration) {
+          const pct = audio.currentTime / audio.duration * 100;
+          seek.value = Math.round(pct * 10);
+          seek.style.background = `linear-gradient(to right,${l.barColor || glowCol} ${pct}%,#ffffff26 ${pct}%)`;
+        }
+        const t = $('.pf-player-seek .pf-player-time', root);
+        if (t) t.textContent = fmtTime(audio.currentTime);
+      });
+      audio.addEventListener('play', () => renderPreview(true));
+      audio.addEventListener('pause', () => renderPreview(true));
+      $$('[data-pf-play]', root).forEach(b => b.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => toast('Could not play audio', true));
+        else audio.pause();
+      }));
+      $$('[data-pf-mute]', root).forEach(b => b.addEventListener('click', () => { audio.muted = !audio.muted; renderPreview(true); }));
+      const seek = $('[data-pf-seek]', root);
+      if (seek) seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = +seek.value / 1000 * audio.duration; });
+      const vol = $('[data-pf-vol]', root);
+      if (vol) vol.addEventListener('input', () => { audio.volume = +vol.value / 100; audio.muted = +vol.value === 0; });
+      if (document.documentElement.dataset.view === 'profile' && !l.enter) audio.play().catch(() => {
+        const once = () => { audio.play().catch(() => {}); };
+        ['pointerdown','keydown','touchstart'].forEach(ev => window.addEventListener(ev, once, {once:true}));
+      });
+    }
+    /* canvas particle FX (exact algorithms from BlackAir ProfileShowcase) */
+    fxCleanup = startFx($('.pf-fx-canvas', root), root, l, glowCol);
+  }
+  function activateTab(name) {
+    $$('.pf-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    $$('.pf-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+  }
+
+  function startFx(canvas, host, l, accent) {
+    if (!canvas || reduced()) return null;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    const w = l.effect, cursor = l.cursor;
+    let W = 0, H = 0, raf = 0, alive = true;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = Math.max(1, W * dpr); canvas.height = Math.max(1, H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize); ro.observe(canvas);
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const count = Math.round(({rain:140,stars:160,snow:110,fireflies:38,hearts:22,sakura:40,bubbles:34,confetti:90}[w] || 0) * l.density / 100);
+    const rgb = l.effectColor ? (() => { const n = parseInt(l.effectColor.slice(1), 16); return `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`; })() : '';
+    const palette = ['#ff5f6d','#ffc371','#47e891','#3fa7ff','#b06bff','#ffffff'];
+    const cCol = l.cursorColor || accent;
+    const spawn = top => {
+      const x = rand(0, W), y = top ? rand(-H, 0) : rand(0, H);
+      if (w === 'rain') return {x,y,vx:-1.2,vy:rand(9,15),r:rand(10,22),a:rand(.15,.4),t:0};
+      if (w === 'snow') return {x,y,vx:rand(-.4,.4),vy:rand(.4,1.4),r:rand(1,3.2),a:rand(.4,.95),t:rand(0,6)};
+      if (w === 'stars') return {x,y:rand(0,H),vx:0,vy:0,r:rand(.4,1.6),a:rand(.2,1),t:rand(0,6)};
+      if (w === 'fireflies') return {x,y:rand(0,H),vx:rand(-.3,.3),vy:rand(-.3,.3),r:rand(1.5,3),a:0,t:rand(0,6)};
+      if (w === 'sakura') return {x,y,vx:rand(.3,1.1),vy:rand(.6,1.5),r:rand(4,8),a:rand(.55,.95),t:rand(0,6)};
+      if (w === 'bubbles') return {x,y:top ? H + rand(0,120) : rand(0,H),vx:rand(-.2,.2),vy:-rand(.35,1),r:rand(4,14),a:rand(.25,.55),t:rand(0,6)};
+      if (w === 'confetti') return {x,y,vx:rand(-.8,.8),vy:rand(1.2,2.6),r:rand(7,12),a:Math.floor(rand(0,palette.length)),t:rand(0,6)};
+      return {x,y:top ? H + rand(0,120) : rand(0,H),vx:rand(-.3,.3),vy:-rand(.4,1.1),r:rand(6,12),a:rand(.25,.6),t:rand(0,6)};
+    };
+    const parts = Array.from({length:count}, () => spawn(false));
+    const trails = [];
+    const pointer = e => {
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (cursor === 'trail' || cursor === 'glow') trails.push({x,y,vx:0,vy:0,r:cursor === 'glow' ? 34 : 5,a:1,life:1});
+      if (cursor === 'sparkle' && Math.random() < .5) trails.push({x:x + rand(-6,6),y:y + rand(-6,6),vx:rand(-.6,.6),vy:rand(-1.2,-.2),r:rand(1.5,3),a:1,life:1});
+      if (trails.length > 80) trails.shift();
+    };
+    if (cursor !== 'default' && matchMedia('(pointer: fine)').matches) host.addEventListener('pointermove', pointer, {passive:true});
+    const heart = (x, y, s) => {
+      ctx.beginPath(); ctx.moveTo(x, y + .3 * s);
+      ctx.bezierCurveTo(x, y, x - .5 * s, y, x - .5 * s, y + .3 * s);
+      ctx.bezierCurveTo(x - .5 * s, y + .6 * s, x, y + .8 * s, x, y + s);
+      ctx.bezierCurveTo(x, y + .8 * s, x + .5 * s, y + .6 * s, x + .5 * s, y + .3 * s);
+      ctx.bezierCurveTo(x + .5 * s, y, x, y, x, y + .3 * s); ctx.fill();
+    };
+    const frame = () => {
+      if (!alive) return;
+      raf = requestAnimationFrame(frame);
+      if (document.hidden || canvas.offsetParent === null) return;
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i]; p.t += .02;
+        if (w === 'rain') {
+          p.x += p.vx; p.y += p.vy;
+          ctx.strokeStyle = `rgba(${rgb || '190,210,235'},${p.a})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2 * p.vx, p.y - p.r); ctx.stroke();
+          if (p.y - p.r > H) parts[i] = spawn(true);
+        } else if (w === 'snow') {
+          p.x += p.vx + .3 * Math.sin(p.t); p.y += p.vy;
+          ctx.fillStyle = `rgba(${rgb || '255,255,255'},${p.a})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          if (p.y > H + 5) parts[i] = spawn(true);
+        } else if (w === 'stars') {
+          const a = p.a * (.55 + .45 * Math.sin(1.7 * p.t));
+          ctx.fillStyle = `rgba(${rgb || '255,255,255'},${a})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        } else if (w === 'fireflies') {
+          p.x += p.vx + .25 * Math.sin(.7 * p.t); p.y += p.vy + .25 * Math.cos(.6 * p.t);
+          if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+          if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+          const a = .35 + .65 * Math.abs(Math.sin(p.t)), g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 6 * p.r), col = l.effectColor || accent;
+          g.addColorStop(0, `${col}${Math.round(255 * a).toString(16).padStart(2, '0')}`); g.addColorStop(1, `${col}00`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 6 * p.r, 0, 6.283); ctx.fill();
+        } else if (w === 'hearts') {
+          p.x += p.vx + .4 * Math.sin(p.t); p.y += p.vy;
+          ctx.fillStyle = `rgba(${rgb || '255,140,190'},${p.a})`; heart(p.x, p.y, 2 * p.r);
+          if (p.y < -30) parts[i] = spawn(true);
+        } else if (w === 'sakura') {
+          p.x += p.vx + .6 * Math.sin(1.3 * p.t); p.y += p.vy;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(1.5 * p.t); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(2 * p.t)));
+          ctx.fillStyle = `rgba(${rgb || '255,183,206'},${p.a})`;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r, .6 * p.r, 0, 0, 6.283); ctx.fill(); ctx.restore();
+          if (p.y > H + 10 || p.x > W + 20) parts[i] = spawn(true);
+        } else if (w === 'bubbles') {
+          p.x += p.vx + .35 * Math.sin(p.t); p.y += p.vy;
+          ctx.strokeStyle = `rgba(${rgb || '200,235,255'},${p.a})`; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke();
+          ctx.fillStyle = `rgba(255,255,255,${.6 * p.a})`;
+          ctx.beginPath(); ctx.arc(p.x - .35 * p.r, p.y - .35 * p.r, .22 * p.r, 0, 6.283); ctx.fill();
+          if (p.y < -20) parts[i] = spawn(true);
+        } else if (w === 'confetti') {
+          p.x += p.vx + .5 * Math.sin(2 * p.t); p.y += p.vy;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(3 * p.t);
+          ctx.fillStyle = l.effectColor || palette[p.a];
+          ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2 * (.4 + Math.abs(Math.sin(4 * p.t))));
+          ctx.restore();
+          if (p.y > H + 10) parts[i] = spawn(true);
+        }
+      }
+      for (let i = trails.length - 1; i >= 0; i--) {
+        const t = trails[i];
+        t.life -= cursor === 'trail' ? .045 : cursor === 'glow' ? .06 : .03;
+        t.x += t.vx; t.y += t.vy;
+        if (t.life <= 0) { trails.splice(i, 1); continue; }
+        if (cursor === 'glow') {
+          const g = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r);
+          g.addColorStop(0, `${cCol}${Math.round(70 * t.life).toString(16).padStart(2, '0')}`);
+          g.addColorStop(1, `${cCol}00`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, 6.283); ctx.fill();
+        } else if (cursor === 'trail') {
+          ctx.fillStyle = `${cCol}${Math.round(160 * t.life).toString(16).padStart(2, '0')}`;
+          ctx.beginPath(); ctx.arc(t.x, t.y, t.r * t.life, 0, 6.283); ctx.fill();
+        } else {
+          ctx.fillStyle = l.cursorColor ? `${l.cursorColor}${Math.round(255 * t.life).toString(16).padStart(2, '0')}` : `rgba(255,255,255,${t.life})`;
+          const e = t.r * t.life;
+          ctx.beginPath(); ctx.moveTo(t.x, t.y - 2 * e); ctx.lineTo(t.x + .5 * e, t.y); ctx.lineTo(t.x, t.y + 2 * e); ctx.lineTo(t.x - .5 * e, t.y); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(t.x - 2 * e, t.y); ctx.lineTo(t.x, t.y + .5 * e); ctx.lineTo(t.x + 2 * e, t.y); ctx.lineTo(t.x, t.y - .5 * e); ctx.closePath(); ctx.fill();
+        }
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener('pointermove', pointer); };
+  }
+  function startTabTitle(text) {
+    let i = 0, dir = 1;
+    titleTimer = setInterval(() => {
+      if ((i += dir) >= text.length + 8) dir = -1;
+      if (i <= 0) dir = 1;
+      document.title = text.slice(0, Math.max(1, Math.min(text.length, i))) + (i < text.length ? '|' : '');
+    }, 180);
+  }
+
+  /* ---------- state updates ---------- */
+  function update(path, value) {
+    const keys = path.split('.');
+    let o = state;
+    for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = value;
+    if (path.startsWith('look.')) activePreset = '';
+    syncControls();
+    renderPreview(true);
+  }
+  function fileToData(file, cb, maxMB = 2) {
+    if (!file) return;
+    if (file.size > maxMB * 1024 * 1024) return toast(`File must be under ${maxMB} MB`, true);
+    const r = new FileReader();
+    r.onload = () => cb(r.result);
+    r.onerror = () => toast('Could not read file', true);
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- events ---------- */
+  $$('.pf-tab').forEach(tab => tab.addEventListener('click', () => activateTab(tab.dataset.tab)));
+  $$('.pf-card').forEach(card => card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, {passive:true}));
+  ROOT.addEventListener('click', e => {
+    const preset = e.target.closest('[data-preset]');
+    if (preset) {
+      const p = PRESETS.find(x => x.id === preset.dataset.preset);
+      if (p) {
+        state.look = {...DEFAULTS, ...p.look, bgPos:{...POS}, ...Object.fromEntries(COLOR_KEYS.map(([k]) => [k, p.look[k] || '']))};
+        activePreset = p.id;
+        syncControls(); renderPreview(true);
+        return;
+      }
+    }
+    const seg = e.target.closest('[data-set]');
+    if (seg) {
+      let val = seg.dataset.val;
+      if (seg.dataset.set === 'cols') val = +val;
+      update('look.' + seg.dataset.set, val);
+      return;
+    }
+    const clear = e.target.closest('[data-cclear]');
+    if (clear) { update('look.' + clear.dataset.cclear, ''); return; }
+  });
+  ROOT.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.cpicker) { update('look.' + t.dataset.cpicker, t.value); return; }
+    if (t.dataset.chex) {
+      const v = t.value.trim();
+      if (/^#[0-9a-f]{6}$/i.test(v)) update('look.' + t.dataset.chex, v);
+      else if (!v) update('look.' + t.dataset.chex, '');
+      return;
+    }
+    const map = {
+      'pf-display':'profile.name','pf-handle-in':'profile.handle','pf-bio':'profile.bio',
+      'pf-tabTitle':'look.tabTitle','pf-enterText':'look.enterText',
+      'pf-music-url':'media.music','pf-music-title':'look.musicTitle','pf-music-artist':'look.musicArtist',
+      'pf-banner-x':'profile.bannerPos.x','pf-banner-y':'profile.bannerPos.y','pf-banner-z':'profile.bannerPos.z',
+      'pf-avatar-x':'profile.avatarPos.x','pf-avatar-y':'profile.avatarPos.y','pf-avatar-z':'profile.avatarPos.z',
+      'pf-bgpos-x':'look.bgPos.x','pf-bgpos-y':'look.bgPos.y','pf-bgpos-z':'look.bgPos.z',
+      'pf-dim':'look.dim','pf-blur':'look.blur','pf-cardAlpha':'look.cardAlpha','pf-radius':'look.radius',
+      'pf-density':'look.density','pf-volume':'look.volume'
+    };
+    if (map[t.id]) {
+      update(map[t.id], t.type === 'range' || t.type === 'number' ? +t.value : t.value);
+      return;
+    }
+    if (t.type === 'checkbox' && t.id.startsWith('pf-')) {
+      const key = t.id.slice(3);
+      if (key in state.look) update('look.' + key, t.checked);
+      return;
+    }
+    if (t.type === 'file') {
+      const target = {
+        'pf-banner-file': v => update('profile.banner', v),
+        'pf-avatar-file': v => update('profile.avatar', v),
+        'pf-bg-file': v => update('media.bgImage', v),
+        'pf-cover-file': v => update('media.cover', v),
+        'pf-music-file': v => update('media.music', v)
+      }[t.id];
+      if (target) fileToData(t.files[0], target, t.id === 'pf-music-file' ? 2 : 2);
+    }
+  });
+  const clearBtn = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  clearBtn('#pf-banner-clear', () => update('profile.banner', ''));
+  clearBtn('#pf-avatar-clear', () => update('profile.avatar', ''));
+  clearBtn('#pf-bg-clear', () => update('media.bgImage', ''));
+  clearBtn('#pf-music-clear', () => update('media.music', ''));
+  clearBtn('#pf-cover-clear', () => update('media.cover', ''));
+  clearBtn('#pf-save', () => save(false));
+  clearBtn('#pf-reset', () => {
+    state.profile = freshProfile();
+    state.look = {...DEFAULTS};
+    state.media = {bgImage:'',music:'',cover:''};
+    activePreset = 'clean';
+    syncControls(); renderPreview(false);
+    toast('Reset to defaults');
+  });
+  clearBtn('#pf-signout', async () => {
+    const token = localStorage.getItem('token');
+    if (token) await fetch(API + '/logout', {headers:{Authorization:'Bearer ' + token}}).catch(() => {});
+    localStorage.removeItem('token');
+    location.reload();
+  });
+
+  /* ---------- boot ---------- */
+  load();
+  buildControls();
+  syncControls();
+  renderPreview(false);
+  (async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    try {
+      const r = await fetch(API + '/me', {headers:{Authorization:'Bearer ' + token}});
+      if (!r.ok) return;
+      const user = await r.json();
+      if (!user) return;
+      $('#pf-signout').hidden = false;
+      const savedName = state.profile.name !== freshProfile().name;
+      if (!savedName && user.username) state.profile.name = user.username;
+      if (!state.profile.handle && user.username) state.profile.handle = user.username;
+      if (!state.profile.uid && user.discord_id) state.profile.uid = String(user.discord_id).slice(-4);
+      if (!state.profile.avatar && user.avatar)
+        state.profile.avatar = `https://cdn.discordapp.com/avatars/${user.discord_id}/${user.avatar}.png?size=256`;
+      syncControls(); renderPreview(true);
+    } catch {}
+  })();
+})();
+
 </script>
 </body>
 </html>
