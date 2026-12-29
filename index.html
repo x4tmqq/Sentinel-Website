@@ -471,7 +471,7 @@
   #profile .pf-btn.danger{color:var(--danger)}
 
   /* layout */
-  #profile .pf-shell{max-width:1440px;margin:0 auto;padding:26px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:24px;align-items:start}
+  #profile .pf-shell{max-width:1520px;margin:0 auto;padding:30px 28px 64px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr);gap:30px;align-items:start}
   #profile .pf-editor{min-width:0;display:flex;flex-direction:column;gap:18px}
   #profile .pf-head h1{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:#0000;background:linear-gradient(#fff 0%,#c9c9d0 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
   #profile .pf-head p{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
@@ -551,6 +551,29 @@
   #profile .pf-upload{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   #profile .pf-upload label{cursor:pointer}
   #profile .pf-upload input[type=file]{display:none}
+  #profile .pf-media-list{display:flex;flex-direction:column;gap:10px}
+  #profile .pf-media-row{display:flex;align-items:center;gap:16px;min-height:74px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(135deg,#ffffff06,transparent 58%)}
+  #profile .pf-media-copy{min-width:0;flex:1}
+  #profile .pf-media-copy b{display:block;font-size:13px;font-weight:550}
+  #profile .pf-media-copy small{display:block;margin-top:3px;color:var(--text-faint);font-size:12px}
+  #profile .pf-media-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #profile .pf-avatar-editor{width:48px;height:48px;flex:none;order:3;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff24;border-radius:50%;background:linear-gradient(145deg,#292932,#151519);color:#fff;font-size:16px;font-weight:650;box-shadow:0 4px 16px #0006}
+  #profile .pf-avatar-editor img{width:100%;height:100%;object-fit:cover}
+  #profile .pf-media-avatar{margin-left:auto}
+  #profile .pf-profile-card:not(.center) .pf-card-top{flex-direction:row-reverse}
+  #profile .pf-profile-card:not(.center) .pf-actions{margin-left:0;margin-right:auto}
+
+  /* editor polish */
+  #profile .pf-head{padding:4px 2px 2px}
+  #profile .pf-head h1{font-size:clamp(30px,3vw,40px);letter-spacing:-.045em}
+  #profile .pf-head p{max-width:620px;margin-top:8px;line-height:1.55}
+  #profile .pf-tabs{padding:5px;border-radius:14px;background:linear-gradient(145deg,#17171b,#111114);box-shadow:0 8px 26px #0003}
+  #profile .pf-tab{height:36px;padding:0 15px;font-size:13px}
+  #profile .pf-tab[aria-selected="true"]{background:#f4f4f5;color:#111;box-shadow:0 2px 8px #0005}
+  #profile .pf-card{padding:21px 22px;border-radius:18px;background:linear-gradient(155deg,#17171b,#111114 62%);box-shadow:0 14px 36px #0003}
+  #profile .pf-card .pf-sub{margin-top:4px;margin-bottom:18px;line-height:1.5}
+  #profile .pf-preview-head{font-size:13px}
+  #profile .pf-showcase{border-radius:18px;box-shadow:0 18px 48px #0007}
 
   /* presets */
   #profile .pf-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -1590,11 +1613,22 @@ requestAnimationFrame(draw);
         <div class="pf-card">
           <h2>Banner &amp; avatar</h2>
           <p class="pf-sub">Upload your own images, or keep your Discord avatar. Max 2 MB each.</p>
-          <div class="pf-upload">
-            <label class="pf-btn"><span>Upload banner</span><input type="file" id="pf-banner-file" accept="image/*"></label>
-            <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
-            <label class="pf-btn"><span>Upload avatar</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
-            <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
+          <div class="pf-media-list">
+            <div class="pf-media-row">
+              <div class="pf-media-copy"><b>Profile banner</b><small>Wide image shown behind your profile card.</small></div>
+              <div class="pf-media-actions">
+                <label class="pf-btn"><span>Upload banner</span><input type="file" id="pf-banner-file" accept="image/*"></label>
+                <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
+              </div>
+            </div>
+            <div class="pf-media-row">
+              <div class="pf-media-copy"><b>Profile picture</b><small>Choose an image or use your Discord avatar.</small></div>
+              <div class="pf-media-actions">
+                <label class="pf-btn"><span>Upload picture</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
+                <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
+              </div>
+              <span class="pf-avatar-editor pf-media-avatar" id="pf-avatar-thumb"><span id="pf-avatar-fallback">S</span><img id="pf-avatar-thumb-img" alt="Profile picture preview" hidden></span>
+            </div>
           </div>
           <div class="pf-grid2" style="margin-top:16px">
             <div class="pf-block"><span class="pf-block-title">Banner position X</span><input class="range" type="range" min="0" max="100" id="pf-banner-x"></div>
@@ -1844,7 +1878,7 @@ requestAnimationFrame(draw);
 
   const freshProfile = () => ({
     name:'Sentinel user', handle:'', bio:'', uid:'', joined:new Date().toISOString(),
-    online:true, views:0, accent:'#ffffff', avatar:'', banner:'',
+    online:true, views:0, accent:'#7c65ff', avatar:'', banner:'',
     avatarPos:{...POS}, bannerPos:{...POS}, badges:['member','early']
   });
   const state = { profile:freshProfile(), look:{...DEFAULTS}, media:{bgImage:'',music:'',cover:''} };
@@ -1919,6 +1953,12 @@ requestAnimationFrame(draw);
     $('#pf-display').value = p.name || '';
     $('#pf-handle-in').value = p.handle || '';
     $('#pf-bio').value = p.bio || '';
+    const avatarThumb = $('#pf-avatar-thumb'), avatarImg = $('#pf-avatar-thumb-img'), avatarFallback = $('#pf-avatar-fallback');
+    if (avatarThumb && avatarImg && avatarFallback) {
+      avatarFallback.textContent = (p.name || 'S').trim().slice(0, 1).toUpperCase();
+      if (p.avatar) { avatarImg.src = p.avatar; avatarImg.hidden = false; avatarFallback.hidden = true; }
+      else { avatarImg.removeAttribute('src'); avatarImg.hidden = true; avatarFallback.hidden = false; }
+    }
     $('#pf-bioType').checked = !!l.bioType;
     $('#pf-hideViews').checked = !!l.hideViews;
     $('#pf-tabType').checked = !!l.tabType;
@@ -2038,7 +2078,7 @@ requestAnimationFrame(draw);
     if (fxCleanup) { fxCleanup(); fxCleanup = null; }
     clearInterval(typeTimer); clearInterval(titleTimer);
 
-    const accent = p.accent || '#ffffff';
+    const accent = p.accent && p.accent !== '#ffffff' ? p.accent : '#7c65ff';
     const glowCol = l.glowColor || accent;
     const bgImage = l.bg === 'image' ? m.bgImage : l.bg === 'banner' ? p.banner : null;
     let bgStyle;
