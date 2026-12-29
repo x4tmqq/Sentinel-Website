@@ -494,7 +494,7 @@
   #profile .settings-sidebar-user>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:1px;min-width:0}
   #profile .settings-sidebar-user b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
   #profile .settings-sidebar-user small,#profile .settings-sidebar-user>i{color:#85858f;font-style:normal;font-size:9px}
-  #profile .settings-main{min-width:0;width:100%;max-width:1240px;margin:0 auto;padding:24px 20px 50px}
+  #profile .settings-main{min-width:0;width:100%;max-width:1840px;margin:0 auto;padding:24px clamp(22px,4vw,54px) 50px}
   #profile .settings-page-title{margin:0 0 8px;color:#e8e8eb;font-size:32px;line-height:1.15;letter-spacing:-.04em;font-weight:650}
   #profile .settings-primary-tabs{display:flex;align-items:center;gap:0;min-height:42px;border-bottom:1px solid #26262b;overflow-x:auto;scrollbar-width:none}
   #profile .settings-primary-tabs::-webkit-scrollbar{display:none}
@@ -542,9 +542,8 @@
   #profile .settings-profile-meta>p{margin:0;color:#a1a1aa;font-size:11.5px}
   #profile .settings-profile-meta>p b{color:#d8d8dd;font-weight:500}
   #profile .settings-profile-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-  #profile .settings-profile-actions #pf-reset,#profile .settings-profile-actions #pf-signout,#profile .settings-profile-actions #pf-save{display:none}
   #profile .settings-save-status{margin-right:4px;color:#85858f;font-size:10.5px}
-  #profile .pf-shell{max-width:none;margin:0;padding:14px 0 0;grid-template-columns:minmax(310px,336px) minmax(0,1fr);gap:20px}
+  #profile .pf-shell{max-width:none;margin:0;padding:14px 0 0;grid-template-columns:minmax(310px,360px) minmax(0,1fr);gap:20px}
   #profile .pf-editor{gap:12px}
   #profile .pf-head{display:none}
   #profile .pf-tabs{padding:0;gap:20px;overflow-x:auto;border:0;border-bottom:1px solid #25252a;border-radius:0;background:transparent;box-shadow:none}
@@ -564,8 +563,8 @@
   #profile .pf-device-switch{display:flex;gap:2px;padding:2px;border:1px solid #29292e;border-radius:8px;background:#17171a}
   #profile .pf-device-switch button{height:23px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#97979f;font-size:10px}
   #profile .pf-device-switch button.active{background:#f4f4f5;color:#111}
-  #profile .pf-showcase{height:min(560px,calc(100vh - 260px));min-height:500px;border:0;border-radius:14px;box-shadow:none}
-  #profile .pf-preview-wrap.phone-mode .pf-showcase{width:min(360px,100%);height:min(560px,calc(100vh - 260px));min-height:500px;margin:0 auto;border:7px solid #242429;border-radius:34px}
+  #profile .pf-showcase{height:min(720px,calc(100vh - 210px));min-height:500px;border:0;border-radius:14px;box-shadow:none}
+  #profile .pf-preview-wrap.phone-mode .pf-showcase{width:min(360px,100%);height:min(720px,calc(100vh - 210px));min-height:500px;margin:0 auto;border:7px solid #242429;border-radius:34px}
   #profile .settings-primary-tabs button:disabled small{display:inline-block;margin-left:5px;color:#686871;font-size:8px;font-weight:450}
   #profile .settings-account-actions .pf-btn{height:31px;padding:0 12px;font-size:10.5px}
   #profile .settings-profile-actions .pf-btn{height:30px;padding:0 11px;font-size:10px}
@@ -579,6 +578,10 @@
   #profile .pf-card .pf-seg button{padding:5px 8px;font-size:10px}
   #profile .pf-media-row{min-height:60px;padding:9px 10px;gap:10px}
   #profile .pf-avatar-editor{width:38px;height:38px}
+  #profile .pf-pane[data-pane="profile"]>.profile-media-card{order:1}
+  #profile .pf-pane[data-pane="profile"]>.profile-identity-card{order:2}
+  #profile .pf-pane[data-pane="profile"]>.profile-colour-card{order:3}
+  #profile .pf-pane[data-pane="profile"]>.profile-privacy-card{order:4}
   #profile .profile-colour-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
   #profile .profile-colour-swatches{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   #profile .profile-colour-swatches button{width:22px;height:22px;padding:0;border:2px solid #141417;border-radius:50%;box-shadow:0 0 0 1px #ffffff38;background:var(--swatch);transition:transform .15s,box-shadow .15s}
@@ -586,33 +589,6 @@
   #profile .profile-colour-swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff}
   #profile .profile-colour-custom{display:flex;align-items:center;gap:7px;color:#8b8b94;font-size:9.5px}
   #profile .profile-colour-custom input{width:28px;height:28px;padding:2px;border:1px solid #303036;border-radius:8px;background:#1a1a1e}
-  #profile .profile-form-card{padding:0;overflow:hidden}
-  #profile .profile-form-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #28282d}
-  #profile .profile-form-row:last-child{border-bottom:0}
-  #profile .profile-form-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-  #profile .profile-form-copy b{font-size:11.5px;font-weight:550;color:#e5e5e8}
-  #profile .profile-form-copy small{color:#85858f;font-size:9.5px;line-height:1.35}
-  #profile .profile-form-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-  #profile .profile-form-actions .pf-btn{height:28px;padding:0 10px}
-  #profile .profile-form-actions #pf-avatar-clear{display:none}
-  #profile .profile-form-actions input[type=file]{display:none}
-  #profile .profile-form-avatar{width:34px;height:34px;flex:none}
-  #profile .profile-form-field{display:flex;align-items:center;gap:10px}
-  #profile .profile-form-field>label{width:96px;flex:none;color:#dedee3;font-size:11px;font-weight:550}
-  #profile .profile-form-field .pf-input{flex:1;min-width:0;width:auto;height:34px;background:#0d0d10}
-  #profile .profile-form-handle{display:flex;align-items:center;gap:10px}
-  #profile .profile-form-handle .profile-form-copy{width:96px;flex:none}
-  #profile .profile-form-handle .pf-input{flex:1;min-width:0;width:auto;height:34px;background:#0d0d10}
-  #profile .profile-form-bio{display:block}
-  #profile .profile-form-bio>label{display:block;margin-bottom:8px;color:#dedee3;font-size:11px;font-weight:550}
-  #profile .profile-form-bio .pf-textarea{min-height:62px;background:#0d0d10}
-  #profile .profile-form-colour{display:block}
-  #profile .profile-form-colour .profile-form-copy{margin-bottom:9px}
-  #profile .profile-form-colour .profile-colour-row{justify-content:flex-start}
-  #profile .profile-form-colour .profile-colour-custom{margin-left:auto}
-  #profile .profile-privacy-title{margin:2px 3px -7px;color:#96969f;font-size:10px;font-weight:550}
-  #profile .profile-privacy-card{padding:0 14px}
-  #profile .profile-privacy-card .pf-row{padding:10px 0}
   #profile .pf-editor{min-width:0;display:flex;flex-direction:column;gap:18px}
   #profile .pf-head h1{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:#0000;background:linear-gradient(#fff 0%,#c9c9d0 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
   #profile .pf-head p{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
@@ -1802,7 +1778,7 @@ requestAnimationFrame(draw);
       </section>
 
       <section class="settings-view settings-profile-view" id="settings-profile">
-        <div class="settings-profile-meta"><p>Your public page, UID <b id="settings-profile-uid">—</b>.</p><div class="settings-profile-actions"><button type="button" class="pf-btn ghost" id="pf-reset">Reset</button><button type="button" class="pf-btn" id="pf-signout" hidden>Sign out</button><button type="button" class="pf-btn primary" id="pf-save">Save changes</button><button type="button" class="pf-btn" id="settings-open-preview">Open my page ↗</button></div></div>
+        <div class="settings-profile-meta"><p>Your public page, UID <b id="settings-profile-uid">—</b>.</p><div class="settings-profile-actions"><span class="settings-save-status" id="pf-save-status">All changes saved</span><button type="button" class="pf-btn ghost" id="pf-reset">Reset</button><button type="button" class="pf-btn" id="pf-signout" hidden>Sign out</button><button type="button" class="pf-btn primary" id="pf-save">Save changes</button><button type="button" class="pf-btn" id="settings-open-preview">Open my page ↗</button></div></div>
 
   <div class="pf-shell">
     <div class="pf-editor">
@@ -1828,44 +1804,54 @@ requestAnimationFrame(draw);
       </div>
 
       <div class="pf-pane active" data-pane="profile">
-        <div class="pf-card profile-form-card">
-          <div class="profile-form-row">
-            <div class="profile-form-copy"><b>Picture</b><small>Up to 6 MB. Animated images work.</small></div>
-            <div class="profile-form-actions">
-              <label class="pf-btn"><span>Upload</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
-              <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
-              <span class="pf-avatar-editor pf-media-avatar profile-form-avatar" id="pf-avatar-thumb"><span id="pf-avatar-fallback">S</span><img id="pf-avatar-thumb-img" alt="Profile picture preview" hidden></span>
-            </div>
-          </div>
-          <div class="profile-form-row">
-            <div class="profile-form-copy"><b>Banner</b><small>Up to 15 MB. Wide images look best.</small></div>
-            <div class="profile-form-actions">
-              <label class="pf-btn"><span>Upload</span><input type="file" id="pf-banner-file" accept="image/*"></label>
-              <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
-            </div>
-          </div>
-          <div class="profile-form-row profile-form-field">
-            <label for="pf-display">Name</label><input class="pf-input" id="pf-display" maxlength="32" placeholder="Your name">
-          </div>
-          <div class="profile-form-row profile-form-handle">
-            <div class="profile-form-copy"><b>Handle</b><small>Your public profile link</small></div>
-            <input class="pf-input" id="pf-handle-in" maxlength="32" placeholder="@yourname">
-          </div>
-          <div class="profile-form-row profile-form-bio">
-            <label for="pf-bio">Bio</label><textarea class="pf-textarea" id="pf-bio" maxlength="300" placeholder="A line or two about you and your scripts."></textarea>
-          </div>
-          <div class="profile-form-row profile-form-colour">
-            <div class="profile-form-copy"><b>Your colour</b><small>Used for your handle and banner when you have no picture.</small></div>
-            <div class="profile-colour-row">
-              <div class="profile-colour-swatches" aria-label="Profile colour presets">
-                <button type="button" data-profile-accent="#7c65ff" style="--swatch:#7c65ff" aria-label="Violet"></button><button type="button" data-profile-accent="#3b82f6" style="--swatch:#3b82f6" aria-label="Blue"></button><button type="button" data-profile-accent="#ec4899" style="--swatch:#ec4899" aria-label="Pink"></button><button type="button" data-profile-accent="#ef4444" style="--swatch:#ef4444" aria-label="Red"></button><button type="button" data-profile-accent="#f59e0b" style="--swatch:#f59e0b" aria-label="Orange"></button><button type="button" data-profile-accent="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button><button type="button" data-profile-accent="#14b8a6" style="--swatch:#14b8a6" aria-label="Teal"></button>
+        <div class="pf-card profile-identity-card">
+          <h2>Identity</h2>
+          <p class="pf-sub">Shown on your card and public profile.</p>
+          <div class="pf-field"><label for="pf-display">Display name</label><input class="pf-input" id="pf-display" maxlength="32" placeholder="Your name"></div>
+          <div class="pf-field"><label for="pf-handle-in">Handle</label><input class="pf-input" id="pf-handle-in" maxlength="32" placeholder="username"></div>
+          <div class="pf-field"><label for="pf-bio">Bio</label><textarea class="pf-textarea" id="pf-bio" maxlength="300" placeholder="Tell people what you build…"></textarea></div>
+        </div>
+        <div class="pf-card profile-media-card">
+          <h2>Banner &amp; avatar</h2>
+          <p class="pf-sub">Upload your own images, or keep your Discord avatar. Max 2 MB each.</p>
+          <div class="pf-media-list">
+            <div class="pf-media-row">
+              <div class="pf-media-copy"><b>Profile picture</b><small>Use a custom image or your Discord avatar.</small></div>
+              <div class="pf-media-actions">
+                <label class="pf-btn"><span>Upload</span><input type="file" id="pf-avatar-file" accept="image/*"></label>
+                <button type="button" class="pf-btn ghost" id="pf-avatar-clear">Use Discord</button>
               </div>
-              <label class="profile-colour-custom"><span>Custom</span><input type="color" id="pf-profile-accent" value="#7c65ff" aria-label="Custom profile colour"></label>
+              <span class="pf-avatar-editor pf-media-avatar" id="pf-avatar-thumb"><span id="pf-avatar-fallback">S</span><img id="pf-avatar-thumb-img" alt="Profile picture preview" hidden></span>
             </div>
+            <div class="pf-media-row">
+              <div class="pf-media-copy"><b>Banner</b><small>Wide image shown behind your profile card.</small></div>
+              <div class="pf-media-actions">
+                <label class="pf-btn"><span>Upload</span><input type="file" id="pf-banner-file" accept="image/*"></label>
+                <button type="button" class="pf-btn ghost" id="pf-banner-clear">Remove</button>
+              </div>
+            </div>
+          </div>
+          <div class="pf-grid2" style="margin-top:16px">
+            <div class="pf-block"><span class="pf-block-title">Banner position X</span><input class="range" type="range" min="0" max="100" id="pf-banner-x"></div>
+            <div class="pf-block"><span class="pf-block-title">Banner position Y</span><input class="range" type="range" min="0" max="100" id="pf-banner-y"></div>
+            <div class="pf-block"><span class="pf-block-title">Banner zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-banner-z"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar position X</span><input class="range" type="range" min="0" max="100" id="pf-avatar-x"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar position Y</span><input class="range" type="range" min="0" max="100" id="pf-avatar-y"></div>
+            <div class="pf-block"><span class="pf-block-title">Avatar zoom</span><input class="range" type="range" min="1" max="3" step="0.05" id="pf-avatar-z"></div>
           </div>
         </div>
-        <h2 class="profile-privacy-title">Who sees what</h2>
+        <div class="pf-card profile-colour-card">
+          <h2>Your colour</h2>
+          <p class="pf-sub">Used for your handle and the banner when you have no picture.</p>
+          <div class="profile-colour-row">
+            <div class="profile-colour-swatches" aria-label="Profile colour presets">
+              <button type="button" data-profile-accent="#7c65ff" style="--swatch:#7c65ff" aria-label="Violet"></button><button type="button" data-profile-accent="#3b82f6" style="--swatch:#3b82f6" aria-label="Blue"></button><button type="button" data-profile-accent="#ec4899" style="--swatch:#ec4899" aria-label="Pink"></button><button type="button" data-profile-accent="#ef4444" style="--swatch:#ef4444" aria-label="Red"></button><button type="button" data-profile-accent="#f59e0b" style="--swatch:#f59e0b" aria-label="Orange"></button><button type="button" data-profile-accent="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button><button type="button" data-profile-accent="#14b8a6" style="--swatch:#14b8a6" aria-label="Teal"></button>
+            </div>
+            <label class="profile-colour-custom"><span>Custom</span><input type="color" id="pf-profile-accent" value="#7c65ff" aria-label="Custom profile colour"></label>
+          </div>
+        </div>
         <div class="pf-card profile-privacy-card">
+          <h2>Who sees what</h2>
           <div class="pf-row"><span class="pf-row-label"><b>Public profile</b><small>Allow people to open your page.</small></span><input class="switch" type="checkbox" id="pf-public"></div>
           <div class="pf-row"><span class="pf-row-label"><b>Runs and players</b><small>Show public activity totals.</small></span><input class="switch" type="checkbox" id="pf-showActivity"></div>
           <div class="pf-row"><span class="pf-row-label"><b>Online now</b><small>Show when you are active.</small></span><input class="switch" type="checkbox" id="pf-online"></div>
@@ -2013,7 +1999,7 @@ requestAnimationFrame(draw);
     </div>
 
     <div class="pf-preview-wrap">
-      <div class="pf-preview-head"><span class="pf-preview-instruction">Click any part of your page to change it.</span><span class="pf-preview-tools"><span class="settings-save-status" id="pf-save-status">All changes saved</span><button type="button" class="pf-preview-replay" id="pf-replay">Replay</button><span class="pf-device-switch"><button type="button" class="active" data-device="desktop">PC</button><button type="button" data-device="phone">Phone</button></span></span></div>
+      <div class="pf-preview-head"><span class="pf-preview-instruction">Click any part of your page to change it.</span><span class="pf-preview-tools"><b>Live preview</b><button type="button" class="pf-preview-replay" id="pf-replay">Replay</button><span class="pf-device-switch"><button type="button" class="active" data-device="desktop">PC</button><button type="button" data-device="phone">Phone</button></span></span></div>
       <div class="pf-showcase" id="pf-live"></div>
     </div>
   </div>
